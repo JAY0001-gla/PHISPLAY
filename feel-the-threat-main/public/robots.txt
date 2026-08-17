@@ -1,0 +1,6 @@
+# PhisPlay Robots Directive
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://phisplay.org/sitemap.xml
