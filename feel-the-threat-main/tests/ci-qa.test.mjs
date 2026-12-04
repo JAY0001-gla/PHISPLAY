@@ -31,5 +31,5 @@ test("mobile menu has a focus return target, Escape handling and archive close a
   const s = read("src/components/museum/Museum.tsx");
   assert.match(s, /menuButton\.current\?\.focus\(\)/);
   assert.match(s, /ref=\{menuButton\}/);
-  assert.match(s, /hash="simulations" onClick=\{\(\)=>setOpen\(false\)\}/);
+  assert.match(s, /hash="simulations"\s+onClick=\{\s*\(\)\s*=>\s*setOpen\(false\)\s*\}/);
 });
