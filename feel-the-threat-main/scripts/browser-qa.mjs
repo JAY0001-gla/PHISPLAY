@@ -172,5 +172,31 @@ try {
    }finally{await context.close();}
   }
  });
+ await run('Familiar Voice: call, independent callback and bounded sample transfer',async()=>{
+  for(const paid of [false,true]){
+   const context=await browser.newContext({viewport:{width:paid?390:1440,height:844},reducedMotion:'no-preference'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   try{
+    await page.goto(url('/a/familiar-voice'),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator('.fv-story');
+    const click=async name=>story.getByRole('button',{name,exact:true}).click();
+    await story.waitFor();
+    assert.equal(await story.locator('audio').count(),0);
+    await page.screenshot({path:resolve(output,'voice-story-'+(paid?'mobile':'desktop')+'-incoming.png')});
+    await click('Answer');
+    await click('Continue the call');
+    await click('Open sample payment');
+    assert.equal(await story.locator('audio').count(),0);
+    if(paid)await click('Confirm sample ₹25,000 transfer');else await click('End call without payment');
+    await click('Model known-contact callback');
+    assert.equal(await story.getAttribute('data-voice-screen'),'known');
+    assert.ok(await story.getByText(paid?'₹25,000':'₹0',{exact:true}).isVisible());
+    await page.screenshot({path:resolve(output,'voice-story-'+(paid?'mobile':'desktop')+'-callback.png')});
+    await click('Open family incident file');
+    await page.getByTestId('room-debrief').waitFor();
+   }finally{await context.close();}
+  }
+ });
 } finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
 if(report.checks.some(c=>!c.passed))process.exitCode=1;
