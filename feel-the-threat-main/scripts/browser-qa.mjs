@@ -68,7 +68,11 @@ try {
    try {
     await page.goto(url(`/a/${slug}`),{waitUntil:'domcontentloaded'});await enter.click();await stage.waitFor({state:'visible'});
     assert.equal(await stage.getAttribute('data-room'),slug);assert.equal(await stage.getAttribute('data-phase'),'investigation');
-    await stage.getByRole('button').first().waitFor({state:'visible'});await overflow();await page.screenshot({path:resolve(output,`${label}-${slug}-entry.png`)});
+    await stage.getByRole('button').first().waitFor({state:'visible'});await overflow();
+    // Negative margins can clip the leading edge without increasing document scrollWidth.
+    const bounds=await stage.evaluate(e=>{const root=e.getBoundingClientRect();const scene=e.querySelector('.cinematic-stage-enter')?.getBoundingClientRect();return {left:scene?.left??root.left,right:scene?.right??root.right,width:document.documentElement.clientWidth};});
+    assert.ok(bounds.left>=-2&&bounds.right<=bounds.width+2,'Stage clipped outside viewport: '+JSON.stringify(bounds));
+    await page.screenshot({path:resolve(output,`${label}-${slug}-entry.png`)});
     await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.notEqual(await page.evaluate(()=>document.body.style.overflow),'hidden','Body scroll must be restored');
     assert.equal(await page.evaluate(k=>localStorage.getItem(k),completionKey(slug)),null,'Exit must not record completion');
     await enter.click();await stage.waitFor({state:'visible'});

@@ -321,7 +321,7 @@ export function SimulationExperience({ attack, cat }: Props) {
 
       {/* ── NEW ARCHITECTURE: INVESTIGATION ───────────────────────── */}
       {phase === "investigation" && (
-        <div key="investigation" className="cinematic-stage-enter -mx-4 md:-mx-8 lg:-mx-12">
+        <div key="investigation" className="cinematic-stage-enter min-w-0">
           <div className="w-full">{renderSimulator(false)}</div>
         </div>
       )}
