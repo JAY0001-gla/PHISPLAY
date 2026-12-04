@@ -30,7 +30,7 @@ export function prizeTransition(s:PrizeState,a:PrizeAction):PrizeState {
  if(a==='stop') return {...s,stopped:true};
  return s;
 }
-export const prizeSnapshot=(s:PrizeState)=>({promised:PRIZE,received:0,paid:CLAIM_FEES.slice(0,s.fees).reduce<number>((sum,v)=>sum+v,0),nextFee:s.fees<2?CLAIM_FEES[s.fees]:null});
+export const prizeSnapshot=(s:PrizeState)=>({promised:PRIZE,received:0,paid:CLAIM_FEES.slice(0,s.fees).reduce<number>((sum,v)=>sum+v,0),nextFee:s.fees===0?CLAIM_FEES[0]:s.fees===1?CLAIM_FEES[1]:null});
 export const prizeOutcome=(s:PrizeState):OutcomeType=>s.fees>0?'Financial Loss Simulated':s.opened?'Mostly Safe':'Threat Avoided';
 
 export const INVEST_DEPOSIT=15000, DISPLAY_PROFIT=68000, WITHDRAWAL_FEE=10000;

@@ -8,7 +8,8 @@ failed=0
 run() {
   local name=$1 rc=0; shift
   "$@" >"ci-results/$name.log" 2>&1 || rc=$?
-  cat "ci-results/$name.log"
+  # Preserve full logs as artifacts without flooding the runner console.
+  if [[ "$name" == lint ]]; then tail -c 12000 "ci-results/$name.log"; else cat "ci-results/$name.log"; fi
   if ((rc)); then
     printf '%s\tFAIL\t%s\n' "$name" "$rc" >>ci-results/status.tsv
     failed=1
