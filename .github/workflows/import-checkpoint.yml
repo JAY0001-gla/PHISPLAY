@@ -1,0 +1,67 @@
+name: Import and verify PhisPlay
+on:
+  push:
+    branches: [phisplay-release-verification]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phisplay-release-verification
+  cancel-in-progress: false
+jobs:
+  import-source:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-release-verification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify and unpack checkpoint, if present
+        run: |
+          if test -f PhisPlay-Part-29E-Private-CI-Checkpoint.zip; then
+            python3 .github/scripts/import-phisplay.py
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -f -A -- feel-the-threat-main
+            git rm -- PhisPlay-Part-29E-Private-CI-Checkpoint.zip
+            git commit -m "Import verified PhisPlay Part 29E source"
+            git push origin HEAD:refs/heads/phisplay-release-verification
+          else
+            test -f feel-the-threat-main/package.json
+          fi
+  verify:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-release-verification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify and unpack checkpoint, if present
+        run: |
+          if test -f PhisPlay-Part-29E-Private-CI-Checkpoint.zip; then
+            python3 .github/scripts/import-phisplay.py
+          fi
+          test -f feel-the-threat-main/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run release checks and browser QA
+        working-directory: feel-the-threat-main
+        run: bash scripts/ci-verify.sh
+      - name: Collect verification evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: phisplay-verification-${{ github.run_id }}
+          path: |
+            feel-the-threat-main/ci-results/
+            feel-the-threat-main/qa-results/
+          if-no-files-found: warn
+          retention-days: 7
