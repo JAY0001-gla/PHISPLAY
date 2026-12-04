@@ -1,0 +1,114 @@
+name: PhisPlay guarded formatting cleanup
+on:
+  push:
+    branches: [phisplay-lint-cleanup]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phisplay-lint-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-lint-cleanup' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: feel-the-threat-main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and install the existing audited lock
+        run: |
+          set -Eeuo pipefail
+          printf '%s  package.json\n%s  package-lock.json\n' c594ef60b1bdb523d50ced6fd8b222f10d677af7f27a0aee9b3336d5f0c8fd7f 8dee1b596e7d45244fd7ab52faf8d875effc2f5f4dc6deba6df6eae3a9140bf4 | sha256sum -c
+          npm ci --no-audit --no-fund
+          node scripts/release-check.mjs --installed
+          mkdir -p cleanup-evidence
+          npm run test:rooms > cleanup-evidence/baseline-tests.log
+          npm run audit:source > cleanup-evidence/baseline-source.log
+      - name: Apply only formatting groups that pass existing source and model tests
+        run: |
+          set -Eeuo pipefail
+          node --input-type=module <<'JS'
+          import {spawnSync,execFileSync} from 'node:child_process';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {resolve} from 'node:path';
+          const evidence=resolve('cleanup-evidence');
+          const git=(...args)=>execFileSync('git',args);
+          const run=(args)=>spawnSync('npm',args,{encoding:'utf8',maxBuffer:16*1024*1024});
+          const eslint=(args)=>spawnSync('./node_modules/.bin/eslint',args,{encoding:'utf8',maxBuffer:32*1024*1024});
+          const before=eslint(['.','--format','json']);
+          if(!before.stdout)throw Error(before.stderr);
+          writeFileSync(evidence+'/lint-before.json',before.stdout);
+          const fixed=eslint(['.','--fix','--format','json']);
+          if(fixed.status!==0 && fixed.status!==1)throw Error(fixed.stderr);
+          const root=git('rev-parse','--show-toplevel').toString().trim();
+          const prefix='feel-the-threat-main/';
+          const files=git('diff','--name-only','-z').toString().split('\0').filter(Boolean);
+          const allowed=p=>p.startsWith(prefix)&&/^(src\/|scripts\/|tests\/|script\.cjs$)/.test(p.slice(prefix.length))&&/\.(ts|tsx|mjs|cjs|js)$/.test(p);
+          if(!files.every(allowed))throw Error('Unexpected formatted path: '+files.filter(p=>!allowed(p)));
+          const entries=files.map(p=>({p,absolute:resolve(root,p),original:git('show','HEAD:'+p),formatted:readFileSync(resolve(root,p))}));
+          for(const e of entries)writeFileSync(e.absolute,e.original);
+          const kept=[],blocked=[];
+          function check(){
+            const t=run(['run','test:rooms']);
+            if(t.status!==0)return {ok:false,log:t.stdout+'\n'+t.stderr};
+            const a=run(['run','audit:source']);
+            return {ok:a.status===0,log:a.stdout+'\n'+a.stderr};
+          }
+          function apply(group){
+            if(!group.length)return;
+            for(const e of group)writeFileSync(e.absolute,e.formatted);
+            const result=check();
+            if(result.ok){kept.push(...group.map(e=>e.p));return;}
+            for(const e of group)writeFileSync(e.absolute,e.original);
+            if(group.length===1){
+              blocked.push({file:group[0].p,reason:result.log.slice(-6000)});
+              return;
+            }
+            const mid=Math.floor(group.length/2);
+            apply(group.slice(0,mid));apply(group.slice(mid));
+          }
+          apply(entries);
+          const final=check();
+          if(!final.ok)throw Error(final.log);
+          const after=eslint(['.','--format','json']);
+          if(!after.stdout)throw Error(after.stderr);
+          writeFileSync(evidence+'/lint-after.json',after.stdout);
+          const summarize=s=>JSON.parse(s).reduce((n,f)=>({errors:n.errors+f.errorCount,warnings:n.warnings+f.warningCount}),{errors:0,warnings:0});
+          const report={before:summarize(before.stdout),after:summarize(after.stdout),kept,blocked};
+          writeFileSync(evidence+'/format-report.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify({...report,blocked:blocked.map(x=>x.file)},null,2));
+          JS
+      - name: Verify cleaned candidate
+        run: |
+          set -Eeuo pipefail
+          npm run typecheck 2>&1 | tee cleanup-evidence/typecheck.log
+          npm run build 2>&1 | tee cleanup-evidence/build.log
+          npm audit --audit-level=high --json > cleanup-evidence/npm-audit.json
+          git diff --check
+          git diff --binary > cleanup-evidence/format.patch
+      - name: Commit verified formatting to cleanup branch only
+        run: |
+          set -Eeuo pipefail
+          test "$(git branch --show-current)" = "phisplay-lint-cleanup"
+          git add -u -- src scripts tests script.cjs
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply regression-safe formatting cleanup"
+          git push origin HEAD:refs/heads/phisplay-lint-cleanup
+      - name: Preserve cleanup evidence even on failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: phisplay-format-cleanup-evidence
+          path: feel-the-threat-main/cleanup-evidence/
+          if-no-files-found: warn
+          retention-days: 7
