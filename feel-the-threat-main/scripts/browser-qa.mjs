@@ -282,6 +282,49 @@ try {
    }finally{await context.close();}
   }
  });
+ await run('Marketplace and prize: adverse paths reconcile actual losses and stop further actions',async()=>{
+  for(const slug of ['olx-scam','kbc-lottery']){
+   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+   try{
+    await page.goto(url('/a/'+slug),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator(slug==='olx-scam'?'.v2-market':'.v2-prize');
+    await story.waitFor();
+    const button=name=>story.getByRole('button',{name,exact:true});
+    const click=async name=>button(name).click();
+    if(slug==='olx-scam'){
+     await click('Open buyer conversation');
+     await click('Inspect claimed payment');
+     await click('Model outgoing debit');
+     await click('Open collection decision');
+     await click('Inspect handover condition');
+     await click('Model releasing item');
+     await click('Check independent bank record');
+     await click('End negotiation');
+     assert.deepEqual(await story.locator('.market-reconcile b').allTextContents(),['₹4,500','₹0','₹4,500','₹4,500']);
+     assert.ok(await button('Model releasing item').isDisabled());
+     await click('Review sale record');
+    }else{
+     assert.equal(await story.locator('.prize-receipts').count(),0);
+     await click('Open case envelope');
+     await story.locator('.prize-receipts').waitFor();
+     await click('Model fee outflow');
+     await click('Compare cumulative fees');
+     assert.deepEqual(await story.locator('.prize-receipts em').allTextContents(),['Outflow modeled','Not paid']);
+     await click('Model fee outflow');
+     assert.ok(await button('Model fee outflow').isDisabled());
+     await click('Check sample entry record');
+     await click('Close claim / stop fees');
+     assert.deepEqual(await story.locator('.prize-ledger b').allTextContents(),['₹25,00,000','₹0','₹70,000']);
+     await click('Review claim history');
+    }
+    await page.getByTestId('room-debrief').waitFor();
+    assert.deepEqual(errors,[]);
+   }finally{await context.close();}
+  }
+ });
  await run('Device and network story batch: reveal experiments on demand',async()=>{
   const recipes=[
    ['evil-twin-wifi','.v2-airport','.airport-portal',['Open network settings','Check airport directory','Open incident report']],
