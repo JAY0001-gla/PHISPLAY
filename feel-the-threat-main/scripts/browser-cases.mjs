@@ -6,7 +6,7 @@ export const paths = {
   'browser-in-browser': ['Explore access request','Hide parent','Independent model','Leave request / review findings'],
   'ceo-email-spoof': ['Stop / place on hold','Review completed ledger'],
   'refund-ghost': ['Review collect request','Decline request','Close ledger / review case'],
-  'qr-overlay': ['Settle later / stop simulation','Close counter / reconstruct incident'],
+  'qr-overlay': ['Settle later / stop simulation','Compare merchant receipt','Close counter / reconstruct incident'],
   'delivery-trap': ['Close suspicious request without disclosure','Review shipment incident'],
   'screenshare-support': ['Check original service','End sample session','Open incident report'],
   'otp-60sec': ['Expand authorization context','End call without disclosure','Read incident report'],

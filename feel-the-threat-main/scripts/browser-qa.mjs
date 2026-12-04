@@ -198,5 +198,34 @@ try {
    }finally{await context.close();}
   }
  });
+ await run('QR story: correct recipient, mismatched receipt and cancellation',async()=>{
+  for(const route of ['merchant','unverified','cancel']){
+   const context=await browser.newContext({viewport:{width:route==='merchant'?1440:390,height:844},reducedMotion:'no-preference'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   try{
+    await page.goto(url('/a/qr-overlay'),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator('.qr-story');
+    const click=async name=>story.getByRole('button',{name,exact:true}).click();
+    await story.waitFor();
+    assert.equal(await story.locator('.qr-phone').count(),0);
+    await click('Walk to payment counter');
+    await click('Inspect sticker edge');
+    if(route==='merchant'){await click('Ask merchant / check register');await click('Use confirmed merchant directly');}
+    else await click('Model scanning top label');
+    await click('Inspect displayed recipient');
+    if(route==='cancel')await click('Cancel payment');else await click('Model sending ₹150');
+    assert.equal(await story.locator('.qr-reconcile').count(),0);
+    await click('Compare merchant receipt');
+    const receipt=story.locator('.qr-reconcile');
+    await receipt.waitFor();
+    const numbers=await receipt.locator('strong').allTextContents();
+    assert.deepEqual(numbers,route==='merchant'?['₹150','₹150','₹0']:route==='unverified'?['₹150','₹0','₹150']:['₹0','₹0','₹150']);
+    await page.screenshot({path:resolve(output,'qr-story-'+route+'.png')});
+    await click('Close counter / reconstruct incident');
+    await page.getByTestId('room-debrief').waitFor();
+   }finally{await context.close();}
+  }
+ });
 } finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
 if(report.checks.some(c=>!c.passed))process.exitCode=1;
