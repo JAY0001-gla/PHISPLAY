@@ -11,6 +11,7 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { PageTransition } from "@/components/cinematic";
+import { CREATOR_NAME } from "@/lib/creator-identity";
 
 function NotFoundComponent() {
   return (
@@ -94,6 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "author", content: CREATOR_NAME },
       { title: "PhisPlay — Interactive cyber attack experience museum" },
       {
         name: "description",
