@@ -21,3 +21,9 @@
 .museum-footer .museum-creator-credit a:hover{color:var(--museum-accent)}
 .museum-creator-credit a:focus-visible{outline:2px solid #e5b78a;outline-offset:4px;border-radius:2px}
 .museum-creator-credit a svg{width:12px;height:12px}
+
+/* Public edition label: a quiet museum-style release note, not an interruption. */
+.museum-release-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:18px 0 0}
+.museum-release-version{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.07em;color:#e5b78a;border:1px solid #675744;border-radius:3px;padding:5px 8px;white-space:nowrap}
+.museum-release-note p{font-size:12px;line-height:1.5;color:#b0bac8;margin:0;max-width:35ch}
+@media(max-width:560px){.museum-release-note{gap:7px;margin-top:14px}.museum-release-note p{max-width:none}}
