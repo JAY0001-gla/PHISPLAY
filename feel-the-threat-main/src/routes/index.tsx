@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
       { title: "PhisPlay — Experience how cyberattacks manipulate people" },
       {
         name: "description",
-        content: `Explore ${PUBLIC_ROOM_COUNT} interactive cybersecurity reconstructions across five museum wings. Learn through story, decisions and consequences.`,
+        content: `Explore ${PUBLIC_ROOM_COUNT} interactive cybersecurity reconstructions across five museum wings in PhisPlay's first public prototype. Learn through story, decisions and consequences.`,
       },
       { property: "og:title", content: "PhisPlay — The museum of digital manipulation" },
       {
@@ -68,6 +68,10 @@ function Index() {
               Not a course. Step inside a fictional world where trust, fear, authority and curiosity
               become the lesson.
             </p>
+            <div className="museum-release-note">
+              <span className="museum-release-version">V1.0 / PUBLIC PROTOTYPE</span>
+              <p>Our first public edition. More experiences and refinements are planned.</p>
+            </div>
             <div className="museum-actions">
               <a href="#categories" className="museum-primary">
                 Enter the museum <ArrowUpRight />
