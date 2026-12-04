@@ -1,0 +1,5 @@
+# This repository is not a GitHub Pages application. Do not publish source files through Jekyll.
+exclude:
+  - feel-the-threat-main
+  - .github
+  - '*.zip'
