@@ -282,6 +282,35 @@ try {
    }finally{await context.close();}
   }
  });
+ await run('Delivery Trap: closure, disclosure and charge preserve distinct evidence',async()=>{
+  for(const route of ['closed','disclosed','paid']){
+   const context=await browser.newContext({viewport:{width:route==='paid'?1440:390,height:844},reducedMotion:'reduce'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+   try{
+    await page.goto(url('/a/delivery-trap'),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator('.v2-customs');await story.waitFor();
+    const click=async name=>story.getByRole('button',{name,exact:true}).click();
+    assert.equal(await story.locator('.customs-audit').count(),0);
+    await click('Read shipment notification');
+    await click('Examine schematic fee request');
+    await click('Inspect requested data scope');
+    await click('Open independent tracking record');
+    if(route==='closed')await click('Close suspicious request without disclosure');
+    else{
+     await click('Model disclosure of sample card data');
+     if(route==='paid')await click('Model authorizing the ₹15 charge');
+    }
+    const audit=story.locator('.customs-audit');await audit.waitFor();
+    assert.deepEqual(await audit.locator('strong').allTextContents(),[route==='closed'?'None':'Sample disclosed',route==='paid'?'₹15':'₹0','Not established']);
+    await page.screenshot({path:resolve(output,'delivery-story-'+route+'.png')});
+    await click(route==='disclosed'?'Stop after disclosure / review incident':'Review shipment incident');
+    await page.getByTestId('room-debrief').waitFor();
+    assert.deepEqual(errors,[]);
+   }finally{await context.close();}
+  }
+ });
  await run('Marketplace and prize: adverse paths reconcile actual losses and stop further actions',async()=>{
   for(const slug of ['olx-scam','kbc-lottery']){
    const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
