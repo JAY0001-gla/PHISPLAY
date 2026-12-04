@@ -1,11 +1,58 @@
-# PHISPLAY — The interactive museum of digital manipulation
+# PhisPlay application — development guide
 
-28 fictional cybersecurity exhibits, five wings, original React/TanStack Start application.
+See the [project overview](../README.md) for the public V1 prototype, case collection, roadmap and creator information.
 
-**Source release candidate — not approved for public deployment.** Read [Part 29D launch verification](docs/PART-29D-LAUNCH-VERIFICATION.md) and [Part 29C quality review](docs/PART-29C-QUALITY-REVIEW.md). The existing lockfile contains an affected TanStack Start version. Use Node 22 and npm; the Bun lock is historical.
+## Setup
 
-Dependency-free regression checks: `npm run test:rooms`.
+Use Node.js 22 and npm. From this directory:
 
-On an internet-enabled machine, run `npm run release:repair`, then `npm ci`, then `npm run release:verify`, stopping on failure. Follow the launch verification guide for the separate browser tooling, private production staging and manual QA. Do not bypass the build gate.
+```bash
+npm ci
+npm run dev
+```
 
-Private GitHub Actions verification is available via the manual **PhisPlay private release verification** workflow. See [Part 29E](docs/PART-29E-PRIVATE-CI.md). It collects real execution evidence without deploying the site; the current security gate remains active.
+The npm lockfile is the audited installation source. Do not use the historical Bun lock as a replacement.
+
+## Build and verify
+
+```bash
+npm run test:rooms
+npm run audit:source
+npm run typecheck
+npm run build
+npm audit --audit-level=high
+npm run preview
+```
+
+The prebuild dependency gate must remain enabled. The older reports in `docs/` describe historical development checkpoints, not the current release status. Lint findings still remain; `npm run release:verify` includes lint and may stop at that step.
+
+## Browser verification
+
+Install the isolated browser tooling:
+
+```bash
+npm install --prefix .qa-tools --no-save --package-lock=false playwright
+.qa-tools/node_modules/.bin/playwright install chromium
+```
+
+Start a production preview on port 4173 in one terminal:
+
+```bash
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+In another terminal (POSIX shell):
+
+```bash
+PHISPLAY_QA_URL=http://127.0.0.1:4173 PHISPLAY_QA_MODE=production npm run qa:browser
+```
+
+QA output is local and excluded from Git. Review screenshots and logs before sharing.
+
+## Hosting
+
+Vercel serves the production application. Its root directory is `feel-the-threat-main/` and the deployment build uses `npm run prebuild && npx --no-install vite build --config vite.vercel.config.ts`. Do not deploy using GitHub Pages.
+
+## Safety
+
+All experiences are fictional. No real credentials, payments, malware execution or device access should be collected or performed. See [security policy](../SECURITY.md) and [contribution guidelines](../CONTRIBUTING.md).
