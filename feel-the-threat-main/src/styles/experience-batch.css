@@ -31,3 +31,33 @@
 .v2-developer-note{display:grid;gap:9px;justify-items:start;margin:9px 0;padding:12px;background:#293749;border:1px solid #6d859e;border-radius:7px;color:#b4c9db}.v2-developer-note i{height:3px;background:#768da3;width:85%}.v2-developer-note i:last-child{width:60%}
 .v2-video .video-records,.v2-invoice .invoice-main,.v2-creator .creator-screen,.v2-boundary .boundary-window{animation:v2-scene-reveal .26s ease-out}
 @media(prefers-reduced-motion:reduce){.v2-video .video-records,.v2-invoice .invoice-main,.v2-creator .creator-screen,.v2-boundary .boundary-window{animation:none}}
+
+/* Screenshot review: keep illustrated context, but prioritize the first interaction. */
+.v2-utility .utility-meter>svg{width:26px;height:26px;flex:0 0 26px}
+.v2-utility .utility-meter>div{min-width:0}
+.v2-utility .v2-notice-pulse{width:100%}
+.v2-airport .airport-device{min-width:0}
+.v2-customs .customs-route>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .v2-airport .airport-stage{gap:14px}
+  .v2-airport .airport-terminal>svg{max-height:118px;object-fit:cover;object-position:center 65%}
+  .v2-airport .airport-directory{padding:10px;margin-top:8px;gap:6px}
+  .v2-airport .airport-directory>div{min-width:0}
+  .v2-airport .airport-ticket{margin-top:8px;padding:9px 12px;gap:3px;transform:none}
+  .v2-airport .airport-ticket>strong{font-size:1.2rem}
+  .v2-airport .v2-airport-wait{min-height:0;padding:14px;gap:8px}
+  .v2-airport .v2-airport-wait>svg{width:30px;height:30px}
+  .v2-customs .customs-grid{gap:14px}
+  .v2-customs .customs-box{height:90px;max-width:180px;margin:13px auto;box-shadow:7px 7px #0e191b66}
+  .v2-customs .customs-box>svg{width:38px;height:38px}
+  .v2-customs .customs-stamp{padding:4px;right:8px;bottom:8px}
+  .v2-customs .customs-stamp svg{width:16px;height:16px}
+  .v2-customs .customs-route{margin:12px 0}
+  .v2-customs[data-story-phase="message"] .customs-message{min-height:0}
+  .v2-customs .v2-notice-pulse{min-height:68px;padding:10px;gap:7px}
+  .v2-utility .utility-house{gap:12px}
+  .v2-utility .utility-scene>svg{max-height:130px;object-fit:cover}
+  .v2-utility .utility-meter{padding:10px}
+  .v2-utility .utility-warning,.v2-utility .utility-bill{padding:14px}
+  .v2-utility .v2-notice-pulse{min-height:72px;padding:10px;gap:8px}
+}
