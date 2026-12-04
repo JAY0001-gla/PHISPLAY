@@ -1,20 +1,20 @@
 name: PhisPlay audited build and browser verification
 on:
   push:
-    branches: [phisplay-compile-check]
+    branches: [phisplay-experience-v2]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: phisplay-audited-browser
+  group: phisplay-experience-v2
   cancel-in-progress: false
 jobs:
   verify:
-    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-compile-check' }}
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-experience-v2' }}
     runs-on: ubuntu-latest
     timeout-minutes: 65
     permissions:
-      contents: write
+      contents: read
       actions: read
     defaults:
       run:
@@ -42,7 +42,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- package.json package-lock.json
             git commit -m "Preserve exact compiled and audited zero-finding dependency lock"
-            git push origin HEAD:refs/heads/phisplay-compile-check
+            git push origin HEAD:refs/heads/phisplay-experience-v2
           fi
           check
           mkdir -p ci-results

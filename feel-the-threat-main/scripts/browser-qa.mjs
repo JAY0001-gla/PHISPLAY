@@ -142,5 +142,35 @@ try {
    assert.deepEqual(errors,[]);
   }finally{await context.close();}
  });
+ await run('Investment story: independent verification and limited or further sample loss',async()=>{
+  for(const fee of [false,true]){
+   const context=await browser.newContext({viewport:{width:fee?390:1440,height:900},reducedMotion:'no-preference'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+   try{
+    await page.goto(url('/a/telegram-investment'),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const stage=page.getByTestId('room-stage'), story=stage.locator('.invest-story');
+    const click=async name=>story.getByRole('button',{name,exact:true}).click();
+    await story.locator('[aria-label="Illustrative display unchanged"]').count().then(n=>assert.equal(n,0,'Do not reveal chart before incident'));
+    await story.getByRole('button',{name:/New group invitation/}).click();
+    await click('Open sample community');
+    await click('Check sample operator');
+    await click('Return to previous screen');
+    await click('Open portfolio preview');
+    await click('Confirm fictional ₹15,000 deposit');
+    await click('Continue to Day 04');
+    assert.ok(await story.getByText('₹83,000',{exact:true}).isVisible());
+    await click('Request sample withdrawal');
+    if(fee)await click('Model additional ₹10,000 outflow');
+    await click('Decline further payments');
+    assert.ok(await story.getByText(fee?'₹25,000':'₹15,000',{exact:true}).isVisible());
+    await page.screenshot({path:resolve(output,'investment-story-'+(fee?'fee-mobile':'deposit-desktop')+'.png')});
+    await click('Review cash history');
+    await page.getByTestId('room-debrief').waitFor();
+    assert.deepEqual(errors,[]);
+   }finally{await context.close();}
+  }
+ });
 } finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
 if(report.checks.some(c=>!c.passed))process.exitCode=1;
