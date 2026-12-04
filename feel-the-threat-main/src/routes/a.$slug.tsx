@@ -79,7 +79,16 @@ function AttackCase({ slug }: { slug: string }) {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     exitRef.current?.focus();
-    return () => { document.body.style.overflow = previous; };
+    // Native media controls and removed stage elements can move focus outside the dialog.
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      setIsActive(false);
+      setSessionKey(k => k + 1);
+      requestAnimationFrame(() => startRef.current?.focus());
+    };
+    document.addEventListener("keydown", escape);
+    return () => { document.body.style.overflow = previous; document.removeEventListener("keydown", escape); };
   }, [isActive]);
 
   const handleStart = () => {
