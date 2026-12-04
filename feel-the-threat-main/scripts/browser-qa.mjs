@@ -276,7 +276,7 @@ try {
     await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
     const story=page.locator(selector);await story.waitFor();
     assert.equal(await story.locator(hidden).count(),0,slug+' revealed its final evidence too early');
-    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png')});
+    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png'),animations:'disabled'});
     for(const name of steps)await story.getByRole('button',{name,exact:true}).click();
     await page.getByTestId('room-debrief').waitFor();
    }finally{await context.close();}
@@ -373,7 +373,7 @@ try {
     await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
     const story=page.locator(selector);await story.waitFor();
     assert.equal(await story.locator(hidden).count(),0,slug+' revealed its experiment too early');
-    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png')});
+    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png'),animations:'disabled'});
     for(const name of steps)await story.getByRole('button',{name,exact:true}).click();
     await page.getByTestId('room-debrief').waitFor();
    }finally{await context.close();}
@@ -394,7 +394,7 @@ try {
     await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
     const story=page.locator(selector);await story.waitFor();
     assert.equal(await story.locator(hidden).count(),0,slug+' revealed its experiment too early');
-    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png')});
+    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png'),animations:'disabled'});
     for(const name of steps)await story.getByRole('button',{name,exact:true}).click();
     await page.getByTestId('room-debrief').waitFor();
    }finally{await context.close();}
