@@ -43,7 +43,15 @@ import {
 } from "lucide-react";
 import { Chiku3D } from "@/components/ui/Chiku3D";
 import { cn } from "@/lib/utils";
-import { EMPTY_SHORTCUT, shortcutAdvance, shortcutOutcome, shortcutAccess, shortcutTimeline, type ShortcutExposure, type ShortcutAction } from "@/lib/shortcut-model";
+import {
+  EMPTY_SHORTCUT,
+  shortcutAdvance,
+  shortcutOutcome,
+  shortcutAccess,
+  shortcutTimeline,
+  type ShortcutExposure,
+  type ShortcutAction,
+} from "@/lib/shortcut-model";
 import { type OutcomeType, type ReplayEvent } from "@/lib/simulation-content";
 
 type Props = {
@@ -128,8 +136,13 @@ export function RecruiterShortcutSimulator({ onComplete, onFlagDiscovered }: Pro
 
   const go = (next: Stage) => setStage(next);
 
-  const grant = (action: ShortcutAction) => { exposure.current = shortcutAdvance(exposure.current, action); };
-  const withdraw = () => { log("Ended the recruitment process"); go("reconstruction"); };
+  const grant = (action: ShortcutAction) => {
+    exposure.current = shortcutAdvance(exposure.current, action);
+  };
+  const withdraw = () => {
+    log("Ended the recruitment process");
+    go("reconstruction");
+  };
   const handleFinish = () => {
     if (finished.current) return;
     finished.current = true;
@@ -139,7 +152,9 @@ export function RecruiterShortcutSimulator({ onComplete, onFlagDiscovered }: Pro
   const flagChip = (id: string, text: string) => {
     const isFound = found.includes(id);
     return (
-      <button type="button" aria-pressed={isFound}
+      <button
+        type="button"
+        aria-pressed={isFound}
         onClick={() => discover(id)}
         className={cn(
           "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest transition-all duration-300",
@@ -156,8 +171,31 @@ export function RecruiterShortcutSimulator({ onComplete, onFlagDiscovered }: Pro
 
   return (
     <div className="shortcut-room relative w-full font-sans text-foreground">
-      <header className="shortcut-header"><div><p className="room-kicker">CASE 09 / THE COST OF ACCESS</p><h2>The Recruiter's Shortcut<span>.</span></h2><p>Opportunity becomes trust. Trust becomes access. Every permission is a separate decision.</p></div><div className="shortcut-stage"><span>CHAPTER</span><strong>{String(stageInfo.n).padStart(2,"0")}<small> / 10</small></strong></div></header>
-      <div className="shortcut-strip"><span><ShieldCheck className="size-4"/> Fictional desktop · no software or account access</span>{stage!=="reconstruction" && <button onClick={withdraw}>Withdraw &amp; review</button>}</div>
+      <header className="shortcut-header">
+        <div>
+          <p className="room-kicker">CASE 09 / THE COST OF ACCESS</p>
+          <h2>
+            The Recruiter's Shortcut<span>.</span>
+          </h2>
+          <p>
+            Opportunity becomes trust. Trust becomes access. Every permission is a separate
+            decision.
+          </p>
+        </div>
+        <div className="shortcut-stage">
+          <span>CHAPTER</span>
+          <strong>
+            {String(stageInfo.n).padStart(2, "0")}
+            <small> / 10</small>
+          </strong>
+        </div>
+      </header>
+      <div className="shortcut-strip">
+        <span>
+          <ShieldCheck className="size-4" /> Fictional desktop · no software or account access
+        </span>
+        {stage !== "reconstruction" && <button onClick={withdraw}>Withdraw &amp; review</button>}
+      </div>
       {/* ── Progress rail ─────────────────────────────────────────────── */}
       <div className="mb-4 flex items-center gap-3">
         <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500">
@@ -216,11 +254,14 @@ export function RecruiterShortcutSimulator({ onComplete, onFlagDiscovered }: Pro
             grant={grant}
           />
         )}
-        {stage === "breach" && (
-          <Breach go={go} alertIdx={alertIdx} setAlertIdx={setAlertIdx} />
-        )}
+        {stage === "breach" && <Breach go={go} alertIdx={alertIdx} setAlertIdx={setAlertIdx} />}
         {stage === "reconstruction" && (
-          <Reconstruction found={found} choices={choices} exposure={exposure.current} onFinish={handleFinish} />
+          <Reconstruction
+            found={found}
+            choices={choices}
+            exposure={exposure.current}
+            onFinish={handleFinish}
+          />
         )}
       </div>
 
@@ -423,7 +464,6 @@ function Opportunity({
                   View Profile & Accept
                 </button>
               </div>
-
             </div>
           </div>
 
@@ -632,7 +672,8 @@ function Conversation({
             <div className="animate-fade-in border-b border-amber-200 bg-amber-50 px-4 py-2 text-[11px] text-amber-800">
               The company's real domain is{" "}
               <span className="font-mono font-bold">nexustech.example</span>. This address uses{" "}
-              <span className="font-mono font-bold">nexustech-join.invalid</span> — a near-match domain.
+              <span className="font-mono font-bold">nexustech-join.invalid</span> — a near-match
+              domain.
             </div>
           )}
 
@@ -673,7 +714,17 @@ function Conversation({
           <div className="border-t border-zinc-200 bg-white p-3">
             {!chatSent ? (
               <div className="flex items-center gap-2">
-                <select aria-label="Choose a fictional reply" value={chatReply} onChange={e=>setChatReply(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"><option value="">Choose a sample response</option><option>Could you share the role details?</option><option>Where is the official vacancy listed?</option><option>I would like to verify the employer first.</option></select>
+                <select
+                  aria-label="Choose a fictional reply"
+                  value={chatReply}
+                  onChange={(e) => setChatReply(e.target.value)}
+                  className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"
+                >
+                  <option value="">Choose a sample response</option>
+                  <option>Could you share the role details?</option>
+                  <option>Where is the official vacancy listed?</option>
+                  <option>I would like to verify the employer first.</option>
+                </select>
                 <button
                   onClick={() => {
                     setChatSent(true);
@@ -811,10 +862,11 @@ function Invitation({
 
               {senderChecked && (
                 <div className="mt-3 animate-fade-in rounded-lg border border-amber-400/40 bg-amber-50 p-3 text-xs text-amber-800">
-                  This email is from <span className="font-mono font-bold">nexustech-join.invalid</span>.
-                  The company's real domain is{" "}
-                  <span className="font-mono font-bold">nexustech.example</span> — and legitimate
-                  interview invites come from corporate mail servers, not staffing-style domains.
+                  This email is from{" "}
+                  <span className="font-mono font-bold">nexustech-join.invalid</span>. The company's
+                  real domain is <span className="font-mono font-bold">nexustech.example</span> —
+                  and legitimate interview invites come from corporate mail servers, not
+                  staffing-style domains.
                 </div>
               )}
 
@@ -850,7 +902,8 @@ function Invitation({
                 {details && (
                   <div className="animate-fade-in space-y-1.5 border-t border-zinc-100 px-4 py-3 font-mono text-[11px] text-zinc-600">
                     <p>
-                      Reply-To: <span className="font-bold text-amber-700">hr@nexus-join.invalid</span>
+                      Reply-To:{" "}
+                      <span className="font-bold text-amber-700">hr@nexus-join.invalid</span>
                     </p>
                     <p>Meeting link: nexus-join.invalid/meet/rahul-sarah</p>
                     <p>Attendees: Sarah Jenkins · Rahul Gupta</p>
@@ -1232,7 +1285,12 @@ function Offer({
                   </div>
                   <button
                     onClick={() => {
-                      if (signed) { go("onboarding"); } else { setSigned(true); log("Signed the sample offer letter"); }
+                      if (signed) {
+                        go("onboarding");
+                      } else {
+                        setSigned(true);
+                        log("Signed the sample offer letter");
+                      }
                     }}
                     className="rounded-lg bg-zinc-900 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:bg-zinc-800 active:scale-95"
                   >
@@ -1601,8 +1659,8 @@ function Tool({
             </p>
             <p className="mt-3 text-xs text-zinc-500">
               The document's letterhead says{" "}
-              <span className="font-mono font-bold text-amber-700">nexus-join.invalid</span> — the same
-              staffing domain from the email.
+              <span className="font-mono font-bold text-amber-700">nexus-join.invalid</span> — the
+              same staffing domain from the email.
             </p>
             <button
               onClick={() => {
@@ -1836,12 +1894,22 @@ function Install({
                   </p>
                   {permissionDetails && (
                     <p className="mt-2 animate-fade-in rounded-lg border border-amber-400/40 bg-amber-50 p-2 text-[11px] text-amber-800">
-                      Screen recording can expose visible data; accessibility can allow control of other apps. Legitimate apps may also request these permissions. Verify the need and publisher.
+                      Screen recording can expose visible data; accessibility can allow control of
+                      other apps. Legitimate apps may also request these permissions. Verify the
+                      need and publisher.
                     </p>
                   )}
                 </div>
               </div>
-              <button className="shortcut-inspect" onClick={()=>{discover("permissions");setPermissionDetails(v=>!v);}}>Inspect requested device permissions</button>
+              <button
+                className="shortcut-inspect"
+                onClick={() => {
+                  discover("permissions");
+                  setPermissionDetails((v) => !v);
+                }}
+              >
+                Inspect requested device permissions
+              </button>
               <div className="mt-5 flex justify-end gap-2">
                 <button
                   onClick={() => {
@@ -1920,11 +1988,21 @@ function Install({
 
               {scopeDetails && (
                 <p className="mt-3 animate-fade-in rounded-lg border border-amber-400/40 bg-amber-50 p-2 text-[11px] text-amber-800">
-                  A verification tool has no reason to read your mail or write to your Drive — these permissions can expose account data without revealing a password. Check whether each scope is necessary.
+                  A verification tool has no reason to read your mail or write to your Drive — these
+                  permissions can expose account data without revealing a password. Check whether
+                  each scope is necessary.
                 </p>
               )}
 
-              <button className="shortcut-inspect" onClick={()=>{discover("oauth-scope");setScopeDetails(v=>!v);}}>Inspect account access scopes</button>
+              <button
+                className="shortcut-inspect"
+                onClick={() => {
+                  discover("oauth-scope");
+                  setScopeDetails((v) => !v);
+                }}
+              >
+                Inspect account access scopes
+              </button>
               <div className="mt-5 flex justify-end gap-2">
                 <button
                   onClick={() => {
@@ -1967,12 +2045,12 @@ const ALERTS = [
   {
     icon: <Mail className="size-4" />,
     title: "Potential account misuse",
-    body: 'Illustrative risk: malicious use of granted account access may expose or alter data.',
+    body: "Illustrative risk: malicious use of granted account access may expose or alter data.",
   },
   {
     icon: <Folder className="size-4" />,
     title: "Access granted",
-    body: 'The fictional app has mail-read and file read/write scopes; these are distinct from a password.',
+    body: "The fictional app has mail-read and file read/write scopes; these are distinct from a password.",
   },
   {
     icon: <X className="size-4" />,
@@ -1992,8 +2070,6 @@ function Breach({
 }) {
   const alert = ALERTS[Math.min(alertIdx, ALERTS.length - 1)];
   const last = alertIdx >= ALERTS.length - 1;
-
-
 
   return (
     <div className="relative mx-auto max-w-3xl">
@@ -2037,7 +2113,7 @@ function Breach({
         <div className="mt-6 text-center">
           {!last ? (
             <button
-              onClick={() => setAlertIdx(Math.min(alertIdx + 1, ALERTS.length-1))}
+              onClick={() => setAlertIdx(Math.min(alertIdx + 1, ALERTS.length - 1))}
               className="rounded-lg border border-red-500/40 bg-red-500/10 px-6 py-2.5 text-sm font-semibold text-red-300 transition-all hover:bg-red-500/20"
             >
               Continue monitoring
@@ -2091,7 +2167,11 @@ const CHAIN: { step: string; label: string; detail: string }[] = [
     label: "Malicious Step",
     detail: "Possible sample tool execution and device grants.",
   },
-  { step: "07", label: "Access Exposure", detail: "Possible account grant with specific data scopes." },
+  {
+    step: "07",
+    label: "Access Exposure",
+    detail: "Possible account grant with specific data scopes.",
+  },
   {
     step: "08",
     label: "Consequence",
@@ -2154,11 +2234,49 @@ function Reconstruction({
           The Recruiter's Shortcut
         </h3>
         <p className="mx-auto mt-3 max-w-xl font-hand text-lg text-zinc-400">
-          This was a fictional hiring process. Your actual choices determined which access was granted.
+          This was a fictional hiring process. Your actual choices determined which access was
+          granted.
         </p>
       </div>
 
-      <section className="shortcut-access" aria-label="Your actual access grants"><div className="shortcut-access-head"><div><p className="room-kicker">PERMISSION AUDIT / ACTUAL VISITOR PATH</p><h3>{shortcutOutcome(exposure)}</h3></div><ShieldCheck className="size-8"/></div><p>These are sample permission states, not proof of real data theft. A refusal prevents that grant but does not erase earlier exposure.</p><div className="shortcut-access-grid">{shortcutAccess(exposure).map(row=><article key={row.name} data-exposed={row.exposed}><span>{row.name}</span><strong>{row.status}</strong></article>)}</div><div className="shortcut-recovery"><h4>Recovery priorities</h4>{exposure.launched && <p>Contact the device security team; isolate the affected device if advised.</p>}{exposure.account && <p>Review and revoke the app grant through your account's independently opened security settings. Previously copied data cannot be recalled by revocation.</p>}{!exposure.launched && <p>Keep the installer closed. Verify the vacancy, employer and publisher independently.</p>}</div></section>
+      <section className="shortcut-access" aria-label="Your actual access grants">
+        <div className="shortcut-access-head">
+          <div>
+            <p className="room-kicker">PERMISSION AUDIT / ACTUAL VISITOR PATH</p>
+            <h3>{shortcutOutcome(exposure)}</h3>
+          </div>
+          <ShieldCheck className="size-8" />
+        </div>
+        <p>
+          These are sample permission states, not proof of real data theft. A refusal prevents that
+          grant but does not erase earlier exposure.
+        </p>
+        <div className="shortcut-access-grid">
+          {shortcutAccess(exposure).map((row) => (
+            <article key={row.name} data-exposed={row.exposed}>
+              <span>{row.name}</span>
+              <strong>{row.status}</strong>
+            </article>
+          ))}
+        </div>
+        <div className="shortcut-recovery">
+          <h4>Recovery priorities</h4>
+          {exposure.launched && (
+            <p>Contact the device security team; isolate the affected device if advised.</p>
+          )}
+          {exposure.account && (
+            <p>
+              Review and revoke the app grant through your account's independently opened security
+              settings. Previously copied data cannot be recalled by revocation.
+            </p>
+          )}
+          {!exposure.launched && (
+            <p>
+              Keep the installer closed. Verify the vacancy, employer and publisher independently.
+            </p>
+          )}
+        </div>
+      </section>
       {/* 8-step chain */}
       <div className="rounded-xl border-[3px] border-black bg-surface p-6 shadow-[6px_6px_0px_#000]">
         <p className="mb-5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
@@ -2250,7 +2368,8 @@ function Reconstruction({
             ))}
           </div>
           <p className="mt-4 font-hand text-sm text-zinc-400">
-            These choices are the recorded visitor path. The possible attack lifecycle above is not a claim that every step occurred.
+            These choices are the recorded visitor path. The possible attack lifecycle above is not
+            a claim that every step occurred.
           </p>
         </div>
       )}

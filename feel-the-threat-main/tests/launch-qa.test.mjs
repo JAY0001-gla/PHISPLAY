@@ -22,7 +22,10 @@ test("dependency repair keeps the gate and restores files on unsuccessful resolu
   assert.match(s, /--package-lock-only/);
   assert.match(s, /--ignore-scripts/);
   assert.match(s, /reviewLock/);
-  assert.match(s, /writeFileSync\(\s*manifest,\s*oldManifest\s*\);\s*writeFileSync\(\s*lock,\s*oldLock\s*\)/);
+  assert.match(
+    s,
+    /writeFileSync\(\s*manifest,\s*oldManifest\s*\);\s*writeFileSync\(\s*lock,\s*oldLock\s*\)/,
+  );
   const p = JSON.parse(read("package.json"));
   assert.match(p.scripts.prebuild, /release-check\.mjs --installed/);
   assert.equal(p.scripts["release:repair"], "node scripts/repair-dependencies.mjs");
