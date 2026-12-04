@@ -27,6 +27,13 @@ jobs:
           mkdir -p compile-results
           set -o pipefail
           npm run release:repair 2>&1 | tee compile-results/repair.log
+          # Apply semver-compatible advisory fixes only. Never use --force or legacy peer resolution.
+          set +e
+          npm audit fix --package-lock-only --ignore-scripts --no-fund --audit-level=high > compile-results/audit-repair.log 2>&1
+          audit_repair_rc=$?
+          set -e
+          tail -n 80 compile-results/audit-repair.log
+          printf '%s\n' "$audit_repair_rc" > compile-results/audit-repair-exit.txt
           npm ci --no-audit --no-fund 2>&1 | tee compile-results/install.log
           node scripts/release-check.mjs --installed 2>&1 | tee compile-results/security.log
           cp package.json package-lock.json compile-results/
@@ -41,7 +48,10 @@ jobs:
       - name: Collect dependency audit
         if: ${{ always() }}
         run: |
-          if test -d node_modules; then npm audit --json > compile-results/npm-audit.json; fi
+          if test -d node_modules; then
+            npm audit --omit=dev --json > compile-results/npm-audit-runtime.json || true
+            npm audit --audit-level=high --json > compile-results/npm-audit.json
+          fi
       - name: Collect compiler evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

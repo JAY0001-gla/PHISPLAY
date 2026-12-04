@@ -18,6 +18,9 @@ try {
   const pkg = JSON.parse(oldManifest);
   pkg.dependencies['@tanstack/react-start'] = minimum['@tanstack/react-start'];
   pkg.dependencies['@tanstack/react-router'] = '1.170.41';
+  // The audit identified the old direct Zod v3 dependency. No active application module imports it;
+  // the installed TanStack tooling already uses Zod 4. Recheck compilation after updating it.
+  pkg.dependencies['zod'] = '4.6.7';
   writeFileSync(manifest, JSON.stringify(pkg,null,2)+'\n');
   run(['install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund','--fetch-retries=0']);
   let issues=reviewLock(JSON.parse(readFileSync(lock,'utf8')));
