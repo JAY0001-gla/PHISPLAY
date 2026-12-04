@@ -1,0 +1,60 @@
+name: Private pre-publication review
+on:
+  push:
+    branches: [phisplay-public-repository]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prepublication-review
+  cancel-in-progress: true
+jobs:
+  history-review:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-public-repository' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan available Git history without publishing findings or secret values
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+          scan_log="$(mktemp)"
+          trap 'rm -f "$scan_log"' EXIT
+          docker pull ghcr.io/gitleaks/gitleaks:v8.24.3
+          set +e
+          docker run --rm --network none -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 git --no-banner --redact=100 --log-opts="--all" /repo >"$scan_log" 2>&1
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "Automated history scan: no findings."
+          elif [ "$status" -eq 1 ]; then
+            echo "Automated history scan: review required; no finding details published."
+            exit 1
+          else
+            echo "Automated history scan did not complete successfully."
+            exit "$status"
+          fi
+      - name: Check historical filenames and commit email privacy
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python - <<'PY'
+          import subprocess, re
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True)
+          names = set(git("log", "--all", "--pretty=format:", "--name-only").splitlines())
+          risky = [n for n in names if re.search(r"(^|/)(\.env(?:\.[^/]+)?|\.dev\.vars|\.npmrc|id_rsa|id_ed25519|credentials\.json|service-account\.json)$|\.(pem|key|p12|pfx)$", n, re.I) and not n.endswith(".example")]
+          emails = set(git("log", "--all", "--format=%ae%n%ce").splitlines())
+          non_noreply = [e for e in emails if e and not e.lower().endswith("@users.noreply.github.com")]
+          print("Historical potentially sensitive filenames:", len(risky))
+          print("Distinct non-GitHub-noreply commit email addresses:", len(non_noreply))
+          print("Review any flagged files/emails locally; their contents and addresses are intentionally not logged.")
+          print("Manual review of old Actions logs, PRs, issues and asset rights remains required.")
+          if risky or non_noreply:
+              raise SystemExit(1)
+          PY
