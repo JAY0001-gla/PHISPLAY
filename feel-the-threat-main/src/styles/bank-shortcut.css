@@ -1,0 +1,55 @@
+/* Two distinct rooms: restrained bank hardware and an editorial career dossier. */
+.kyc-room { min-width:0; }
+.kyc-room > * { min-width:0; }
+.kyc-action { display:flex; gap:.55rem; align-items:center; justify-content:center; width:100%; min-height:44px; padding:.75rem; background:#c8e2ff; color:#11283e; border:1px solid #8eaed1; font-size:.85rem; font-weight:700; transition:background .18s,transform .18s; }
+.kyc-action:hover { background:#e5f1ff; transform:translateY(-1px); }
+.kyc-action:active { transform:translateY(1px); }
+.kyc-secondary { background:#171e27; color:#c8d7e8; border-color:#465362; }
+.kyc-secondary:hover { background:#27374a; }
+.kyc-sample { border:1px solid #bbc5d0; padding:.75rem; background:#f4f7fa; border-radius:4px; font: .76rem var(--font-mono); color:#30465e; overflow-wrap:anywhere; }
+.kyc-bank-app { background:#e9eff5; color:#192d43; font-family:var(--font-sans); padding-bottom:1.5rem; }
+.kyc-bank-app header { padding:1rem 1rem 1.8rem; background:linear-gradient(150deg,#0c3449,#163b70); color:#fff; }
+.kyc-bank-app header span { font: .6rem var(--font-mono); letter-spacing:.1em; color:#c0dff0; }
+.kyc-bank-app header h2 { font-size:1.6rem; font-weight:750; margin:.5rem 0; }
+.kyc-bank-app header p { font-size:.75rem; color:#d5e3ee; }
+.kyc-bank-balance { display:grid; gap:.25rem; background:white; margin:-.85rem .85rem .65rem; position:relative; border-radius:.65rem; padding:1rem; border:1px solid #d3dde7; box-shadow:0 5px 15px #1a354516; }
+.kyc-bank-balance span,.kyc-bank-balance small { font-size:.7rem; color:#53667b; }
+.kyc-bank-balance strong { font-size:1.85rem; letter-spacing:-.06em; font-variant-numeric:tabular-nums; }
+.kyc-bank-app nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; margin:.3rem .85rem; background:#d5e0e9; padding:3px; border-radius:.4rem; }
+.kyc-bank-app nav button { min-height:44px; font-size:.7rem; font-weight:700; text-transform:capitalize; border-radius:.3rem; color:#43546b; }
+.kyc-bank-app nav button[aria-pressed=true] { background:#fff; color:#183d60; box-shadow:0 1px 3px #23445d22; }
+.kyc-bank-app section { margin:.55rem .85rem; padding:1rem; display:grid; align-content:start; gap:.6rem; border:1px solid #d3dde7; border-radius:.65rem; background:#fff; font-size:.82rem; }
+.kyc-bank-app section h3 { font-weight:800; font-size:1rem; border-bottom:1px solid #dce4eb; padding-bottom:.5rem; }
+.kyc-bank-app section p { color:#53667b; line-height:1.5; }
+.kyc-bank-app > .kyc-action { margin:auto .85rem 0; width:calc(100% - 1.7rem); background:#163b70; color:white; }
+.kyc-observation { border-left:2px solid #93bdeb; padding:.7rem; color:#d6e7fa; background:#142234; font-size:.8rem; line-height:1.5; }
+.shortcut-header { background:linear-gradient(125deg,#18283b,#101720 70%); border:1px solid #49637a; border-top:3px solid #b3d0e5; box-shadow:5px 5px #000; padding:clamp(1rem,4vw,2rem); display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+.shortcut-header h2 { font-family:var(--font-display); font-size:clamp(1.9rem,4.8vw,3.75rem); line-height:1.08; color:#eef1f2; letter-spacing:-.045em; margin:.5rem 0; }
+.shortcut-header h2 span { color:#90c6d3; }
+.shortcut-header p:not(.room-kicker) { color:#afc2d6; font:1rem/1.5 var(--font-hand); max-width:45ch; }
+.shortcut-stage { min-width:105px; border-left:1px solid #536a7c; padding-left:1rem; display:grid; gap:.4rem; }
+.shortcut-stage span { color:#93a9bd; font:.65rem var(--font-mono); letter-spacing:.15em; }
+.shortcut-stage strong { color:#c4e2ee; font:2.7rem/1 var(--font-display); }
+.shortcut-stage small { color:#93a9bd; font:.8rem var(--font-mono); }
+.shortcut-strip { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; border-bottom:1px solid #384b5c; margin-bottom:1rem; padding:.5rem 0; }
+.shortcut-strip span { display:flex; align-items:center; gap:.5rem; font-size:.75rem; color:#b1c7d7; }
+.shortcut-strip button { padding:.5rem .8rem; min-height:44px; border:1px solid #7394a7; color:#d0e8ef; font-size:.8rem; font-weight:700; background:#1d303f; }
+.shortcut-strip button:hover { background:#2e4c60; }
+.shortcut-inspect { color:#204b73; font-size:.8rem; padding:.6rem .25rem; text-decoration:underline; font-weight:700; min-height:44px; }
+.shortcut-access { background:#111d29; border:1px solid #52697c; box-shadow:5px 5px #000; padding:clamp(1rem,4vw,2rem); display:grid; gap:1rem; }
+.shortcut-access-head { display:flex; align-items:center; gap:1rem; justify-content:space-between; color:#cce5ec; }
+.shortcut-access h3 { font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2.5rem); margin-top:.4rem; }
+.shortcut-access > p,.shortcut-recovery p { font-size:.9rem; line-height:1.6; color:#c0cedb; }
+.shortcut-access-grid { display:grid; gap:1px; background:#3a4c5d; border:1px solid #3a4c5d; }
+.shortcut-access-grid article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.7rem; align-items:center; padding:.85rem; background:#182735; }
+.shortcut-access-grid article span { font:.75rem var(--font-mono); color:#c1d0de; }
+.shortcut-access-grid article strong { color:#99d8bf; font-size:.85rem; text-align:right; }
+.shortcut-access-grid article[data-exposed=true] strong { color:#f3bf86; }
+.shortcut-recovery { border-top:1px solid #3e5264; padding-top:1rem; display:grid; gap:.4rem; }
+.shortcut-recovery h4 { font:1.2rem var(--font-display); color:#e5edf3; }
+.shortcut-install-overlay > div { max-height:calc(100% - 1rem); overflow-y:auto; overscroll-behavior:contain; }
+@media(max-width:420px) { .shortcut-access-grid article { grid-template-columns:1fr; gap:.4rem; }.shortcut-access-grid article strong { text-align:left; }.shortcut-strip button { width:100%; }.kyc-room > :last-child { min-height:0; } }
+@media(prefers-reduced-motion:reduce) { .kyc-action:hover,.kyc-action:active {transform:none;} }
+.kyc-action:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.kyc-phone-exit { position:relative; display:flex; align-items:center; gap:.6rem; justify-content:center; color:#b9d9f8; border:1px solid #526d8a; background:#172333; padding:.8rem; min-height:44px; font-size:.8rem; width:calc(100% - 2rem); max-width:360px; margin:0 1rem 1rem; }
+.kyc-phone-exit:hover {background:#233a54;}

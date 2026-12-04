@@ -1,0 +1,149 @@
+
+> test:rooms
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:4401) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: arrest financial outcome depends on transfer, not answering or inspecting
+ok 1 - arrest financial outcome depends on transfer, not answering or inspecting
+  ---
+  duration_ms: 1.047196
+  type: 'test'
+  ...
+# Subtest: arrest independent channel, payment commitment and teardown are connected in source
+ok 2 - arrest independent channel, payment commitment and teardown are connected in source
+  ---
+  duration_ms: 0.905286
+  type: 'test'
+  ...
+# Subtest: recruiter outcomes separate tool execution from account authorization
+ok 3 - recruiter outcomes separate tool execution from account authorization
+  ---
+  duration_ms: 0.230941
+  type: 'test'
+  ...
+# Subtest: recruiter independent register and exposure states are wired; no remote assets
+ok 4 - recruiter independent register and exposure states are wired; no remote assets
+  ---
+  duration_ms: 1.711145
+  type: 'test'
+  ...
+# Subtest: delivery outcomes distinguish link click from payment submission
+ok 5 - delivery outcomes distinguish link click from payment submission
+  ---
+  duration_ms: 0.168339
+  type: 'test'
+  ...
+# Subtest: delivery record mismatch and correct reference
+ok 6 - delivery record mismatch and correct reference
+  ---
+  duration_ms: 0.095071
+  type: 'test'
+  ...
+# Subtest: delivery actual source connects order comparison and preserves aftermath until visitor finishes
+ok 7 - delivery actual source connects order comparison and preserves aftermath until visitor finishes
+  ---
+  duration_ms: 0.417296
+  type: 'test'
+  ...
+# Subtest: case-specific guidance is connected to all three debriefs
+ok 8 - case-specific guidance is connected to all three debriefs
+  ---
+  duration_ms: 0.252042
+  type: 'test'
+  ...
+# (node:4402) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: outcome tracks disclosure, not arbitrary clicks or inspection
+ok 9 - outcome tracks disclosure, not arbitrary clicks or inspection
+  ---
+  duration_ms: 1.080194
+  type: 'test'
+  ...
+# Subtest: observation counts deduplicate and ignore unknown evidence
+ok 10 - observation counts deduplicate and ignore unknown evidence
+  ---
+  duration_ms: 0.198994
+  type: 'test'
+  ...
+# Subtest: story stages include physical phone, mail, browser and aftermath
+ok 11 - story stages include physical phone, mail, browser and aftermath
+  ---
+  duration_ms: 1.050961
+  type: 'test'
+  ...
+# Subtest: original scene implementation connects all seven observations (source integration)
+ok 12 - original scene implementation connects all seven observations (source integration)
+  ---
+  duration_ms: 1.322622
+  type: 'test'
+  ...
+# Subtest: no credential input or real network submission in Mirror Login (source inspection)
+ok 13 - no credential input or real network submission in Mirror Login (source inspection)
+  ---
+  duration_ms: 0.586816
+  type: 'test'
+  ...
+# Subtest: notification timers depend on stage, not screenOn; teardown exists (source inspection)
+ok 14 - notification timers depend on stage, not screenOn; teardown exists (source inspection)
+  ---
+  duration_ms: 0.281835
+  type: 'test'
+  ...
+# (node:4408) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: release contains exactly six approved rooms
+ok 15 - release contains exactly six approved rooms
+  ---
+  duration_ms: 1.962165
+  type: 'test'
+  ...
+# Subtest: only approved wings are public
+ok 16 - only approved wings are public
+  ---
+  duration_ms: 0.273194
+  type: 'test'
+  ...
+# Subtest: progress ignores stale, corrupt, false and unapproved entries
+ok 17 - progress ignores stale, corrupt, false and unapproved entries
+  ---
+  duration_ms: 0.370426
+  type: 'test'
+  ...
+# Subtest: SSR storage does not persist server-side
+ok 18 - SSR storage does not persist server-side
+  ---
+  duration_ms: 0.375925
+  type: 'test'
+  ...
+# Subtest: browser storage preserves prior progress and supports failed writes/deletes
+ok 19 - browser storage preserves prior progress and supports failed writes/deletes
+  ---
+  duration_ms: 0.538695
+  type: 'test'
+  ...
+# Subtest: direct route guards and sitemap use public release policy (source integration)
+ok 20 - direct route guards and sitemap use public release policy (source integration)
+  ---
+  duration_ms: 1.989296
+  type: 'test'
+  ...
+# Subtest: production CSP declarations agree and prevent native form submission
+ok 21 - production CSP declarations agree and prevent native form submission
+  ---
+  duration_ms: 0.476834
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.512254
+Syntax inspection: { files: 104, errors: [] }
+
+Offline dependency installation: FAILED (ENOTCACHED, zod-3.25.76 missing). Full build, typecheck, lint, runtime/browser verification not performed.

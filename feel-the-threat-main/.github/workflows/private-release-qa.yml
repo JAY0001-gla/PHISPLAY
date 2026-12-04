@@ -1,0 +1,34 @@
+name: PhisPlay private release verification
+
+# Deliberately manual. No deployment, no push trigger, no write credentials.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Run release verification and development browser QA
+        run: bash scripts/ci-verify.sh
+      - name: Collect verification evidence (including failures)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: phisplay-verification-${{ github.run_id }}
+          path: |
+            ci-results/
+            qa-results/
+          if-no-files-found: warn
+          retention-days: 7

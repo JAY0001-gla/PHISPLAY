@@ -1,0 +1,7 @@
+
+> release:check
+> node scripts/release-check.mjs
+
+RELEASE BLOCKED: CVE-2026-102989 / dependency verification
+node_modules/@tanstack/react-start: 1.168.19 < required stable 1.168.60
+node_modules/@tanstack/start-server-core: 1.169.9 < required stable 1.169.39

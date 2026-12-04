@@ -1,0 +1,976 @@
+
+> test:rooms
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:4739) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: archive initial and reset state includes every supplied entry
+ok 1 - archive initial and reset state includes every supplied entry
+  ---
+  duration_ms: 1.726434
+  type: 'test'
+  ...
+# Subtest: case-insensitive whitespace-normalized multiword search and no matches
+ok 2 - case-insensitive whitespace-normalized multiword search and no matches
+  ---
+  duration_ms: 0.343806
+  type: 'test'
+  ...
+# Subtest: wing, difficulty, query and progress filters intersect
+ok 3 - wing, difficulty, query and progress filters intersect
+  ---
+  duration_ms: 0.205543
+  type: 'test'
+  ...
+# Subtest: experienced filter reflects current completion without mutating input
+ok 4 - experienced filter reflects current completion without mutating input
+  ---
+  duration_ms: 0.249868
+  type: 'test'
+  ...
+# Subtest: home and wing share catalogue and progress components, retain original guide and fonts
+ok 5 - home and wing share catalogue and progress components, retain original guide and fonts
+  ---
+  duration_ms: 1.879779
+  type: 'test'
+  ...
+# Subtest: room loader uses per-simulator lazy imports and a bounded transition
+ok 6 - room loader uses per-simulator lazy imports and a bounded transition
+  ---
+  duration_ms: 1.535042
+  type: 'test'
+  ...
+# Subtest: public briefings do not present invented operation names or incident totals
+ok 7 - public briefings do not present invented operation names or incident totals
+  ---
+  duration_ms: 1.467712
+  type: 'test'
+  ...
+# (node:4740) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bank: every stop point yields the corresponding distinct exposure, with no invented debit
+ok 8 - bank: every stop point yields the corresponding distinct exposure, with no invented debit
+  ---
+  duration_ms: 1.120941
+  type: 'test'
+  ...
+# Subtest: bank: out-of-order grants and backwards moves cannot fabricate or erase exposure
+ok 9 - bank: out-of-order grants and backwards moves cannot fabricate or erase exposure
+  ---
+  duration_ms: 0.204241
+  type: 'test'
+  ...
+# Subtest: bank: replay contains only the reached authorization steps
+ok 10 - bank: replay contains only the reached authorization steps
+  ---
+  duration_ms: 0.607535
+  type: 'test'
+  ...
+# Subtest: bank: UI connects evidence, independent app, safe exit and controlled values
+ok 11 - bank: UI connects evidence, independent app, safe exit and controlled values
+  ---
+  duration_ms: 1.98121
+  type: 'test'
+  ...
+# Subtest: shortcut: no account grant before device permission; device permission requires launch
+ok 12 - shortcut: no account grant before device permission; device permission requires launch
+  ---
+  duration_ms: 0.849061
+  type: 'test'
+  ...
+# Subtest: shortcut: refusals preserve prior exposure and permissions remain distinct
+ok 13 - shortcut: refusals preserve prior exposure and permissions remain distinct
+  ---
+  duration_ms: 0.246814
+  type: 'test'
+  ...
+# Subtest: shortcut: recorded choices do not claim unapproved grants or data theft
+ok 14 - shortcut: recorded choices do not claim unapproved grants or data theft
+  ---
+  duration_ms: 0.356466
+  type: 'test'
+  ...
+# Subtest: shortcut: all four installer refusals end at reconstruction; grants and evidence independent
+ok 15 - shortcut: all four installer refusals end at reconstruction; grants and evidence independent
+  ---
+  duration_ms: 1.956683
+  type: 'test'
+  ...
+# Subtest: shortcut: local avatars exist; ten original stages and sample reply selector retained
+ok 16 - shortcut: local avatars exist; ten original stages and sample reply selector retained
+  ---
+  duration_ms: 1.472841
+  type: 'test'
+  ...
+# Subtest: shared debrief guidance and room-specific styling wired; unsubstantiated case count removed
+ok 17 - shared debrief guidance and room-specific styling wired; unsubstantiated case count removed
+  ---
+  duration_ms: 1.146599
+  type: 'test'
+  ...
+# (node:4741) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: single-window share does not expose private window; full-display share does
+ok 18 - single-window share does not expose private window; full-display share does
+  ---
+  duration_ms: 1.364752
+  type: 'test'
+  ...
+# Subtest: view and control grants are separate, and termination preserves history
+ok 19 - view and control grants are separate, and termination preserves history
+  ---
+  duration_ms: 0.275256
+  type: 'test'
+  ...
+# Subtest: sharing refusal blocks subsequent grants; no financial loss is inferred
+ok 20 - sharing refusal blocks subsequent grants; no financial loss is inferred
+  ---
+  duration_ms: 0.216629
+  type: 'test'
+  ...
+# Subtest: app install requires review and provenance inspection; permission requests cannot precede install
+ok 21 - app install requires review and provenance inspection; permission requests cannot precede install
+  ---
+  duration_ms: 0.7666
+  type: 'test'
+  ...
+# Subtest: app permissions can be granted independently; revocation and removal retain history
+ok 22 - app permissions can be granted independently; revocation and removal retain history
+  ---
+  duration_ms: 0.287894
+  type: 'test'
+  ...
+# Subtest: discarded app cannot be installed or granted access
+ok 23 - discarded app cannot be installed or granted access
+  ---
+  duration_ms: 0.23756
+  type: 'test'
+  ...
+# Subtest: modern policy blocks modeled macro execution even after editing
+ok 24 - modern policy blocks modeled macro execution even after editing
+  ---
+  duration_ms: 0.383354
+  type: 'test'
+  ...
+# Subtest: legacy document editing is not execution; historical hypothetical execution persists
+ok 25 - legacy document editing is not execution; historical hypothetical execution persists
+  ---
+  duration_ms: 0.201216
+  type: 'test'
+  ...
+# Subtest: USB recognition is separate from connection and managed policy denies unknown device
+ok 26 - USB recognition is separate from connection and managed policy denies unknown device
+  ---
+  duration_ms: 0.602738
+  type: 'test'
+  ...
+# Subtest: USB unrestricted comparison retains historical grant after removal; reporting prevents connection
+ok 27 - USB unrestricted comparison retains historical grant after removal; reporting prevents connection
+  ---
+  duration_ms: 0.548639
+  type: 'test'
+  ...
+# Subtest: all four room routes use dedicated investigations, matching evidence IDs and debriefs
+ok 28 - all four room routes use dedicated investigations, matching evidence IDs and debriefs
+  ---
+  duration_ms: 4.91314
+  type: 'test'
+  ...
+# Subtest: device exhibits have distinct layouts, reduced motion, and no actual device or execution APIs
+ok 29 - device exhibits have distinct layouts, reduced motion, and no actual device or execution APIs
+  ---
+  duration_ms: 0.897323
+  type: 'test'
+  ...
+# Subtest: reachable model states preserve exposure history and closure is irreversible
+ok 30 - reachable model states preserve exposure history and closure is irreversible
+  ---
+  duration_ms: 9.330118
+  type: 'test'
+  ...
+# Subtest: all 28 original catalogue entries now have investigation content and explicit dispatch, with explicit catalogue dispatch
+ok 31 - all 28 original catalogue entries now have investigation content and explicit dispatch, with explicit catalogue dispatch
+  ---
+  duration_ms: 3.374843
+  type: 'test'
+  ...
+# (node:4772) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: read-only request policy permits museum and asset requests
+ok 32 - read-only request policy permits museum and asset requests
+  ---
+  duration_ms: 27.632478
+  type: 'test'
+  ...
+# Subtest: unused server function namespace and mutation methods are denied
+ok 33 - unused server function namespace and mutation methods are denied
+  ---
+  duration_ms: 1.111789
+  type: 'test'
+  ...
+# Subtest: version gate rejects vulnerable, missing, nested vulnerable, and prerelease versions
+ok 34 - version gate rejects vulnerable, missing, nested vulnerable, and prerelease versions
+  ---
+  duration_ms: 1.083477
+  type: 'test'
+  ...
+# Subtest: production build invokes the version gate and server wrapper checks requests before dispatch
+ok 35 - production build invokes the version gate and server wrapper checks requests before dispatch
+  ---
+  duration_ms: 0.765467
+  type: 'test'
+  ...
+# Subtest: production CSP restricts script evaluation, external connections, frames and device APIs
+ok 36 - production CSP restricts script evaluation, external connections, frames and device APIs
+  ---
+  duration_ms: 0.675325
+  type: 'test'
+  ...
+# Subtest: debrief never replaces an empty visitor log with hypothetical events and counts only known flags
+ok 37 - debrief never replaces an empty visitor log with hypothetical events and counts only known flags
+  ---
+  duration_ms: 0.76695
+  type: 'test'
+  ...
+# Subtest: public app no longer forwards error objects to a third-party telemetry hook
+ok 38 - public app no longer forwards error objects to a third-party telemetry hook
+  ---
+  duration_ms: 0.277859
+  type: 'test'
+  ...
+# Subtest: room chunk failures are contained inside the room dialog
+ok 39 - room chunk failures are contained inside the room dialog
+  ---
+  duration_ms: 0.545795
+  type: 'test'
+  ...
+# Subtest: room phase progress no longer marks unused legacy steps as completed
+ok 40 - room phase progress no longer marks unused legacy steps as completed
+  ---
+  duration_ms: 0.562239
+  type: 'test'
+  ...
+# (node:4778) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: marketplace claims are not a bank credit; verification alone moves nothing
+ok 41 - marketplace claims are not a bank credit; verification alone moves nothing
+  ---
+  duration_ms: 1.94077
+  type: 'test'
+  ...
+# Subtest: marketplace independently accounts for cash and custody loss, with no duplicate debit or item release
+ok 42 - marketplace independently accounts for cash and custody loss, with no duplicate debit or item release
+  ---
+  duration_ms: 0.22382
+  type: 'test'
+  ...
+# Subtest: marketplace cannot release sample value before the claim or after ending negotiation
+ok 43 - marketplace cannot release sample value before the claim or after ending negotiation
+  ---
+  duration_ms: 0.18966
+  type: 'test'
+  ...
+# Subtest: prize register and opening a claim do not change cash; first and second fees accumulate correctly
+ok 44 - prize register and opening a claim do not change cash; first and second fees accumulate correctly
+  ---
+  duration_ms: 0.262978
+  type: 'test'
+  ...
+# Subtest: prize fees require opening, stopping does not refund an earlier fee
+ok 45 - prize fees require opening, stopping does not refund an earlier fee
+  ---
+  duration_ms: 0.304609
+  type: 'test'
+  ...
+# Subtest: investment display change is not cash: deposit 15000 plus 68000 displayed profit
+ok 46 - investment display change is not cash: deposit 15000 plus 68000 displayed profit
+  ---
+  duration_ms: 0.409484
+  type: 'test'
+  ...
+# Subtest: investment blocked withdrawal and optional additional fee never create cash credit
+ok 47 - investment blocked withdrawal and optional additional fee never create cash credit
+  ---
+  duration_ms: 0.459267
+  type: 'test'
+  ...
+# Subtest: investment action guards prevent out-of-order payment, and stop preserves all prior cash movements
+ok 48 - investment action guards prevent out-of-order payment, and stop preserves all prior cash movements
+  ---
+  duration_ms: 0.253984
+  type: 'test'
+  ...
+# Subtest: all three existing slugs use dedicated investigation components with matching evidence and custom debrief
+ok 49 - all three existing slugs use dedicated investigation components with matching evidence and custom debrief
+  ---
+  duration_ms: 3.621196
+  type: 'test'
+  ...
+# Subtest: new financial exhibits use local schematic actions and distinct responsive environments
+ok 50 - new financial exhibits use local schematic actions and distinct responsive environments
+  ---
+  duration_ms: 3.514799
+  type: 'test'
+  ...
+# Subtest: all reachable model states preserve monotonic cash outflow and valid numeric ledgers
+ok 51 - all reachable model states preserve monotonic cash outflow and valid numeric ledgers
+  ---
+  duration_ms: 0.971041
+  type: 'test'
+  ...
+# (node:4790) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: QR scanning alone does not debit money or settle the original bill
+ok 52 - QR scanning alone does not debit money or settle the original bill
+  ---
+  duration_ms: 1.620078
+  type: 'test'
+  ...
+# Subtest: QR overlay payment and merchant receipt diverge; later inspection cannot reverse it
+ok 53 - QR overlay payment and merchant receipt diverge; later inspection cannot reverse it
+  ---
+  duration_ms: 0.189839
+  type: 'test'
+  ...
+# Subtest: verified merchant selection needs confirmation and settles exactly one bill
+ok 54 - verified merchant selection needs confirmation and settles exactly one bill
+  ---
+  duration_ms: 0.161818
+  type: 'test'
+  ...
+# Subtest: QR cancellation prevents later payment and retains bill
+ok 55 - QR cancellation prevents later payment and retains bill
+  ---
+  duration_ms: 0.246404
+  type: 'test'
+  ...
+# Subtest: refund collect authorization must follow review; money direction is debit
+ok 56 - refund collect authorization must follow review; money direction is debit
+  ---
+  duration_ms: 0.27186
+  type: 'test'
+  ...
+# Subtest: declining and expiry cannot debit or reverse completed authorization
+ok 57 - declining and expiry cannot debit or reverse completed authorization
+  ---
+  duration_ms: 0.177992
+  type: 'test'
+  ...
+# Subtest: customs page visit, disclosure and charge are distinct and irreversible
+ok 58 - customs page visit, disclosure and charge are distinct and irreversible
+  ---
+  duration_ms: 0.46835
+  type: 'test'
+  ...
+# Subtest: customs exit prevents disclosure and charge
+ok 59 - customs exit prevents disclosure and charge
+  ---
+  duration_ms: 0.197511
+  type: 'test'
+  ...
+# Subtest: all three room mappings use investigation contract and registered evidence
+ok 60 - all three room mappings use investigation contract and registered evidence
+  ---
+  duration_ms: 3.053349
+  type: 'test'
+  ...
+# Subtest: rooms never collect actual financial data or invoke camera or payment services
+ok 61 - rooms never collect actual financial data or invoke camera or payment services
+  ---
+  duration_ms: 1.342558
+  type: 'test'
+  ...
+# Subtest: unique visual environments, reduced motion and custom debriefs are connected
+ok 62 - unique visual environments, reduced motion and custom debriefs are connected
+  ---
+  duration_ms: 0.703066
+  type: 'test'
+  ...
+# (node:4805) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: arrest financial outcome depends on transfer, not answering or inspecting
+ok 63 - arrest financial outcome depends on transfer, not answering or inspecting
+  ---
+  duration_ms: 0.699651
+  type: 'test'
+  ...
+# Subtest: arrest independent channel, payment commitment and teardown are connected in source
+ok 64 - arrest independent channel, payment commitment and teardown are connected in source
+  ---
+  duration_ms: 0.562889
+  type: 'test'
+  ...
+# Subtest: recruiter outcomes separate tool execution from account authorization
+ok 65 - recruiter outcomes separate tool execution from account authorization
+  ---
+  duration_ms: 0.150292
+  type: 'test'
+  ...
+# Subtest: recruiter independent register and exposure states are wired; no remote assets
+ok 66 - recruiter independent register and exposure states are wired; no remote assets
+  ---
+  duration_ms: 1.443067
+  type: 'test'
+  ...
+# Subtest: delivery outcomes distinguish link click from payment submission
+ok 67 - delivery outcomes distinguish link click from payment submission
+  ---
+  duration_ms: 0.172073
+  type: 'test'
+  ...
+# Subtest: delivery record mismatch and correct reference
+ok 68 - delivery record mismatch and correct reference
+  ---
+  duration_ms: 0.117023
+  type: 'test'
+  ...
+# Subtest: delivery actual source connects order comparison and preserves aftermath until visitor finishes
+ok 69 - delivery actual source connects order comparison and preserves aftermath until visitor finishes
+  ---
+  duration_ms: 0.54953
+  type: 'test'
+  ...
+# Subtest: case-specific guidance is connected to all three debriefs
+ok 70 - case-specific guidance is connected to all three debriefs
+  ---
+  duration_ms: 0.376204
+  type: 'test'
+  ...
+# (node:4811) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: voice refusal and callback do not move funds; no payment after disconnect
+ok 71 - voice refusal and callback do not move funds; no payment after disconnect
+  ---
+  duration_ms: 1.075425
+  type: 'test'
+  ...
+# Subtest: voice recognition does not move funds; transfer is retained after callback
+ok 72 - voice recognition does not move funds; transfer is retained after callback
+  ---
+  duration_ms: 0.122861
+  type: 'test'
+  ...
+# Subtest: video visual comparison and independent confirmation are not financial events
+ok 73 - video visual comparison and independent confirmation are not financial events
+  ---
+  duration_ms: 0.144953
+  type: 'test'
+  ...
+# Subtest: video payout must be prepared; closing cancels queue but does not undo release
+ok 74 - video payout must be prepared; closing cancels queue but does not undo release
+  ---
+  duration_ms: 0.110803
+  type: 'test'
+  ...
+# Subtest: OTP clock expires at zero, blocks subsequent disclosure and never records a charge
+ok 75 - OTP clock expires at zero, blocks subsequent disclosure and never records a charge
+  ---
+  duration_ms: 0.222658
+  type: 'test'
+  ...
+# Subtest: OTP disclosure before expiry is possible exposure only, and cannot repeat
+ok 76 - OTP disclosure before expiry is possible exposure only, and cannot repeat
+  ---
+  duration_ms: 0.102962
+  type: 'test'
+  ...
+# Subtest: utility deadline does not change service; bill inspection records zero actual dues
+ok 77 - utility deadline does not change service; bill inspection records zero actual dues
+  ---
+  duration_ms: 0.182539
+  type: 'test'
+  ...
+# Subtest: utility sample fee requires inspecting the notice and cannot repeat after closure
+ok 78 - utility sample fee requires inspecting the notice and cannot repeat after closure
+  ---
+  duration_ms: 0.127628
+  type: 'test'
+  ...
+# Subtest: support search, scope inspection and independent order record do not disclose data
+ok 79 - support search, scope inspection and independent order record do not disclose data
+  ---
+  duration_ms: 0.332831
+  type: 'test'
+  ...
+# Subtest: support disclosure requires a viewed scope and establishes no charge
+ok 80 - support disclosure requires a viewed scope and establishes no charge
+  ---
+  duration_ms: 0.293162
+  type: 'test'
+  ...
+# Subtest: five original slugs connect dedicated simulators, matching evidence IDs, new architecture, and debrief guidance
+ok 81 - five original slugs connect dedicated simulators, matching evidence IDs, new architecture, and debrief guidance
+  ---
+  duration_ms: 3.835161
+  type: 'test'
+  ...
+# Subtest: local educational audio assets exist; all rooms avoid credential fields and external access
+ok 82 - local educational audio assets exist; all rooms avoid credential fields and external access
+  ---
+  duration_ms: 0.966804
+  type: 'test'
+  ...
+# Subtest: exhaustive reachable states preserve monotonic sample outflows and nonnegative bounded clocks
+ok 83 - exhaustive reachable states preserve monotonic sample outflows and nonnegative bounded clocks
+  ---
+  duration_ms: 2.798764
+  type: 'test'
+  ...
+# (node:4817) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: page-contained model clamps all edges; independent model can cross document edges
+ok 84 - page-contained model clamps all edges; independent model can cross document edges
+  ---
+  duration_ms: 1.577525
+  type: 'test'
+  ...
+# Subtest: boundary model sanitizes invalid coordinates
+ok 85 - boundary model sanitizes invalid coordinates
+  ---
+  duration_ms: 0.158704
+  type: 'test'
+  ...
+# Subtest: browser outcome tracks disclosure, not observed clues
+ok 86 - browser outcome tracks disclosure, not observed clues
+  ---
+  duration_ms: 0.12187
+  type: 'test'
+  ...
+# Subtest: invoice must be reviewed and prepared before release
+ok 87 - invoice must be reviewed and prepared before release
+  ---
+  duration_ms: 0.145945
+  type: 'test'
+  ...
+# Subtest: holding a transfer never releases funds and cannot erase an existing release
+ok 88 - holding a transfer never releases funds and cannot erase an existing release
+  ---
+  duration_ms: 0.218171
+  type: 'test'
+  ...
+# Subtest: creator account authorization cannot precede sample disclosure
+ok 89 - creator account authorization cannot precede sample disclosure
+  ---
+  duration_ms: 0.148779
+  type: 'test'
+  ...
+# Subtest: creator stopping before disclosure preserves the original account
+ok 90 - creator stopping before disclosure preserves the original account
+  ---
+  duration_ms: 0.267104
+  type: 'test'
+  ...
+# Subtest: replay preserves event order and leaves input unchanged
+ok 91 - replay preserves event order and leaves input unchanged
+  ---
+  duration_ms: 0.272141
+  type: 'test'
+  ...
+# Subtest: dedicated route mappings use the investigation completion contract, with all twelve evidence ids
+ok 92 - dedicated route mappings use the investigation completion contract, with all twelve evidence ids
+  ---
+  duration_ms: 2.843721
+  type: 'test'
+  ...
+# Subtest: new simulators contain no credential collection, external network calls or real payment forms
+ok 93 - new simulators contain no credential collection, external network calls or real payment forms
+  ---
+  duration_ms: 1.105609
+  type: 'test'
+  ...
+# Subtest: distinct navigation and responsive/reduced motion styles are connected
+ok 94 - distinct navigation and responsive/reduced motion styles are connected
+  ---
+  duration_ms: 0.616268
+  type: 'test'
+  ...
+# (node:4838) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: browser recipes cover every original room and contain nonempty actions
+ok 95 - browser recipes cover every original room and contain nonempty actions
+  ---
+  duration_ms: 1.122974
+  type: 'test'
+  ...
+# Subtest: room entry is keyed by slug and test selectors represent the actual shared phase
+ok 96 - room entry is keyed by slug and test selectors represent the actual shared phase
+  ---
+  duration_ms: 0.741543
+  type: 'test'
+  ...
+# Subtest: dependency repair keeps the gate and restores files on unsuccessful resolution
+ok 97 - dependency repair keeps the gate and restores files on unsuccessful resolution
+  ---
+  duration_ms: 0.371918
+  type: 'test'
+  ...
+# (node:4844) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: outcome tracks disclosure, not arbitrary clicks or inspection
+ok 98 - outcome tracks disclosure, not arbitrary clicks or inspection
+  ---
+  duration_ms: 0.984721
+  type: 'test'
+  ...
+# Subtest: observation counts deduplicate and ignore unknown evidence
+ok 99 - observation counts deduplicate and ignore unknown evidence
+  ---
+  duration_ms: 0.167287
+  type: 'test'
+  ...
+# Subtest: story stages include physical phone, mail, browser and aftermath
+ok 100 - story stages include physical phone, mail, browser and aftermath
+  ---
+  duration_ms: 0.769043
+  type: 'test'
+  ...
+# Subtest: original scene implementation connects all seven observations (source integration)
+ok 101 - original scene implementation connects all seven observations (source integration)
+  ---
+  duration_ms: 0.97089
+  type: 'test'
+  ...
+# Subtest: no credential input or real network submission in Mirror Login (source inspection)
+ok 102 - no credential input or real network submission in Mirror Login (source inspection)
+  ---
+  duration_ms: 0.480248
+  type: 'test'
+  ...
+# Subtest: notification timers depend on stage, not screenOn; teardown exists (source inspection)
+ok 103 - notification timers depend on stage, not screenOn; teardown exists (source inspection)
+  ---
+  duration_ms: 0.239833
+  type: 'test'
+  ...
+# (node:4850) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: airport network verification gates confirmed connection; connection alone is not disclosure
+ok 104 - airport network verification gates confirmed connection; connection alone is not disclosure
+  ---
+  duration_ms: 0.90965
+  type: 'test'
+  ...
+# Subtest: airport disclosure requires inspected portal and remains recorded after disconnect
+ok 105 - airport disclosure requires inspected portal and remains recorded after disconnect
+  ---
+  duration_ms: 0.115941
+  type: 'test'
+  ...
+# Subtest: cafe cleartext, verified TLS and invalid certificates produce different journal entries
+ok 106 - cafe cleartext, verified TLS and invalid certificates produce different journal entries
+  ---
+  duration_ms: 0.654775
+  type: 'test'
+  ...
+# Subtest: cafe frame limit and closure prevent unbounded journals; encrypted samples remain non-readable
+ok 107 - cafe frame limit and closure prevent unbounded journals; encrypted samples remain non-readable
+  ---
+  duration_ms: 0.192203
+  type: 'test'
+  ...
+# Subtest: Wi-Fi state never exposes modeled cellular SMS; no cash loss is inferred
+ok 108 - Wi-Fi state never exposes modeled cellular SMS; no cash loss is inferred
+  ---
+  duration_ms: 0.16941
+  type: 'test'
+  ...
+# Subtest: channel cancel blocks further disclosure and disclosure requires purpose inspection
+ok 109 - channel cancel blocks further disclosure and disclosure requires purpose inspection
+  ---
+  duration_ms: 0.089882
+  type: 'test'
+  ...
+# Subtest: session close-window is distinct from server-side invalidation; local sign-out leaves unfamiliar access active
+ok 110 - session close-window is distinct from server-side invalidation; local sign-out leaves unfamiliar access active
+  ---
+  duration_ms: 0.2307
+  type: 'test'
+  ...
+# Subtest: session revocation retains incident history and does not recreate grants
+ok 111 - session revocation retains incident history and does not recreate grants
+  ---
+  duration_ms: 0.112376
+  type: 'test'
+  ...
+# Subtest: session absolute expiry invalidates both modeled grants and bounds clock
+ok 112 - session absolute expiry invalidates both modeled grants and bounds clock
+  ---
+  duration_ms: 0.310998
+  type: 'test'
+  ...
+# Subtest: four original slugs now use independent investigations, matching flags and dedicated debriefs
+ok 113 - four original slugs now use independent investigations, matching flags and dedicated debriefs
+  ---
+  duration_ms: 3.643449
+  type: 'test'
+  ...
+# Subtest: new labs are local-only and use independent styles and reduced-motion support
+ok 114 - new labs are local-only and use independent styles and reduced-motion support
+  ---
+  duration_ms: 5.501737
+  type: 'test'
+  ...
+# Subtest: reachable airport, channel and session states retain historical exposure and never reactivate revoked unfamiliar sessions
+ok 115 - reachable airport, channel and session states retain historical exposure and never reactivate revoked unfamiliar sessions
+  ---
+  duration_ms: 3.110935
+  type: 'test'
+  ...
+# (node:4871) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# MODEL Screen Share Support: 138 states, 1518 transitions; outcomes: Threat Avoided, Mostly Safe, Partial Exposure
+# MODEL Fake Banking APK: 104 states, 1144 transitions; outcomes: Threat Avoided, Mostly Safe, Partial Exposure, High Risk
+# MODEL Macro Document: 132 states, 1320 transitions; outcomes: Threat Avoided, Mostly Safe, High Risk
+# MODEL Malicious USB: 56 states, 448 transitions; outcomes: Threat Avoided, Mostly Safe, High Risk
+# MODEL Evil Twin WiFi: 52 states, 416 transitions; outcomes: Threat Avoided, Mostly Safe, Partial Exposure
+# MODEL Café MITM (up to 4 messages): 1446 states, 7704 transitions; outcomes: Threat Avoided, Mostly Safe, Partial Exposure
+# MODEL WiFi + OTP Intercept: 72 states, 504 transitions; outcomes: Threat Avoided, Mostly Safe, Partial Exposure
+# MODEL Session Hijack: 124 states, 992 transitions; outcomes: Threat Avoided, Mostly Safe, Account Compromised
+# MODEL Familiar Voice: 11 states, 55 transitions; outcomes: Threat Avoided, Mostly Safe, Financial Loss Simulated
+# MODEL AI Video Call: 24 states, 144 transitions; outcomes: Threat Avoided, Mostly Safe, Financial Loss Simulated
+# MODEL 60-Second OTP: 56 states, 280 transitions; outcomes: Threat Avoided, Partial Exposure
+# MODEL Urgency Trap: 58 states, 290 transitions; outcomes: Threat Avoided, Mostly Safe, Financial Loss Simulated
+# MODEL Fake Customer Support: 14 states, 70 transitions; outcomes: Threat Avoided, Mostly Safe, Partial Exposure
+# MODEL OLX Marketplace Scam: 20 states, 100 transitions; outcomes: Threat Avoided, Mostly Safe, Financial Loss Simulated
+# MODEL KBC Fake Lottery: 16 states, 64 transitions; outcomes: Threat Avoided, Mostly Safe, Financial Loss Simulated
+# MODEL Telegram Investment: 24 states, 168 transitions; outcomes: Threat Avoided, Mostly Safe, Financial Loss Simulated
+# MODEL QR Overlay: 26 states, 156 transitions; outcomes: Threat Avoided, Mostly Safe, Financial Loss Simulated
+# MODEL Refund Ghost: 5 states, 20 transitions; outcomes: Mostly Safe, Financial Loss Simulated
+# MODEL Delivery Trap: 5 states, 20 transitions; outcomes: Mostly Safe, Partial Exposure, Financial Loss Simulated
+# MODEL Browser-in-Browser: 4 states, 12 transitions; outcomes: Mostly Safe, Partial Exposure
+# MODEL CEO Email Spoof: 5 states, 20 transitions; outcomes: Mostly Safe, Financial Loss Simulated
+# MODEL Instagram Copyright: 5 states, 20 transitions; outcomes: Mostly Safe, Partial Exposure, Account Compromised
+# Subtest: Reachable state audit: Screen Share Support
+ok 116 - Reachable state audit: Screen Share Support
+  ---
+  duration_ms: 15.290291
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Fake Banking APK
+ok 117 - Reachable state audit: Fake Banking APK
+  ---
+  duration_ms: 5.603076
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Macro Document
+ok 118 - Reachable state audit: Macro Document
+  ---
+  duration_ms: 9.720393
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Malicious USB
+ok 119 - Reachable state audit: Malicious USB
+  ---
+  duration_ms: 1.877447
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Evil Twin WiFi
+ok 120 - Reachable state audit: Evil Twin WiFi
+  ---
+  duration_ms: 1.250773
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Café MITM (up to 4 messages)
+ok 121 - Reachable state audit: Café MITM (up to 4 messages)
+  ---
+  duration_ms: 36.952121
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: WiFi + OTP Intercept
+ok 122 - Reachable state audit: WiFi + OTP Intercept
+  ---
+  duration_ms: 2.250286
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Session Hijack
+ok 123 - Reachable state audit: Session Hijack
+  ---
+  duration_ms: 4.395327
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Familiar Voice
+ok 124 - Reachable state audit: Familiar Voice
+  ---
+  duration_ms: 1.195652
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: AI Video Call
+ok 125 - Reachable state audit: AI Video Call
+  ---
+  duration_ms: 1.3504
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: 60-Second OTP
+ok 126 - Reachable state audit: 60-Second OTP
+  ---
+  duration_ms: 1.636762
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Urgency Trap
+ok 127 - Reachable state audit: Urgency Trap
+  ---
+  duration_ms: 1.373734
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Fake Customer Support
+ok 128 - Reachable state audit: Fake Customer Support
+  ---
+  duration_ms: 0.62473
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: OLX Marketplace Scam
+ok 129 - Reachable state audit: OLX Marketplace Scam
+  ---
+  duration_ms: 0.817835
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: KBC Fake Lottery
+ok 130 - Reachable state audit: KBC Fake Lottery
+  ---
+  duration_ms: 0.690217
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Telegram Investment
+ok 131 - Reachable state audit: Telegram Investment
+  ---
+  duration_ms: 1.129975
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: QR Overlay
+ok 132 - Reachable state audit: QR Overlay
+  ---
+  duration_ms: 0.717157
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Refund Ghost
+ok 133 - Reachable state audit: Refund Ghost
+  ---
+  duration_ms: 0.374182
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Delivery Trap
+ok 134 - Reachable state audit: Delivery Trap
+  ---
+  duration_ms: 0.3321
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Browser-in-Browser
+ok 135 - Reachable state audit: Browser-in-Browser
+  ---
+  duration_ms: 0.377607
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: CEO Email Spoof
+ok 136 - Reachable state audit: CEO Email Spoof
+  ---
+  duration_ms: 0.363496
+  type: 'test'
+  ...
+# Subtest: Reachable state audit: Instagram Copyright
+ok 137 - Reachable state audit: Instagram Copyright
+  ---
+  duration_ms: 0.342044
+  type: 'test'
+  ...
+# Subtest: Café journal capacity holds at twelve messages without discarding history
+ok 138 - Café journal capacity holds at twelve messages without discarding history
+  ---
+  duration_ms: 0.173166
+  type: 'test'
+  ...
+# Subtest: Every original room has distinct reflection and a practical takeaway
+ok 139 - Every original room has distinct reflection and a practical takeaway
+  ---
+  duration_ms: 0.282016
+  type: 'test'
+  ...
+# Subtest: Result labels distinguish actual model events from safety claims
+ok 140 - Result labels distinguish actual model events from safety claims
+  ---
+  duration_ms: 0.344077
+  type: 'test'
+  ...
+# Subtest: Shared experience uses case reflections and neutral guide, with no transformed stage wrapper
+ok 141 - Shared experience uses case reflections and neutral guide, with no transformed stage wrapper
+  ---
+  duration_ms: 0.71262
+  type: 'test'
+  ...
+# Subtest: reporting a document prevents further opening and execution without erasing history
+ok 142 - reporting a document prevents further opening and execution without erasing history
+  ---
+  duration_ms: 0.092506
+  type: 'test'
+  ...
+# Subtest: technical rooms record selected frames, avoid moving hidden objects, and synchronize waveforms with playback
+ok 143 - technical rooms record selected frames, avoid moving hidden objects, and synchronize waveforms with playback
+  ---
+  duration_ms: 0.288655
+  type: 'test'
+  ...
+# Subtest: archive and next case links are present in both entry and debrief
+ok 144 - archive and next case links are present in both entry and debrief
+  ---
+  duration_ms: 0.285291
+  type: 'test'
+  ...
+# Subtest: all 28 active simulator modules have no direct sensitive inputs, native forms, or real device/network execution calls
+ok 145 - all 28 active simulator modules have no direct sensitive inputs, native forms, or real device/network execution calls
+  ---
+  duration_ms: 3.873828
+  type: 'test'
+  ...
+# (node:4882) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: release candidate includes all 28 original rooms and rejects unknown routes
+ok 146 - release candidate includes all 28 original rooms and rejects unknown routes
+  ---
+  duration_ms: 1.562042
+  type: 'test'
+  ...
+# Subtest: all five original wings are accessible; old emotion routes are not
+ok 147 - all five original wings are accessible; old emotion routes are not
+  ---
+  duration_ms: 0.243078
+  type: 'test'
+  ...
+# Subtest: progress preserves prior completion and ignores corrupt, false and unknown entries
+ok 148 - progress preserves prior completion and ignores corrupt, false and unknown entries
+  ---
+  duration_ms: 0.332601
+  type: 'test'
+  ...
+# Subtest: SSR storage does not persist server-side
+ok 149 - SSR storage does not persist server-side
+  ---
+  duration_ms: 0.250019
+  type: 'test'
+  ...
+# Subtest: browser storage preserves prior progress and supports failed writes/deletes
+ok 150 - browser storage preserves prior progress and supports failed writes/deletes
+  ---
+  duration_ms: 0.346991
+  type: 'test'
+  ...
+# Subtest: direct route guards and sitemap use public release policy (source integration)
+ok 151 - direct route guards and sitemap use public release policy (source integration)
+  ---
+  duration_ms: 2.322052
+  type: 'test'
+  ...
+# Subtest: production CSP declarations agree and prevent native form submission
+ok 152 - production CSP declarations agree and prevent native form submission
+  ---
+  duration_ms: 0.241786
+  type: 'test'
+  ...
+1..152
+# tests 152
+# suites 0
+# pass 152
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 781.628583

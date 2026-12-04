@@ -1,0 +1,103 @@
+/** Real browser QA against an explicitly supplied local or staging URL. No deployment. */
+import { createRequire } from 'node:module';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+import { PUBLIC_ROOM_SLUGS, PUBLIC_WING_SLUGS, completionKey } from '../src/lib/release-policy.ts';
+import { paths } from './browser-cases.mjs';
+const base = new URL(process.env.PHISPLAY_QA_URL || 'http://127.0.0.1:5173');
+assert.ok(['http:','https:'].includes(base.protocol) && !base.username && !base.password, 'Use a trusted local or staging HTTP(S) URL');
+const production = process.env.PHISPLAY_QA_MODE === 'production';
+const require = createRequire(import.meta.url);
+const { chromium } = require(resolve(process.env.PHISPLAY_PLAYWRIGHT || '.qa-tools/node_modules/playwright'));
+const output = resolve('qa-results');
+await mkdir(output,{recursive:true});
+const report = { base:base.origin, mode:production?'production':'development', started:new Date().toISOString(), checks:[] };
+const browser=await chromium.launch({headless:true});
+const run=async(name,fn)=>{try{await fn();report.checks.push({name,passed:true});console.log('PASS',name);}catch(error){report.checks.push({name,passed:false,error:String(error)});console.error('FAIL',name,String(error));}};
+const url = p=>new URL(p,base.origin).href;
+try {
+ await run('HTTP routes and production headers',async()=>{
+  for(const path of ['/',...PUBLIC_WING_SLUGS.map(s=>`/c/${s}`),...PUBLIC_ROOM_SLUGS.map(s=>`/a/${s}`)]) {
+   const r=await fetch(url(path),{redirect:'manual'});assert.equal(r.status,200,path);
+   assert.match(r.headers.get('content-type')||'',/text\/html/,path);
+   if(production){assert.match(r.headers.get('content-security-policy')||'',/frame-ancestors 'none'/,path);assert.equal(r.headers.get('x-content-type-options'),'nosniff',path);assert.match(r.headers.get('permissions-policy')||'',/display-capture=\(\)/,path);}
+  }
+  if(production){assert.equal((await fetch(url('/_serverFn/qa-nonexistent'),{redirect:'manual'})).status,404);assert.equal((await fetch(url('/'),{method:'POST',redirect:'manual'})).status,405);}
+  for(const path of ['/a/not-a-real-case','/c/not-a-real-wing','/not-a-real-page'])assert.equal((await fetch(url(path),{redirect:'manual'})).status,404,path);
+ });
+ await run('Mobile navigation keyboard and archive',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const page=await context.newPage();page.setDefaultTimeout(20000);
+  try {
+   await page.goto(url('/'),{waitUntil:'domcontentloaded'});
+   const nav=page.getByRole('navigation',{name:'Museum navigation'});
+   const toggle=nav.getByRole('button',{name:'Menu',exact:true});
+   await toggle.click();
+   const mobile=nav.locator('#museum-mobile-menu');await mobile.waitFor({state:'visible'});
+   await mobile.getByRole('link').first().focus();await page.keyboard.press('Escape');
+   await mobile.waitFor({state:'hidden'});
+   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+   assert.ok(await toggle.evaluate(e=>e===document.activeElement),'Menu must regain focus on Escape');
+   await toggle.click();await mobile.getByRole('link',{name:'Case files',exact:true}).click();
+   await mobile.waitFor({state:'hidden'});
+   const search=page.getByRole('searchbox',{name:'Search cases'});
+   await search.fill('recruiter');
+   assert.equal(await page.locator('.case-card').count(),2);
+   await search.fill('no-match-qa-731');
+   assert.equal(await page.locator('.case-card').count(),0);
+   await page.getByRole('button',{name:'Reset filters',exact:true}).click();
+   assert.equal(await page.locator('.case-card').count(),28);
+  }finally{await context.close();}
+ });
+ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+  const label=String(viewport.width);
+  // Each room receives a fresh browser context, so progress from other rooms cannot conceal bugs.
+  for(const slug of PUBLIC_ROOM_SLUGS)await run(`${label} / ${slug}`,async()=>{
+   const context=await browser.newContext({viewport,reducedMotion:'reduce'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   const errors=[]; const failed=[];
+   page.on('pageerror',e=>errors.push(String(e)));
+   page.on('console',m=>{if(m.type()==='error'&&!/net::ERR_/.test(m.text()))errors.push(m.text());});
+   page.on('requestfailed',r=>{if(new URL(r.url()).origin===base.origin && r.failure()?.errorText!=='net::ERR_ABORTED')failed.push(`${r.url()} ${r.failure()?.errorText}`);});
+   page.on('response',r=>{if(new URL(r.url()).origin===base.origin&&r.status()>=400)failed.push(`${r.status()} ${r.url()}`);});
+   const stage=page.getByTestId('room-stage');const dialog=page.getByRole('dialog',{name:/simulation/i});
+   const enter=page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true});
+   const click=async name=>{await stage.getByRole('button',{name,exact:true}).click();};
+   const overflow=async()=>{const result=await page.evaluate(()=>({document:document.documentElement.scrollWidth-document.documentElement.clientWidth,dialog:(()=>{const e=document.querySelector('[role="dialog"]');return e?e.scrollWidth-e.clientWidth:0;})()}));assert.ok(result.document<=2&&result.dialog<=2,JSON.stringify(result));};
+   try {
+    await page.goto(url(`/a/${slug}`),{waitUntil:'domcontentloaded'});await enter.click();await stage.waitFor({state:'visible'});
+    assert.equal(await stage.getAttribute('data-room'),slug);assert.equal(await stage.getAttribute('data-phase'),'investigation');
+    await stage.getByRole('button').first().waitFor({state:'visible'});await overflow();await page.screenshot({path:resolve(output,`${label}-${slug}-entry.png`)});
+    await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});assert.notEqual(await page.evaluate(()=>document.body.style.overflow),'hidden','Body scroll must be restored');
+    assert.equal(await page.evaluate(k=>localStorage.getItem(k),completionKey(slug)),null,'Exit must not record completion');
+    await enter.click();await stage.waitFor({state:'visible'});
+    for(const name of paths[slug]){await click(name);await overflow();}
+    await page.getByTestId('room-debrief').waitFor({state:'visible'});await stage.locator('.qa-learning').waitFor({state:'visible'});await overflow();
+    await page.waitForFunction(k=>localStorage.getItem(k)==='true',completionKey(slug));
+    await page.screenshot({path:resolve(output,`${label}-${slug}-debrief.png`)});
+    await stage.getByRole('button',{name:'Replay this case',exact:true}).click();await stage.waitFor({state:'visible'});await page.waitForFunction(()=>document.querySelector('[data-testid="room-stage"]')?.getAttribute('data-phase')==='investigation');
+    await dialog.getByRole('button',{name:'Exit Room',exact:true}).click();await dialog.waitFor({state:'hidden'});
+    await page.reload({waitUntil:'domcontentloaded'});assert.equal(await page.evaluate(k=>localStorage.getItem(k),completionKey(slug)),'true','Completion lost after reload');
+    assert.deepEqual(errors,[],'Browser errors');assert.deepEqual(failed,[],'Failed local resources');
+   } catch(error) {await page.screenshot({path:resolve(output,`${label}-${slug}-FAIL.png`)}).catch(()=>{});throw new Error(`${error}\nConsole: ${JSON.stringify(errors)}\nResources: ${JSON.stringify(failed)}`);} finally{await context.close();}
+  });
+ }
+ await run('Same-route next case navigation and history isolation',async()=>{
+  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const page=await context.newPage();page.setDefaultTimeout(20000);
+  try{
+   const slug='mitm-cafe';const index=PUBLIC_ROOM_SLUGS.indexOf(slug);const next=PUBLIC_ROOM_SLUGS[(index+1)%PUBLIC_ROOM_SLUGS.length];
+   await page.goto(url(`/a/${slug}`));await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+   const stage=page.getByTestId('room-stage');
+   for(const name of ['Send sample message','Review experiment'])await stage.getByRole('button',{name,exact:true}).click();
+   const debrief=page.getByTestId('room-debrief');await debrief.waitFor();await debrief.getByRole('link',{name:/Next case:/}).click();
+   await page.waitForURL(url(`/a/${next}`));await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).waitFor();
+   assert.equal(await page.getByRole('dialog',{name:/simulation/i}).count(),0);
+   await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();await stage.waitFor();assert.equal(await stage.getAttribute('data-room'),next);assert.equal(await stage.getAttribute('data-phase'),'investigation');
+   await page.goBack();await page.waitForURL(url(`/a/${slug}`));await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).waitFor();
+   assert.equal(await page.getByRole('dialog',{name:/simulation/i}).count(),0);
+  }finally{await context.close();}
+ });
+} finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
+if(report.checks.some(c=>!c.passed))process.exitCode=1;

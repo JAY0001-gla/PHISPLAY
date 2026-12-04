@@ -1,0 +1,693 @@
+/* Cinematic motion system — GPU-friendly transforms & opacity only */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cinematic-fade,
+  .animate-page-enter,
+  .cinematic-visible,
+  .cinematic-orb,
+  .cinematic-orb-slow,
+  .cinematic-glow-pulse,
+  .cinematic-bg-gradient,
+  .cinematic-bg-gradient::before,
+  .cinematic-loader,
+  .cinematic-stage-enter,
+  .motion-card,
+  .motion-btn,
+  .animate-scale-up,
+  .animate-slide-up-fade,
+  .animate-scan-line,
+  .animate-slide-in-right,
+  .animate-slide-in-left,
+  .chiku3d-bob,
+  .chiku3d-wag,
+  .chiku3d-blink,
+  .chiku3d-shadow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .cinematic-fade.is-visible {
+    opacity: 1 !important;
+  }
+}
+
+/* --- Keyframes --- */
+
+@keyframes cinematic-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cinematic-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cinematic-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cinematic-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-slide-in {
+  animation: cinematic-slide-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cinematic-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+@keyframes cinematic-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(12px, -24px, 0) rotate(3deg);
+  }
+}
+
+@keyframes cinematic-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes cinematic-gradient-shift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+@keyframes cinematic-loader-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes cinematic-loader-fade {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes cinematic-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* --- Utilities --- */
+
+.animate-page-enter {
+  animation: cinematic-fade-in 0.2s ease-out;
+}
+
+.cinematic-visible {
+  animation: cinematic-fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 50ms);
+}
+
+.cinematic-fade {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger, 0) * 50ms);
+}
+
+.cinematic-fade.is-visible {
+  opacity: 1;
+  transform: none;
+  animation: cinematic-fade-in 0.25s ease-out;
+}
+
+/* Gradient shift is transform-based (translate on a 200%-wide pseudo layer)
+   so the animation stays on the compositor instead of repainting a
+   full-screen background every frame. */
+.cinematic-bg-gradient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.cinematic-bg-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  background: linear-gradient(
+    125deg,
+    oklch(0.62 0.24 27 / 0.08) 0%,
+    oklch(0.62 0.22 255 / 0.06) 35%,
+    oklch(0.22 0.01 240 / 0.04) 70%,
+    oklch(0.62 0.24 27 / 0.05) 100%
+  );
+  animation: cinematic-gradient-shift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cinematic-orb {
+  animation: cinematic-float 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cinematic-orb-slow {
+  animation: cinematic-float-slow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cinematic-glow-pulse {
+  box-shadow: 0 0 36px oklch(0.62 0.24 27 / 0.2);
+  animation: cinematic-glow-pulse 4s ease-in-out infinite;
+}
+
+/* Interactive surfaces */
+.motion-card {
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.motion-card:hover {
+  transform: translate3d(0, -4px, 0) scale(1.01)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  box-shadow:
+    0 12px 40px oklch(0 0 0 / 0.35),
+    0 0 0 1px oklch(0.62 0.24 27 / 0.12);
+}
+
+.motion-card:active {
+  transform: translate3d(0, -1px, 0) scale(0.995)
+    rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition-duration: 0.12s;
+}
+
+.motion-card-tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+}
+
+.motion-btn {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.motion-btn:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  box-shadow: 0 8px 24px oklch(0.62 0.24 27 / 0.25);
+}
+
+.motion-btn:active {
+  transform: scale(0.98);
+}
+
+.motion-link {
+  transition:
+    color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion-link:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+/* Mouse-reactive parallax layer */
+.cinematic-parallax {
+  transform: translate3d(
+    calc((var(--mouse-x, 0.5) - 0.5) * var(--parallax-x, 24px)),
+    calc((var(--mouse-y, 0.5) - 0.5) * var(--parallax-y, 24px)),
+    0
+  );
+  transition: transform 0.15s ease-out;
+}
+
+/* Page loader */
+.cinematic-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  pointer-events: none;
+}
+
+.cinematic-loader.is-done {
+  animation: cinematic-loader-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cinematic-loader-bar-track {
+  width: min(280px, 70vw);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: oklch(0.32 0.012 240);
+}
+
+.cinematic-loader-bar-fill {
+  height: 100%;
+  width: 40%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.62 0.24 27),
+    oklch(0.62 0.22 255),
+    transparent
+  );
+  animation: cinematic-loader-bar 1.2s ease-in-out infinite;
+}
+
+/* Stage transition (attack simulation) */
+.cinematic-stage-enter {
+  animation: cinematic-fade-in 0.2s ease-out;
+}
+
+/* Tab panel fade-in (KnowledgeReveal section switches) */
+@keyframes tab-fade-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.animate-fade-in {
+  animation: tab-fade-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes phone-shake {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  15% { transform: rotate(-2deg) translate3d(-3px, 1px, 0); }
+  30% { transform: rotate(1.5deg) translate3d(2px, -1px, 0); }
+  45% { transform: rotate(-1.5deg) translate3d(-2px, 0px, 0); }
+  60% { transform: rotate(1deg) translate3d(1px, 1px, 0); }
+  75% { transform: rotate(-0.5deg) translate3d(-1px, -1px, 0); }
+  90% { transform: rotate(0.5deg) translate3d(1px, 0px, 0); }
+}
+
+.animate-phone-shake {
+  animation: phone-shake 0.5s ease-in-out;
+}
+
+@keyframes coffee-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20%, 60% { transform: translate3d(-1px, 0.5px, 0); }
+  40%, 80% { transform: translate3d(1px, -0.5px, 0); }
+}
+
+.animate-coffee-shake {
+  animation: coffee-shake 0.5s ease-in-out;
+}
+
+/* === Scene 1: Cinematic Phone Lockscreen === */
+
+@keyframes screen-wake {
+  0% {
+    opacity: 0;
+    filter: brightness(0);
+  }
+  30% {
+    opacity: 0.4;
+    filter: brightness(0.3);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.animate-screen-wake {
+  animation: screen-wake 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes notification-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 4px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-notification-slide {
+  animation: notification-slide-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes notification-dismiss {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0) scale(0.85);
+  }
+}
+
+.animate-notification-dismiss {
+  animation: notification-dismiss 0.2s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+@keyframes screen-glow {
+  0%, 100% {
+    opacity: 0;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    opacity: 0.12;
+    box-shadow: 0 0 120px 60px rgba(100, 140, 255, 0.08);
+  }
+}
+
+.animate-screen-glow {
+  animation: screen-glow 4s ease-in-out infinite;
+}
+
+@keyframes charging-led {
+  0%, 45%, 55%, 100% {
+    opacity: 0.3;
+    box-shadow: 0 0 4px 1px rgba(74, 222, 128, 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 8px 3px rgba(74, 222, 128, 0.5);
+  }
+}
+
+.animate-charging-led {
+  animation: charging-led 3s ease-in-out infinite;
+}
+
+@keyframes desk-ambient-pulse {
+  0%, 100% {
+    opacity: 0.03;
+  }
+  50% {
+    opacity: 0.07;
+  }
+}
+
+.animate-desk-ambient {
+  animation: desk-ambient-pulse 5s ease-in-out infinite;
+}
+
+@keyframes phone-vibrate-buzz {
+  0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  10% { transform: rotate(-1deg) translate3d(-2px, 0, 0); }
+  20% { transform: rotate(1deg) translate3d(2px, 0, 0); }
+  30% { transform: rotate(-1deg) translate3d(-1px, 1px, 0); }
+  40% { transform: rotate(0.5deg) translate3d(1px, -1px, 0); }
+  50% { transform: rotate(-0.5deg) translate3d(-1px, 0, 0); }
+  60% { transform: rotate(0.5deg) translate3d(1px, 0, 0); }
+  70% { transform: rotate(0deg) translate3d(0, 0, 0); }
+}
+
+.animate-phone-vibrate {
+  animation: phone-vibrate-buzz 0.6s ease-in-out;
+}
+
+@keyframes swipe-bar-glow {
+  0%, 100% {
+    opacity: 0.35;
+    width: 5rem;
+  }
+  50% {
+    opacity: 0.65;
+    width: 6rem;
+  }
+}
+
+.animate-swipe-bar {
+  animation: swipe-bar-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes clock-colon-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+.animate-colon-blink {
+  animation: clock-colon-blink 1s step-end infinite;
+}
+
+.animate-waveform-panic {
+  animation: waveform-panic ease-in-out infinite alternate;
+}
+
+@keyframes waveform-panic {
+  0% { height: 8px; opacity: 0.5; }
+  50% { height: 32px; opacity: 1; box-shadow: 0 0 10px rgba(255,59,48,0.8); }
+  100% { height: 64px; opacity: 0.8; box-shadow: 0 0 20px rgba(255,59,48,1); }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes vibrate {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+@keyframes siren {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+}
+
+/* --- CHIKU 3D guide mascot (transform/opacity only) --- */
+
+@keyframes chiku3d-bob {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, var(--chiku-bob, -8px), 0);
+  }
+}
+
+.chiku3d-bob {
+  animation: chiku3d-bob 3.4s ease-in-out infinite alternate;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+@keyframes chiku3d-wag {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+.chiku3d-wag {
+  animation: chiku3d-wag 1.05s ease-in-out infinite alternate;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+@keyframes chiku3d-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.08);
+  }
+}
+
+.chiku3d-blink {
+  animation: chiku3d-blink 4.6s linear infinite;
+}
+
+@keyframes chiku3d-shadow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.9);
+  }
+}
+
+.chiku3d-shadow {
+  animation: chiku3d-shadow 3.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* --- Simulator micro-animations (transform/opacity only) --- */
+
+@keyframes scale-up {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-up {
+  animation: scale-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-slide-up-fade {
+  animation: slide-up-fade 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes glitch-slice {
+  0% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(40% 0 10% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(20% 0 50% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 2px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(2px, -2px); }
+}
+
+.animate-glitch {
+  animation: glitch-slice 0.4s infinite linear alternate-reverse;
+}
+

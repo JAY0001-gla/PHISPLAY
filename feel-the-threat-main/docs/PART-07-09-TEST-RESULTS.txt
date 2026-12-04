@@ -1,0 +1,286 @@
+
+> test:rooms
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:5826) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: bank: every stop point yields the corresponding distinct exposure, with no invented debit
+ok 1 - bank: every stop point yields the corresponding distinct exposure, with no invented debit
+  ---
+  duration_ms: 1.216071
+  type: 'test'
+  ...
+# Subtest: bank: out-of-order grants and backwards moves cannot fabricate or erase exposure
+ok 2 - bank: out-of-order grants and backwards moves cannot fabricate or erase exposure
+  ---
+  duration_ms: 0.192043
+  type: 'test'
+  ...
+# Subtest: bank: replay contains only the reached authorization steps
+ok 3 - bank: replay contains only the reached authorization steps
+  ---
+  duration_ms: 0.642907
+  type: 'test'
+  ...
+# Subtest: bank: UI connects evidence, independent app, safe exit and controlled values
+ok 4 - bank: UI connects evidence, independent app, safe exit and controlled values
+  ---
+  duration_ms: 0.88285
+  type: 'test'
+  ...
+# Subtest: shortcut: no account grant before device permission; device permission requires launch
+ok 5 - shortcut: no account grant before device permission; device permission requires launch
+  ---
+  duration_ms: 0.867938
+  type: 'test'
+  ...
+# Subtest: shortcut: refusals preserve prior exposure and permissions remain distinct
+ok 6 - shortcut: refusals preserve prior exposure and permissions remain distinct
+  ---
+  duration_ms: 0.33937
+  type: 'test'
+  ...
+# Subtest: shortcut: recorded choices do not claim unapproved grants or data theft
+ok 7 - shortcut: recorded choices do not claim unapproved grants or data theft
+  ---
+  duration_ms: 0.364546
+  type: 'test'
+  ...
+# Subtest: shortcut: all four installer refusals end at reconstruction; grants and evidence independent
+ok 8 - shortcut: all four installer refusals end at reconstruction; grants and evidence independent
+  ---
+  duration_ms: 1.252785
+  type: 'test'
+  ...
+# Subtest: shortcut: local avatars exist; ten original stages and sample reply selector retained
+ok 9 - shortcut: local avatars exist; ten original stages and sample reply selector retained
+  ---
+  duration_ms: 0.996557
+  type: 'test'
+  ...
+# Subtest: shared debrief guidance and room-specific styling wired; unsubstantiated case count removed
+ok 10 - shared debrief guidance and room-specific styling wired; unsubstantiated case count removed
+  ---
+  duration_ms: 0.678179
+  type: 'test'
+  ...
+# (node:5827) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: arrest financial outcome depends on transfer, not answering or inspecting
+ok 11 - arrest financial outcome depends on transfer, not answering or inspecting
+  ---
+  duration_ms: 1.163743
+  type: 'test'
+  ...
+# Subtest: arrest independent channel, payment commitment and teardown are connected in source
+ok 12 - arrest independent channel, payment commitment and teardown are connected in source
+  ---
+  duration_ms: 0.846817
+  type: 'test'
+  ...
+# Subtest: recruiter outcomes separate tool execution from account authorization
+ok 13 - recruiter outcomes separate tool execution from account authorization
+  ---
+  duration_ms: 0.235487
+  type: 'test'
+  ...
+# Subtest: recruiter independent register and exposure states are wired; no remote assets
+ok 14 - recruiter independent register and exposure states are wired; no remote assets
+  ---
+  duration_ms: 1.373443
+  type: 'test'
+  ...
+# Subtest: delivery outcomes distinguish link click from payment submission
+ok 15 - delivery outcomes distinguish link click from payment submission
+  ---
+  duration_ms: 0.279461
+  type: 'test'
+  ...
+# Subtest: delivery record mismatch and correct reference
+ok 16 - delivery record mismatch and correct reference
+  ---
+  duration_ms: 0.143691
+  type: 'test'
+  ...
+# Subtest: delivery actual source connects order comparison and preserves aftermath until visitor finishes
+ok 17 - delivery actual source connects order comparison and preserves aftermath until visitor finishes
+  ---
+  duration_ms: 0.527146
+  type: 'test'
+  ...
+# Subtest: case-specific guidance is connected to all three debriefs
+ok 18 - case-specific guidance is connected to all three debriefs
+  ---
+  duration_ms: 0.392909
+  type: 'test'
+  ...
+# (node:5828) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: page-contained model clamps all edges; independent model can cross document edges
+ok 19 - page-contained model clamps all edges; independent model can cross document edges
+  ---
+  duration_ms: 2.685055
+  type: 'test'
+  ...
+# Subtest: boundary model sanitizes invalid coordinates
+ok 20 - boundary model sanitizes invalid coordinates
+  ---
+  duration_ms: 0.280383
+  type: 'test'
+  ...
+# Subtest: browser outcome tracks disclosure, not observed clues
+ok 21 - browser outcome tracks disclosure, not observed clues
+  ---
+  duration_ms: 0.242417
+  type: 'test'
+  ...
+# Subtest: invoice must be reviewed and prepared before release
+ok 22 - invoice must be reviewed and prepared before release
+  ---
+  duration_ms: 0.328874
+  type: 'test'
+  ...
+# Subtest: holding a transfer never releases funds and cannot erase an existing release
+ok 23 - holding a transfer never releases funds and cannot erase an existing release
+  ---
+  duration_ms: 0.410435
+  type: 'test'
+  ...
+# Subtest: creator account authorization cannot precede sample disclosure
+ok 24 - creator account authorization cannot precede sample disclosure
+  ---
+  duration_ms: 0.32551
+  type: 'test'
+  ...
+# Subtest: creator stopping before disclosure preserves the original account
+ok 25 - creator stopping before disclosure preserves the original account
+  ---
+  duration_ms: 0.362614
+  type: 'test'
+  ...
+# Subtest: replay preserves event order and leaves input unchanged
+ok 26 - replay preserves event order and leaves input unchanged
+  ---
+  duration_ms: 0.327042
+  type: 'test'
+  ...
+# Subtest: dedicated route mappings use the investigation completion contract, with all twelve evidence ids
+ok 27 - dedicated route mappings use the investigation completion contract, with all twelve evidence ids
+  ---
+  duration_ms: 3.721951
+  type: 'test'
+  ...
+# Subtest: new simulators contain no credential collection, external network calls or real payment forms
+ok 28 - new simulators contain no credential collection, external network calls or real payment forms
+  ---
+  duration_ms: 1.753984
+  type: 'test'
+  ...
+# Subtest: distinct navigation and responsive/reduced motion styles are connected
+ok 29 - distinct navigation and responsive/reduced motion styles are connected
+  ---
+  duration_ms: 0.382773
+  type: 'test'
+  ...
+# (node:5859) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: outcome tracks disclosure, not arbitrary clicks or inspection
+ok 30 - outcome tracks disclosure, not arbitrary clicks or inspection
+  ---
+  duration_ms: 0.901368
+  type: 'test'
+  ...
+# Subtest: observation counts deduplicate and ignore unknown evidence
+ok 31 - observation counts deduplicate and ignore unknown evidence
+  ---
+  duration_ms: 0.192534
+  type: 'test'
+  ...
+# Subtest: story stages include physical phone, mail, browser and aftermath
+ok 32 - story stages include physical phone, mail, browser and aftermath
+  ---
+  duration_ms: 0.774862
+  type: 'test'
+  ...
+# Subtest: original scene implementation connects all seven observations (source integration)
+ok 33 - original scene implementation connects all seven observations (source integration)
+  ---
+  duration_ms: 0.89619
+  type: 'test'
+  ...
+# Subtest: no credential input or real network submission in Mirror Login (source inspection)
+ok 34 - no credential input or real network submission in Mirror Login (source inspection)
+  ---
+  duration_ms: 0.471094
+  type: 'test'
+  ...
+# Subtest: notification timers depend on stage, not screenOn; teardown exists (source inspection)
+ok 35 - notification timers depend on stage, not screenOn; teardown exists (source inspection)
+  ---
+  duration_ms: 0.199984
+  type: 'test'
+  ...
+# (node:5866) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: release contains exactly six approved rooms
+ok 36 - release contains exactly six approved rooms
+  ---
+  duration_ms: 1.896433
+  type: 'test'
+  ...
+# Subtest: only approved wings are public
+ok 37 - only approved wings are public
+  ---
+  duration_ms: 0.246453
+  type: 'test'
+  ...
+# Subtest: progress ignores stale, corrupt, false and unapproved entries
+ok 38 - progress ignores stale, corrupt, false and unapproved entries
+  ---
+  duration_ms: 0.350436
+  type: 'test'
+  ...
+# Subtest: SSR storage does not persist server-side
+ok 39 - SSR storage does not persist server-side
+  ---
+  duration_ms: 0.33255
+  type: 'test'
+  ...
+# Subtest: browser storage preserves prior progress and supports failed writes/deletes
+ok 40 - browser storage preserves prior progress and supports failed writes/deletes
+  ---
+  duration_ms: 0.500337
+  type: 'test'
+  ...
+# Subtest: direct route guards and sitemap use public release policy (source integration)
+ok 41 - direct route guards and sitemap use public release policy (source integration)
+  ---
+  duration_ms: 1.44623
+  type: 'test'
+  ...
+# Subtest: production CSP declarations agree and prevent native form submission
+ok 42 - production CSP declarations agree and prevent native form submission
+  ---
+  duration_ms: 0.434199
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 338.27557
+
+TypeScript syntax inspection:
+{ total: 110, errors: 0 }
+
+Dependency installation blocker:
+npm warn   unstorage@"^2.0.0-alpha.7" from nitro@3.0.260429-beta
+npm warn   node_modules/nitro
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/zod/-/zod-3.25.76.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-03T08_01_20_032Z-debug-0.log

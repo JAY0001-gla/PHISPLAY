@@ -1,0 +1,13 @@
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: unstorage@2.0.0-alpha.7
+npm warn Found: lru-cache@undefined
+npm warn node_modules/nitro/node_modules/lru-cache
+npm warn
+npm warn Could not resolve dependency:
+npm warn peerOptional lru-cache@"^11.2.6" from unstorage@2.0.0-alpha.7
+npm warn node_modules/nitro/node_modules/unstorage
+npm warn   unstorage@"^2.0.0-alpha.7" from nitro@3.0.260429-beta
+npm warn   node_modules/nitro
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/zod/-/zod-3.25.76.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-04T05_11_52_856Z-debug-0.log
