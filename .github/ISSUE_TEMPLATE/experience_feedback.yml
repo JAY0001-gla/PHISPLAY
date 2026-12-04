@@ -1,0 +1,28 @@
+name: Experience feedback
+description: Suggest a learning, accessibility or immersion improvement.
+title: "[Feedback] "
+body:
+  - type: input
+    id: room
+    attributes:
+      label: Room or museum page
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What worked or what felt unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+      description: Keep suggestions educational and fictional.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Privacy
+      options:
+        - label: My feedback contains no personal information, credentials or exploit details.
+          required: true
