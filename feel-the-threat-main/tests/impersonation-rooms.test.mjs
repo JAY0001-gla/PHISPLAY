@@ -133,7 +133,7 @@ test("dedicated route mappings use the investigation completion contract, with a
     assert.match(
       router,
       new RegExp(
-        `case "${slug}":\\s*return <${component} onFlagDiscovered=\\{handleFlagDiscovered\\} onComplete=\\{handleInvestigationComplete\\}`,
+        `case "${slug}":\\s*return\\s*\\(?\\s*<${component}\\s+onFlagDiscovered=\\{handleFlagDiscovered\\}\\s+onComplete=\\{handleInvestigationComplete\\}`,
       ),
     );
     assert.match(room, /onComplete\(/);
@@ -141,7 +141,7 @@ test("dedicated route mappings use the investigation completion contract, with a
     assert.match(section, /"totalFlags": 4/);
     for (const id of flags) {
       assert.ok(section.includes(`"id": "${id}"`));
-      assert.ok(room.includes(`evidence('${id}'`));
+      assert.match(room, new RegExp(`evidence\\(\\s*['"]${id}['"]`));
     }
   }
 });
