@@ -142,14 +142,14 @@ test("five original slugs connect dedicated simulators, matching evidence IDs, n
     assert.match(
       router,
       new RegExp(
-        `case "${slug}":\\s*return <${component} onFlagDiscovered=\\{handleFlagDiscovered\\} onComplete=\\{handleInvestigationComplete\\}`,
+        `case "${slug}":\\s*return\\s*\\(?\\s*<${component}\\s+onFlagDiscovered=\\{handleFlagDiscovered\\}\\s+onComplete=\\{handleInvestigationComplete\\}`,
       ),
     );
     const section = data.split(`  "${slug}": {`)[1].split(/^  "[^"\n]+": \{/m)[0];
     assert.ok(section.includes('"totalFlags": 3'));
     for (const id of flags) {
       assert.ok(section.includes(`"id": "${id}"`));
-      assert.ok(room.includes(`'${id}'`));
+      assert.ok(room.includes(`'${id}'`) || room.includes(`"${id}"`));
     }
     assert.ok(debrief.includes(`sim.slug === "${slug}"`));
     assert.match(room, /onComplete\(/);
