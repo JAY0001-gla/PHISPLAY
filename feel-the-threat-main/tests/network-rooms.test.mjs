@@ -157,14 +157,14 @@ test("four original slugs now use independent investigations, matching flags and
     assert.match(
       route,
       new RegExp(
-        `case "${slug}":\\s*return <${comp} onFlagDiscovered=\\{handleFlagDiscovered\\} onComplete=\\{handleInvestigationComplete\\}`,
+        `case "${slug}":\\s*return\\s*\\(?\\s*<${comp}\\s+onFlagDiscovered=\\{handleFlagDiscovered\\}\\s+onComplete=\\{handleInvestigationComplete\\}`,
       ),
     );
     const block = data.split(`  "${slug}": {`)[1].split(/^  "[^"\n]+": \{/m)[0];
     assert.ok(block.includes('"totalFlags": 3'));
     for (const id of flags) {
       assert.ok(block.includes(`"id": "${id}"`));
-      assert.ok(ui.includes(`'${id}'`));
+      assert.ok(ui.includes(`'${id}'`) || ui.includes(`"${id}"`));
     }
     assert.ok(debrief.includes(`sim.slug === "${slug}"`));
     assert.match(ui, /onComplete\(/);
