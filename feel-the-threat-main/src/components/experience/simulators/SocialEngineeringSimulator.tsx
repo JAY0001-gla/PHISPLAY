@@ -45,7 +45,7 @@ function RecruiterSimulator({
   onInteract: () => void;
   revealMode?: boolean;
 }) {
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<{ sender: string; text: string }[]>([]);
   const [step, setStep] = useState(0);
 
   const script = [

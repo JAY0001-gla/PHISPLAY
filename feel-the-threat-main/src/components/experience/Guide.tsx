@@ -380,7 +380,7 @@ export function Guide({ phase, slug, categoryName, caught }: GuideProps) {
     }
   }, [phase]);
 
-  const roomDialogue: any = DIALOGUE[slug] ?? {};
+  const roomDialogue: Partial<Record<string, string>> = DIALOGUE[slug] ?? {};
 
   const text = (() => {
     if (phase === "intro") return roomDialogue.intro ?? FALLBACK.intro;

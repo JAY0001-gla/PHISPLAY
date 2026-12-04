@@ -175,6 +175,8 @@ function StandardWiFiSimulator({
   );
 }
 
+type PacketRow = { no: number; time: string; src: string; dest: string; proto: string; info: string; body?: string; threat?: boolean };
+
 /* ==================== Wireshark packet sniffer simulator ==================== */
 function WiresharkSniffer({
   email,
@@ -187,8 +189,8 @@ function WiresharkSniffer({
   onComplete: () => void;
   revealMode?: boolean;
 }) {
-  const [packets, setPackets] = useState<any[]>([]);
-  const [selectedPacket, setSelectedPacket] = useState<any | null>(null);
+  const [packets, setPackets] = useState<PacketRow[]>([]);
+  const [selectedPacket, setSelectedPacket] = useState<PacketRow | null>(null);
 
   const initialRows = [
     {
@@ -581,8 +583,8 @@ function WiresharkOtpSniffer({
   onComplete: () => void;
   revealMode?: boolean;
 }) {
-  const [packets, setPackets] = useState<any[]>([]);
-  const [selectedPacket, setSelectedPacket] = useState<any | null>(null);
+  const [packets, setPackets] = useState<PacketRow[]>([]);
+  const [selectedPacket, setSelectedPacket] = useState<PacketRow | null>(null);
 
   const initialRows = [
     {

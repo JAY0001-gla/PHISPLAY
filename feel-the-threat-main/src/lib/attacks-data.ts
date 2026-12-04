@@ -1,4 +1,5 @@
 import {
+  type IconProps,
   KeyRound,
   QrCode,
   Megaphone,
@@ -108,7 +109,7 @@ export type Attack = {
   level: Difficulty;
   hook: string;
   trapped: string;
-  Icon: React.ComponentType<any>;
+  Icon: React.ComponentType<IconProps>;
 };
 
 export const ATTACKS: Attack[] = [
