@@ -14,9 +14,10 @@ const run = (args) => {
   if (result.error || result.status !== 0) throw new Error(`npm ${args.join(' ')} failed (${result.error?.message || result.status})`);
 };
 try {
-  // Keep the exact minimum reviewed version as the new direct dependency floor.
+  // Pin the reviewed patched Vite 7-compatible Start release; a caret may resolve to a Vite 8-only release.
   const pkg = JSON.parse(oldManifest);
-  pkg.dependencies['@tanstack/react-start'] = `^${minimum['@tanstack/react-start']}`;
+  pkg.dependencies['@tanstack/react-start'] = minimum['@tanstack/react-start'];
+  pkg.dependencies['@tanstack/react-router'] = '1.170.41';
   writeFileSync(manifest, JSON.stringify(pkg,null,2)+'\n');
   run(['install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund','--fetch-retries=0']);
   let issues=reviewLock(JSON.parse(readFileSync(lock,'utf8')));
