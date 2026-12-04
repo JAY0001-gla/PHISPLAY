@@ -94,7 +94,7 @@ try {
    const slug='mitm-cafe';const index=PUBLIC_ROOM_SLUGS.indexOf(slug);const next=PUBLIC_ROOM_SLUGS[(index+1)%PUBLIC_ROOM_SLUGS.length];
    await page.goto(url(`/a/${slug}`));await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
    const stage=page.getByTestId('room-stage');
-   for(const name of ['Send sample message','Review experiment'])await stage.getByRole('button',{name,exact:true}).click();
+   for(const name of ['Open laptop / compare transport','Send sample message','Review experiment'])await stage.getByRole('button',{name,exact:true}).click();
    const debrief=page.getByTestId('room-debrief');await debrief.waitFor();await debrief.getByRole('link',{name:/Next case:/}).click();
    await page.waitForURL(url(`/a/${next}`));await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).waitFor();
    assert.equal(await page.getByRole('dialog',{name:/simulation/i}).count(),0);
@@ -276,6 +276,31 @@ try {
     await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
     const story=page.locator(selector);await story.waitFor();
     assert.equal(await story.locator(hidden).count(),0,slug+' revealed its final evidence too early');
+    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png')});
+    for(const name of steps)await story.getByRole('button',{name,exact:true}).click();
+    await page.getByTestId('room-debrief').waitFor();
+   }finally{await context.close();}
+  }
+ });
+ await run('Device and network story batch: reveal experiments on demand',async()=>{
+  const recipes=[
+   ['evil-twin-wifi','.v2-airport','.airport-portal',['Open network settings','Check airport directory','Open incident report']],
+   ['mitm-cafe','.v2-cafe','.cafe-network',['Open laptop / compare transport','Plain HTTP','Send sample message','Verified HTTPS','Send sample message','Invalid certificate','Send sample message','Review experiment']],
+   ['wifi-otp-intercept','.v2-channels','.channels-map',['Inspect network and SMS paths','Join sample guest Wi-Fi','Inspect authorization context','Cancel sample request','Read incident report']],
+   ['session-hijack','.v2-sessions','.sessions-board',['Load hypothetical incident','Close local window','Revoke unfamiliar session','Open reconstruction']],
+   ['screenshare-support','.v2-share','.share-viewer',['Inspect sharing scope','Model sharing one window','End sample session','Open incident report']],
+   ['fake-apk','.v2-apk','.apk-permission',['Review sample object','Inspect publisher record','Cancel installation','Open app audit']],
+   ['macro-doc','.v2-doc','.doc-audit',['Compare document security policies','Modern blocking policy','Inspect source','Report and close attachment','Open reconstruction']],
+   ['malicious-usb','.v2-usb','.usb-flow',['Inspect found object','Hand to security / isolate sample','Open evidence file']]
+  ];
+  for(const [slug,selector,hidden,steps] of recipes){
+   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   try{
+    await page.goto(url('/a/'+slug),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator(selector);await story.waitFor();
+    assert.equal(await story.locator(hidden).count(),0,slug+' revealed its experiment too early');
     await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png')});
     for(const name of steps)await story.getByRole('button',{name,exact:true}).click();
     await page.getByTestId('room-debrief').waitFor();

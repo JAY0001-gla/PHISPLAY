@@ -14,7 +14,7 @@ export const paths = {
   'recruiter-shortcut': ['Withdraw & review','Complete incident review'],
   'urgency-trap': ['Open independent statement','Dismiss warning','Compare claim and reality'],
   'evil-twin-wifi': ['Check airport directory','Open incident report'],
-  'mitm-cafe': ['Plain HTTP','Send sample message','Verified HTTPS','Send sample message','Invalid certificate','Send sample message','Review experiment'],
+  'mitm-cafe': ['Open laptop / compare transport','Plain HTTP','Send sample message','Verified HTTPS','Send sample message','Invalid certificate','Send sample message','Review experiment'],
   'session-hijack': ['Load hypothetical incident','Revoke unfamiliar session','Open reconstruction'],
   'fake-apk': ['Discard notice','Open app audit'],
   'macro-doc': ['Inspect source','Report and close attachment','Open reconstruction'],
