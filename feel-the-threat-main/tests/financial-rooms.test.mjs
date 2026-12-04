@@ -135,14 +135,14 @@ test("all three room mappings use investigation contract and registered evidence
     assert.match(
       router,
       new RegExp(
-        `case "${slug}":\\s*return <${component} onFlagDiscovered=\\{handleFlagDiscovered\\} onComplete=\\{handleInvestigationComplete\\}`,
+        `case "${slug}":\\s*return\\s*\\(?\\s*<${component}\\s+onFlagDiscovered=\\{handleFlagDiscovered\\}\\s+onComplete=\\{handleInvestigationComplete\\}`,
       ),
     );
     const section = data.split(`  "${slug}": {`)[1].split(/^  "[^"\n]+": \{/m)[0];
     assert.ok(section.includes(`"totalFlags": ${flags.length}`));
     for (const flag of flags) {
       assert.ok(section.includes(`"id": "${flag}"`));
-      assert.ok(room.includes(`'${flag}'`));
+      assert.ok(room.includes(`'${flag}'`) || room.includes(`"${flag}"`));
     }
     assert.match(room, /onComplete\(/);
   }
