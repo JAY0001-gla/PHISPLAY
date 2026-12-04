@@ -259,5 +259,28 @@ try {
    }finally{await context.close();}
   }
  });
+ await run('Financial and social story batch: progressive evidence and safe exits',async()=>{
+  const recipes=[
+   ['olx-scam','.v2-market','.market-reconcile',['Open buyer conversation','Inspect claimed payment','Open collection decision','Check independent bank record','End negotiation','Review sale record']],
+   ['kbc-lottery','.v2-prize','.prize-ledger',['Open case envelope','Check sample entry record','Close claim / stop fees','Review claim history']],
+   ['urgency-trap','.v2-utility','.utility-time',['Open utility notification','Advance one simulated minute','Open independent statement','Dismiss warning','Compare claim and reality']],
+   ['otp-60sec','.v2-otp','.otp-clock',['Answer sample call','Expand authorization context','Check own account','End call without disclosure','Read incident report']],
+   ['fake-support','.v2-support','.support-audit',['Look for support','Inspect this support claim','Inspect requested data scope','Close support interaction','Review support incident']],
+   ['delivery-trap','.v2-customs','.customs-audit',['Read shipment notification','Examine schematic fee request','Inspect requested data scope','Close suspicious request without disclosure','Review shipment incident']]
+  ];
+  for(const [slug,selector,hidden,steps] of recipes){
+   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   try{
+    await page.goto(url('/a/'+slug),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator(selector);await story.waitFor();
+    assert.equal(await story.locator(hidden).count(),0,slug+' revealed its final evidence too early');
+    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png')});
+    for(const name of steps)await story.getByRole('button',{name,exact:true}).click();
+    await page.getByTestId('room-debrief').waitFor();
+   }finally{await context.close();}
+  }
+ });
 } finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
 if(report.checks.some(c=>!c.passed))process.exitCode=1;

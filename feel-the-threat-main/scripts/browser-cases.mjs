@@ -9,7 +9,7 @@ export const paths = {
   'qr-overlay': ['Settle later / stop simulation','Compare merchant receipt','Close counter / reconstruct incident'],
   'delivery-trap': ['Close suspicious request without disclosure','Review shipment incident'],
   'screenshare-support': ['Check original service','End sample session','Open incident report'],
-  'otp-60sec': ['Expand authorization context','End call without disclosure','Read incident report'],
+  'otp-60sec': ['Answer sample call','Expand authorization context','End call without disclosure','Read incident report'],
   'fake-recruiter': ['Open Laptop','Open independent careers desk','Check fictional vacancy register','Withdraw application & review'],
   'recruiter-shortcut': ['Withdraw & review','Complete incident review'],
   'urgency-trap': ['Open independent statement','Dismiss warning','Compare claim and reality'],
