@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   Wifi,
   Lock,
@@ -192,7 +192,7 @@ function WiresharkSniffer({
   const [packets, setPackets] = useState<PacketRow[]>([]);
   const [selectedPacket, setSelectedPacket] = useState<PacketRow | null>(null);
 
-  const initialRows = [
+  const initialRows = useMemo<PacketRow[]>(() => [
     {
       no: 1,
       time: "0.000",
@@ -236,13 +236,15 @@ function WiresharkSniffer({
       info: "HTTP/1.1 200 OK (text/html)",
       body: "session_id=8f02ba9841e2cd771aa90f",
     },
-  ];
+  ], [email, pass]);
 
   useEffect(() => {
     if (revealMode) {
       setPackets(initialRows);
       setSelectedPacket(initialRows[3]);
     } else {
+      setPackets([]);
+      setSelectedPacket(null);
       let index = 0;
       const interval = setInterval(() => {
         if (index < initialRows.length) {
@@ -254,7 +256,7 @@ function WiresharkSniffer({
       }, 800);
       return () => clearInterval(interval);
     }
-  }, [revealMode]);
+  }, [revealMode, initialRows]);
 
   return (
     <div className="p-4 bg-zinc-950 text-zinc-300 font-mono text-[9px] min-h-[380px] flex flex-col justify-between animate-fade-in border-t border-zinc-800">
@@ -586,7 +588,7 @@ function WiresharkOtpSniffer({
   const [packets, setPackets] = useState<PacketRow[]>([]);
   const [selectedPacket, setSelectedPacket] = useState<PacketRow | null>(null);
 
-  const initialRows = [
+  const initialRows = useMemo<PacketRow[]>(() => [
     {
       no: 1,
       time: "0.000",
@@ -624,13 +626,15 @@ function WiresharkOtpSniffer({
       info: "HTTP/1.1 200 OK (cleartext transfer approved)",
       body: "status=CLEAR_DEBIT_SUCCESS",
     },
-  ];
+  ], [email, pass, otp]);
 
   useEffect(() => {
     if (revealMode) {
       setPackets(initialRows);
       setSelectedPacket(initialRows[2]);
     } else {
+      setPackets([]);
+      setSelectedPacket(null);
       let index = 0;
       const interval = setInterval(() => {
         if (index < initialRows.length) {
@@ -642,7 +646,7 @@ function WiresharkOtpSniffer({
       }, 800);
       return () => clearInterval(interval);
     }
-  }, [revealMode]);
+  }, [revealMode, initialRows]);
 
   return (
     <div className="p-4 bg-zinc-950 text-zinc-300 font-mono text-[9px] min-h-[380px] flex flex-col justify-between animate-fade-in border-t border-zinc-800">
