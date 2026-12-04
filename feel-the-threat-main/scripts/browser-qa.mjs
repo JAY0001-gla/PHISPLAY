@@ -103,5 +103,44 @@ try {
    assert.equal(await page.getByRole('dialog',{name:/simulation/i}).count(),0);
   }finally{await context.close();}
  });
+ await run('Normal-motion room transitions and narrated audio playback',async()=>{
+  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  const page=await context.newPage();page.setDefaultTimeout(20000);
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  try{
+   await page.goto(url('/a/familiar-voice'),{waitUntil:'domcontentloaded'});
+   await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+   const stage=page.getByTestId('room-stage');
+   await stage.getByRole('button',{name:'Answer',exact:true}).click();
+   const audio=stage.locator('audio[aria-label="Play incoming educational narration"]');
+   await audio.waitFor({state:'visible'});
+   await audio.evaluate(async e=>{await e.play();});
+   await page.waitForFunction(()=>{const a=document.querySelector('audio[aria-label="Play incoming educational narration"]');return a&&!a.paused&&a.currentTime>0.1;});
+   await stage.locator('.voice-wave.speaking').waitFor({state:'visible'});
+   await page.screenshot({path:resolve(output,'normal-motion-voice-playing.png')});
+   await audio.evaluate(e=>e.pause());
+   await stage.locator('.voice-wave.speaking').waitFor({state:'hidden'});
+   await stage.getByRole('button',{name:'End call',exact:true}).click();
+   assert.equal(await audio.count(),0);
+   await stage.getByRole('button',{name:'Model known-contact callback',exact:true}).click();
+   const callback=stage.locator('audio[aria-label="Play known contact educational narration"]');
+   await callback.evaluate(async e=>{await e.play();});
+   await page.waitForFunction(()=>{const a=document.querySelector('audio[aria-label="Play known contact educational narration"]');return a&&!a.paused&&a.currentTime>0.1;});
+   await page.keyboard.press('Escape');
+   await page.getByRole('dialog',{name:/simulation/i}).waitFor({state:'hidden'});
+   assert.equal(await page.locator('audio').count(),0);
+   assert.equal(await page.evaluate(k=>localStorage.getItem(k),completionKey('familiar-voice')),null);
+   await page.goto(url('/a/mirror-login'),{waitUntil:'domcontentloaded'});
+   await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+   await stage.getByRole('button',{name:'Swipe up to unlock',exact:true}).click();
+   await stage.getByRole('button',{name:'End suspicious interaction',exact:true}).click();
+   await page.getByTestId('room-debrief').waitFor({state:'visible'});
+   await stage.getByRole('button',{name:'Replay this case',exact:true}).click();
+   await page.waitForFunction(()=>document.querySelector('[data-testid="room-stage"]')?.getAttribute('data-phase')==='investigation');
+   await page.keyboard.press('Escape');
+   await page.getByRole('dialog',{name:/simulation/i}).waitFor({state:'hidden'});
+   assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+ });
 } finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
 if(report.checks.some(c=>!c.passed))process.exitCode=1;

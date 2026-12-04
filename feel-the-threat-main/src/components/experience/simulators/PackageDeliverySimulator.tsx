@@ -50,6 +50,7 @@ export function PackageDeliverySimulator({
   };
   // Timer for tracking progression
   const [trackingProgress, setTrackingProgress] = useState(0);
+  const trackingProgressRef = useRef(0);
 
   // Intro sequences
   useEffect(() => {
@@ -68,10 +69,11 @@ export function PackageDeliverySimulator({
     }
     if (stage === "tracking-active") {
       // Simulate real-time tracking bar fill before hitting the "issue"
-      let progress = trackingProgress;
+      let progress = trackingProgressRef.current;
       let holdTimer: ReturnType<typeof setTimeout> | undefined;
       const interval = setInterval(() => {
         progress = Math.min(progress + 2, 85);
+        trackingProgressRef.current = progress;
         setTrackingProgress(progress);
         if (progress >= 85) {
           clearInterval(interval);

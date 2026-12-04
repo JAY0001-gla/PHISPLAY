@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Eye,
   ShieldAlert,
@@ -101,11 +101,11 @@ export function InstagramPhish({
   const transitionLock = useRef(false);
   const startedAt = useRef(Date.now());
   const elapsed = () => `T+${Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000))}s`;
-  const schedule = (callback: () => void, delay: number) => {
+  const schedule = useCallback((callback: () => void, delay: number) => {
     const id = setTimeout(() => { timers.current.delete(id); callback(); }, delay);
     timers.current.add(id);
     return id;
-  };
+  }, []);
   useEffect(() => () => { timers.current.forEach(clearTimeout); timers.current.clear(); }, []);
   const [timeline, setTimeline] = useState<ReplayEvent[]>([
     {
@@ -195,21 +195,38 @@ export function InstagramPhish({
     }
   };
 
+  const triggerPhoneBuzz = useCallback(() => {
+    setPhoneShaking(true);
+    schedule(() => setPhoneShaking(false), 500);
+  }, [schedule]);
+  const startAftermath = useCallback(() => {
+    setAftermathPhase(0);
+    triggerPhoneBuzz();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    MIRROR_AFTERMATH.forEach((event, index) => schedule(() => {
+      setAftermathPhase(index + 1);
+      triggerPhoneBuzz();
+      setTimeline(prev => [...prev, { ...event, actor: "attacker" }]);
+    }, reduced ? 0 : [1200, 3000, 5000][index]));
+  }, [schedule, triggerPhoneBuzz]);
+
   // The wake and notification timers must not cancel each other when screenOn changes.
   useEffect(() => {
     if (stage !== "lockscreen") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const activeTimers = timers.current;
     const wake = schedule(() => { setPhoneBuzzed(true); setScreenOn(true); }, reduced ? 0 : 700);
     const settle = schedule(() => setPhoneBuzzed(false), reduced ? 0 : 1250);
     const notice = schedule(() => setNotificationVisible(true), reduced ? 0 : 1450);
-    return () => { [wake, settle, notice].forEach(id => { clearTimeout(id); timers.current.delete(id); }); };
-  }, [stage]);
+    return () => { [wake, settle, notice].forEach(id => { clearTimeout(id); activeTimers.delete(id); }); };
+  }, [stage, schedule]);
 
   useEffect(() => {
     if (stage !== "loading") return;
+    const activeTimers = timers.current;
     const timer = schedule(() => { setStage("notifications"); startAftermath(); }, 1200);
-    return () => { clearTimeout(timer); timers.current.delete(timer); };
-  }, [stage]);
+    return () => { clearTimeout(timer); activeTimers.delete(timer); };
+  }, [stage, schedule, startAftermath]);
 
   const handleChoice = (
     nextStage: Stage,
@@ -264,20 +281,6 @@ export function InstagramPhish({
   const inspect = (id: string, label: string, detail: string) => {
     onFlagDiscovered?.(id);
     addTimelineEvent(label, detail);
-  };
-  const triggerPhoneBuzz = () => {
-    setPhoneShaking(true);
-    schedule(() => setPhoneShaking(false), 500);
-  };
-  const startAftermath = () => {
-    setAftermathPhase(0);
-    triggerPhoneBuzz();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    MIRROR_AFTERMATH.forEach((event, index) => schedule(() => {
-      setAftermathPhase(index + 1);
-      triggerPhoneBuzz();
-      setTimeline(prev => [...prev, { ...event, actor: "attacker" }]);
-    }, reduced ? 0 : [1200, 3000, 5000][index]));
   };
   const handleTimelineComplete = (finalLabel?: string) => {
     if (finished.current) return;
