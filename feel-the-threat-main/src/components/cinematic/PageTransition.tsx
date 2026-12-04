@@ -10,9 +10,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
     previousPath.current = pathname;
     // Focus the new page without overriding router history/hash scroll restoration.
     const frame = requestAnimationFrame(() => {
-      const heading = pageRef.current?.querySelector<HTMLElement>('h1');
+      const heading = pageRef.current?.querySelector<HTMLElement>("h1");
       if (!heading) return;
-      if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+      if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
       heading.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);

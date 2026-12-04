@@ -60,8 +60,6 @@ function RecruiterSimulator({
   const [messages, setMessages] = useState<{ sender: string; text: string }[]>([]);
   const [step, setStep] = useState(0);
 
-
-
   useEffect(() => {
     if (revealMode) {
       setStep(2);

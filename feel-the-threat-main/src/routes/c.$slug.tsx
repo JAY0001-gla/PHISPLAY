@@ -1,10 +1,16 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
-import { getCategory } from '@/lib/attacks-data';
-import { isPublicWing } from '@/lib/release-policy';
-import { useCompletedRooms } from '@/hooks/use-completed-rooms';
-import { ArrowLeft } from '@/components/ui/PhisPlayIcons';
-import { MuseumNav, WingHeader, CaseArchive, GuidePlaque, MuseumFooter } from '@/components/museum/Museum';
-type LoaderData = {slug:string};
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { getCategory } from "@/lib/attacks-data";
+import { isPublicWing } from "@/lib/release-policy";
+import { useCompletedRooms } from "@/hooks/use-completed-rooms";
+import { ArrowLeft } from "@/components/ui/PhisPlayIcons";
+import {
+  MuseumNav,
+  WingHeader,
+  CaseArchive,
+  GuidePlaque,
+  MuseumFooter,
+} from "@/components/museum/Museum";
+type LoaderData = { slug: string };
 export const Route = createFileRoute("/c/$slug")({
   loader: ({ params }): LoaderData => {
     const cat = getCategory(params.slug);
@@ -14,15 +20,19 @@ export const Route = createFileRoute("/c/$slug")({
   head: ({ params }) => {
     const cat = getCategory(params.slug);
     return {
-      links: cat && isPublicWing(params.slug) ? [{ rel: "canonical", href: `https://phisplay.org/c/${params.slug}` }] : [],
-      meta: cat && isPublicWing(params.slug)
-        ? [
-            { title: `${cat.chamberName} — PhisPlay` },
-            { name: "description", content: cat.description },
-            { property: "og:title", content: `${cat.chamberName} — PhisPlay` },
-            { property: "og:description", content: cat.description },
-          ]
-        : [{ title: "Wing unavailable — PhisPlay" }, { name: "robots", content: "noindex" }],
+      links:
+        cat && isPublicWing(params.slug)
+          ? [{ rel: "canonical", href: `https://phisplay.org/c/${params.slug}` }]
+          : [],
+      meta:
+        cat && isPublicWing(params.slug)
+          ? [
+              { title: `${cat.chamberName} — PhisPlay` },
+              { name: "description", content: cat.description },
+              { property: "og:title", content: `${cat.chamberName} — PhisPlay` },
+              { property: "og:description", content: cat.description },
+            ]
+          : [{ title: "Wing unavailable — PhisPlay" }, { name: "robots", content: "noindex" }],
     };
   },
   notFoundComponent: () => (
@@ -45,8 +55,26 @@ export const Route = createFileRoute("/c/$slug")({
 });
 
 function CategoryPage() {
-  const {slug}=Route.useLoaderData() as LoaderData;
-  const cat=getCategory(slug)!;
-  const completed=useCompletedRooms();
-  return <div className="museum-page"><a className="museum-skip" href="#main">Skip to content</a><MuseumNav completed={completed}/><main id="main"><WingHeader cat={cat} completed={completed}/><div className="museum-entry-strip"><GuidePlaque>Every case in this wing is a distinct controlled reconstruction. Take your time and inspect the evidence.</GuidePlaque></div><CaseArchive completed={completed} wing={slug}/></main><MuseumFooter/></div>;
+  const { slug } = Route.useLoaderData() as LoaderData;
+  const cat = getCategory(slug)!;
+  const completed = useCompletedRooms();
+  return (
+    <div className="museum-page">
+      <a className="museum-skip" href="#main">
+        Skip to content
+      </a>
+      <MuseumNav completed={completed} />
+      <main id="main">
+        <WingHeader cat={cat} completed={completed} />
+        <div className="museum-entry-strip">
+          <GuidePlaque>
+            Every case in this wing is a distinct controlled reconstruction. Take your time and
+            inspect the evidence.
+          </GuidePlaque>
+        </div>
+        <CaseArchive completed={completed} wing={slug} />
+      </main>
+      <MuseumFooter />
+    </div>
+  );
 }

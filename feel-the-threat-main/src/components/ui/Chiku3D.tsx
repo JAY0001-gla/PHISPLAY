@@ -46,8 +46,7 @@ function px(v: number, u: number) {
 }
 
 function mix(hex1: string, hex2: string, t: number): string {
-  const parse = (h: string) =>
-    [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const parse = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const [r1, g1, b1] = parse(hex1);
   const [r2, g2, b2] = parse(hex2);
   const lerp = (a: number, b: number) => Math.round(a + (b - a) * t);
@@ -108,8 +107,7 @@ function Extrude({
             style={{
               position: "absolute",
               inset: 0,
-              borderRadius:
-                typeof radius === "number" ? px(radius, u) : radius,
+              borderRadius: typeof radius === "number" ? px(radius, u) : radius,
               background: mix(color, shade, darken),
               transform: `translateZ(${px(z + t * depth, u)})`,
             }}
@@ -217,7 +215,12 @@ function Eye({ u, x, y }: { u: number; x: number; y: number }) {
   );
 }
 
-export function Chiku3D({ size = "md", accent = "#FF4D4D", animate = true, className }: Chiku3DProps) {
+export function Chiku3D({
+  size = "md",
+  accent = "#FF4D4D",
+  animate = true,
+  className,
+}: Chiku3DProps) {
   const u = UNIT[size];
 
   /* Geometry (logical units, front view) */
@@ -274,44 +277,205 @@ export function Chiku3D({ size = "md", accent = "#FF4D4D", animate = true, class
               }}
             >
               {/* shaft */}
-              <Extrude u={u} x={1.1} y={3} w={1.9} h={6.6} depth={3.4} color={SKIN_MID} z={3} radius={0.9} shade="#0c0a12" />
+              <Extrude
+                u={u}
+                x={1.1}
+                y={3}
+                w={1.9}
+                h={6.6}
+                depth={3.4}
+                color={SKIN_MID}
+                z={3}
+                radius={0.9}
+                shade="#0c0a12"
+              />
               {/* spade tip */}
-              <Flat u={u} x={0.3} y={0} w={3.1} h={3.3} color={HORN} z={4.6} radius={1.7} rotate={45} />
+              <Flat
+                u={u}
+                x={0.3}
+                y={0}
+                w={3.1}
+                h={3.3}
+                color={HORN}
+                z={4.6}
+                radius={1.7}
+                rotate={45}
+              />
             </div>
           </div>
 
           {/* Body */}
-          <Extrude u={u} x={body.x} y={body.y} w={body.w} h={body.h} depth={body.depth} color={SKIN} z={body.z} radius={2.6} shade="#0c0a12" />
+          <Extrude
+            u={u}
+            x={body.x}
+            y={body.y}
+            w={body.w}
+            h={body.h}
+            depth={body.depth}
+            color={SKIN}
+            z={body.z}
+            radius={2.6}
+            shade="#0c0a12"
+          />
 
           {/* Chest patch */}
-          <Flat u={u} x={11.4} y={19.4} w={11.2} h={5.4} color={SKIN_LIGHT} z={body.depth + 0.4} radius={2.6} />
+          <Flat
+            u={u}
+            x={11.4}
+            y={19.4}
+            w={11.2}
+            h={5.4}
+            color={SKIN_LIGHT}
+            z={body.depth + 0.4}
+            radius={2.6}
+          />
 
           {/* Paws */}
-          <Flat u={u} x={10.6} y={24.6} w={4.6} h={2.4} color={SKIN_DARK} z={body.depth + 0.6} radius={1.3} />
-          <Flat u={u} x={19} y={24.6} w={4.6} h={2.4} color={SKIN_DARK} z={body.depth + 0.6} radius={1.3} />
+          <Flat
+            u={u}
+            x={10.6}
+            y={24.6}
+            w={4.6}
+            h={2.4}
+            color={SKIN_DARK}
+            z={body.depth + 0.6}
+            radius={1.3}
+          />
+          <Flat
+            u={u}
+            x={19}
+            y={24.6}
+            w={4.6}
+            h={2.4}
+            color={SKIN_DARK}
+            z={body.depth + 0.6}
+            radius={1.3}
+          />
 
           {/* Horns */}
-          <Extrude u={u} x={hornL.x} y={hornL.y} w={hornL.w} h={hornL.h} depth={hornL.depth} color={HORN} z={hornL.z} radius="50% 50% 38% 38% / 82% 82% 26% 26%" shade={HORN_DEEP} rotate={hornL.rotate} rotateOrigin="50% 85%" />
-          <Extrude u={u} x={hornR.x} y={hornR.y} w={hornR.w} h={hornR.h} depth={hornR.depth} color={HORN} z={hornR.z} radius="50% 50% 38% 38% / 82% 82% 26% 26%" shade={HORN_DEEP} rotate={hornR.rotate} rotateOrigin="50% 85%" />
+          <Extrude
+            u={u}
+            x={hornL.x}
+            y={hornL.y}
+            w={hornL.w}
+            h={hornL.h}
+            depth={hornL.depth}
+            color={HORN}
+            z={hornL.z}
+            radius="50% 50% 38% 38% / 82% 82% 26% 26%"
+            shade={HORN_DEEP}
+            rotate={hornL.rotate}
+            rotateOrigin="50% 85%"
+          />
+          <Extrude
+            u={u}
+            x={hornR.x}
+            y={hornR.y}
+            w={hornR.w}
+            h={hornR.h}
+            depth={hornR.depth}
+            color={HORN}
+            z={hornR.z}
+            radius="50% 50% 38% 38% / 82% 82% 26% 26%"
+            shade={HORN_DEEP}
+            rotate={hornR.rotate}
+            rotateOrigin="50% 85%"
+          />
 
           {/* Head */}
-          <Extrude u={u} x={head.x} y={head.y} w={head.w} h={head.h} depth={head.depth} color={SKIN} z={head.z} radius={3} shade="#0c0a12" />
+          <Extrude
+            u={u}
+            x={head.x}
+            y={head.y}
+            w={head.w}
+            h={head.h}
+            depth={head.depth}
+            color={SKIN}
+            z={head.z}
+            radius={3}
+            shade="#0c0a12"
+          />
 
           {/* Face — muzzle, nose, cheeky grin + fangs */}
-          <Flat u={u} x={12.8} y={10.8} w={7.6} h={5.2} color={SKIN_LIGHT} z={head.depth + 0.6} radius={2.6} />
-          <Flat u={u} x={15.2} y={11.5} w={2.6} h={1.9} color={INK} z={head.depth + 1.3} radius={1} />
-          <Flat u={u} x={14.4} y={13.9} w={4.4} h={1.1} color={INK_SOFT} z={head.depth + 1.05} radius={0.55} />
+          <Flat
+            u={u}
+            x={12.8}
+            y={10.8}
+            w={7.6}
+            h={5.2}
+            color={SKIN_LIGHT}
+            z={head.depth + 0.6}
+            radius={2.6}
+          />
+          <Flat
+            u={u}
+            x={15.2}
+            y={11.5}
+            w={2.6}
+            h={1.9}
+            color={INK}
+            z={head.depth + 1.3}
+            radius={1}
+          />
+          <Flat
+            u={u}
+            x={14.4}
+            y={13.9}
+            w={4.4}
+            h={1.1}
+            color={INK_SOFT}
+            z={head.depth + 1.05}
+            radius={0.55}
+          />
           {/* fangs */}
-          <Flat u={u} x={14.9} y={14.3} w={1.2} h={1.5} color={FANG} z={head.depth + 1.15} radius={0.25} rotate={45} />
-          <Flat u={u} x={17.3} y={14.3} w={1.2} h={1.5} color={FANG} z={head.depth + 1.15} radius={0.25} rotate={45} />
+          <Flat
+            u={u}
+            x={14.9}
+            y={14.3}
+            w={1.2}
+            h={1.5}
+            color={FANG}
+            z={head.depth + 1.15}
+            radius={0.25}
+            rotate={45}
+          />
+          <Flat
+            u={u}
+            x={17.3}
+            y={14.3}
+            w={1.2}
+            h={1.5}
+            color={FANG}
+            z={head.depth + 1.15}
+            radius={0.25}
+            rotate={45}
+          />
 
           {/* Glowing eyes */}
           <Eye u={u} x={11.5} y={8.4} />
           <Eye u={u} x={19.5} y={8.4} />
 
           {/* Collar + tag */}
-          <Flat u={u} x={head.x} y={15} w={head.w} h={2.4} color={accent} z={head.depth + 0.7} radius={0.6} />
-          <Flat u={u} x={15.1} y={17.1} w={3} h={3.4} color="#fbbf24" z={head.depth + 1.4} radius={0.8} />
+          <Flat
+            u={u}
+            x={head.x}
+            y={15}
+            w={head.w}
+            h={2.4}
+            color={accent}
+            z={head.depth + 0.7}
+            radius={0.6}
+          />
+          <Flat
+            u={u}
+            x={15.1}
+            y={17.1}
+            w={3}
+            h={3.4}
+            color="#fbbf24"
+            z={head.depth + 1.4}
+            radius={0.8}
+          />
         </div>
       </div>
 

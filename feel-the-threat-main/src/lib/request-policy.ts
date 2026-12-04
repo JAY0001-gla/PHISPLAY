@@ -8,9 +8,11 @@ export function rejectRequest(request: Request): 404 | 405 | null {
       if (next === path) break;
       path = next;
     }
-  } catch { return 404; }
-  if (path.includes('%') || path.includes('\\') || /(?:^|\/)\.\.?($|\/)/.test(path)) return 404;
-  if (/(?:^|\/)_serverfn(?:\/|$)/i.test(path) || request.headers.has('x-tsr-serverfn')) return 404;
-  if (request.method !== 'GET' && request.method !== 'HEAD') return 405;
+  } catch {
+    return 404;
+  }
+  if (path.includes("%") || path.includes("\\") || /(?:^|\/)\.\.?($|\/)/.test(path)) return 404;
+  if (/(?:^|\/)_serverfn(?:\/|$)/i.test(path) || request.headers.has("x-tsr-serverfn")) return 404;
+  if (request.method !== "GET" && request.method !== "HEAD") return 405;
   return null;
 }

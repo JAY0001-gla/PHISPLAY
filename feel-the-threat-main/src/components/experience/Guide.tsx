@@ -29,8 +29,7 @@ const DIALOGUE: Record<string, Partial<Record<string, string>>> = {
       "You've been applying for weeks. When a recruiter finally reaches out with the right role at the right company, the momentum of the process will do most of the attacker's work.",
     interact:
       "Nothing here should feel alarming yet. That's by design — trust is built before the ask.",
-    decide:
-      "The process feels normal. Check what the details actually say before you commit.",
+    decide: "The process feels normal. Check what the details actually say before you commit.",
     caught:
       "There was never a job. The offer letter, the portal, the interview — all scaffolding for one request: install the client and link your account.",
     safe: "You paused at the right moment. The job was the bait; the 'onboarding' client was the payload.",
@@ -72,12 +71,15 @@ const DIALOGUE: Record<string, Partial<Record<string, string>>> = {
     replay: "See exactly how the QR overlay was placed — and where your payment would have landed.",
   },
   "screenshare-support": {
-    "intro": "Compare the local desktop and a fictional remote viewer as sharing scopes and permissions change.",
-    "interact": "Window sharing and display sharing may reveal different content.",
-    "decide": "Private windows can become visible when the entire display is shared.",
-    "caught": "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
-    "safe": "Review what stayed protected and the boundaries you inspected.",
-    "replay": "View-only and control grants are different; ending the session does not erase earlier visibility."
+    intro:
+      "Compare the local desktop and a fictional remote viewer as sharing scopes and permissions change.",
+    interact: "Window sharing and display sharing may reveal different content.",
+    decide: "Private windows can become visible when the entire display is shared.",
+    caught:
+      "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
+    safe: "Review what stayed protected and the boundaries you inspected.",
+    replay:
+      "View-only and control grants are different; ending the session does not erase earlier visibility.",
   },
   "delivery-trap": {
     intro:
@@ -126,28 +128,36 @@ const DIALOGUE: Record<string, Partial<Record<string, string>>> = {
     replay: "Here's the moment the cookie was captured and replayed by the attacker.",
   },
   "fake-apk": {
-    "intro": "Compare an unexpected update notice with an independent bank record. Inspect the sample publisher and separate permission grants.",
-    "interact": "A familiar app name is not verified publisher identity.",
-    "decide": "Check a bank update through the original verified distribution channel.",
-    "caught": "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
-    "safe": "Review what stayed protected and the boundaries you inspected.",
-    "replay": "Installation and special permissions are separate; grants may expose data depending on capabilities."
+    intro:
+      "Compare an unexpected update notice with an independent bank record. Inspect the sample publisher and separate permission grants.",
+    interact: "A familiar app name is not verified publisher identity.",
+    decide: "Check a bank update through the original verified distribution channel.",
+    caught:
+      "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
+    safe: "Review what stayed protected and the boundaries you inspected.",
+    replay:
+      "Installation and special permissions are separate; grants may expose data depending on capabilities.",
   },
   "macro-doc": {
-    "intro": "Inspect an inert report and compare modern blocking policy with a hypothetical legacy policy.",
-    "interact": "An expected-looking document may come from an unexpected source.",
-    "decide": "Viewing, editing and executable content are separate boundaries.",
-    "caught": "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
-    "safe": "Review what stayed protected and the boundaries you inspected.",
-    "replay": "Verify unexpected documents before trusting them; report suspicious attachments."
+    intro:
+      "Inspect an inert report and compare modern blocking policy with a hypothetical legacy policy.",
+    interact: "An expected-looking document may come from an unexpected source.",
+    decide: "Viewing, editing and executable content are separate boundaries.",
+    caught:
+      "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
+    safe: "Review what stayed protected and the boundaries you inspected.",
+    replay: "Verify unexpected documents before trusting them; report suspicious attachments.",
   },
   "malicious-usb": {
-    "intro": "Examine a schematic unknown USB device and compare fictional managed and unrestricted peripheral policies.",
-    "interact": "A physical object may look familiar without being authorized.",
-    "decide": "USB devices can expose different classes of capabilities.",
-    "caught": "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
-    "safe": "Review what stayed protected and the boundaries you inspected.",
-    "replay": "Deny unapproved peripherals and report found hardware; removal is not proof of recovery."
+    intro:
+      "Examine a schematic unknown USB device and compare fictional managed and unrestricted peripheral policies.",
+    interact: "A physical object may look familiar without being authorized.",
+    decide: "USB devices can expose different classes of capabilities.",
+    caught:
+      "Review the fictional exposure recorded in your own timeline. No real compromise occurred.",
+    safe: "Review what stayed protected and the boundaries you inspected.",
+    replay:
+      "Deny unapproved peripherals and report found hardware; removal is not proof of recovery.",
   },
   "urgent-voice": {
     intro:
@@ -198,26 +208,34 @@ const DIALOGUE: Record<string, Partial<Record<string, string>>> = {
     replay: "Here's how the fake copyright appeal was designed to harvest your account details.",
   },
   "olx-scam": {
-    intro: "A fictional buyer claims payment for your used table. Inspect the claim, your own bank record and the collection desk separately.",
-    interact: "A receipt claim is not independently confirmed credit. Receiving a UPI payment does not require entering your UPI PIN.",
+    intro:
+      "A fictional buyer claims payment for your used table. Inspect the claim, your own bank record and the collection desk separately.",
+    interact:
+      "A receipt claim is not independently confirmed credit. Receiving a UPI payment does not require entering your UPI PIN.",
     decide: "Keep the item until the payment is independently confirmed.",
-    caught: "The sample ledger may record an outgoing debit, an unpaid item release, or both. Review your actual actions.",
+    caught:
+      "The sample ledger may record an outgoing debit, an unpaid item release, or both. Review your actual actions.",
     safe: "No sample cash or item was released. Confirm payment through your own bank before handing over an item.",
     replay: "Compare the claimed payment, verified cash movements and custody history.",
   },
   "kbc-lottery": {
-    intro: "An unsolicited fictional prize notice promises ₹25 lakh. Check whether you actually entered the draw.",
+    intro:
+      "An unsolicited fictional prize notice promises ₹25 lakh. Check whether you actually entered the draw.",
     interact: "A demand for upfront payment to release an unexpected prize is a warning sign.",
     decide: "Past fees are not a reason to pay more. You can stop before any additional outflow.",
-    caught: "One or more sample fees were paid; no prize was received. The replay records the actual amount.",
+    caught:
+      "One or more sample fees were paid; no prize was received. The replay records the actual amount.",
     safe: "No sample fee was sent. Independently verify any unexpected prize notice.",
     replay: "Compare the promised amount, actual fees and verified prize receipt.",
   },
   "telegram-investment": {
-    intro: "An unverified group displays investment success claims. Compare the display with independent cash records.",
-    interact: "Reported profits are not proof of actual returns. Verify the operator independently.",
+    intro:
+      "An unverified group displays investment success claims. Compare the display with independent cash records.",
+    interact:
+      "Reported profits are not proof of actual returns. Verify the operator independently.",
     decide: "A displayed gain does not justify an additional payment. Stop if fraud is suspected.",
-    caught: "The sample ledger records capital and any additional fee, with no cash receipt in this scenario.",
+    caught:
+      "The sample ledger records capital and any additional fee, with no cash receipt in this scenario.",
     safe: "No fictional capital or fee was sent. Independently verify investment claims.",
     replay: "Compare the displayed value and actual cash movements from your run.",
   },
@@ -433,7 +451,10 @@ export function Guide({ phase, slug, categoryName, caught }: GuideProps) {
 
   return (
     <div
-      className={cn("rounded-none border-[3px] border-black shadow-[6px_6px_0px_#000] transition-all duration-500 overflow-hidden", borderColor)}
+      className={cn(
+        "rounded-none border-[3px] border-black shadow-[6px_6px_0px_#000] transition-all duration-500 overflow-hidden",
+        borderColor,
+      )}
     >
       {/* Header bar — always visible */}
       <div

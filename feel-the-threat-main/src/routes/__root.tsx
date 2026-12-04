@@ -15,14 +15,21 @@ import { PageTransition } from "@/components/cinematic";
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "16px 16px" }} />
+      <div
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
+          backgroundSize: "16px 16px",
+        }}
+      />
       <div className="max-w-md w-full bg-surface border-[4px] border-black p-10 shadow-[8px_8px_0px_#000] relative">
         <div className="absolute -top-[16px] left-[20px] bg-red-600 text-white font-mono text-[10px] uppercase tracking-widest font-bold px-3 py-1 border-[2px] border-black shadow-[2px_2px_0px_#000]">
           ERR: 404
         </div>
         <h1 className="text-6xl font-display text-foreground mt-4">Signal lost</h1>
         <p className="mt-4 text-sm text-zinc-400 font-mono leading-relaxed border-l-[2px] border-red-500/50 pl-3">
-          This sector got disconnected from the grid. The file you are looking for does not exist in the archive.
+          This sector got disconnected from the grid. The file you are looking for does not exist in
+          the archive.
         </p>
         <div className="mt-8">
           <Link
@@ -45,7 +52,13 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "16px 16px" }} />
+      <div
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)",
+          backgroundSize: "16px 16px",
+        }}
+      />
       <div className="max-w-md w-full bg-surface border-[4px] border-black p-10 shadow-[8px_8px_0px_#000] relative">
         <div className="absolute -top-[16px] left-[20px] bg-amber-500 text-black font-mono text-[10px] uppercase tracking-widest font-bold px-3 py-1 border-[2px] border-black shadow-[2px_2px_0px_#000]">
           SYSTEM FAULT

@@ -1,7 +1,9 @@
-const fs = require('fs');
-let code = fs.readFileSync('src/lib/attacks-data.ts', 'utf8');
+const fs = require("fs");
+let code = fs.readFileSync("src/lib/attacks-data.ts", "utf8");
 
-code = code.replace(/export type CategorySlug =[\s\S]*?export type Category = \{[\s\S]*?\};/, `export type EmotionSlug = 'fear' | 'greed' | 'trust' | 'authority' | 'urgency' | 'ai';
+code = code.replace(
+  /export type CategorySlug =[\s\S]*?export type Category = \{[\s\S]*?\};/,
+  `export type EmotionSlug = 'fear' | 'greed' | 'trust' | 'authority' | 'urgency' | 'ai';
 
 export type CategorySlug = 'phishing' | 'social-engineering' | 'financial-fraud' | 'malware' | 'deepfake';
 
@@ -14,7 +16,8 @@ export type Category = {
   chamberName: string;
   atmosphere: string;
   emotion: string;
-};`);
+};`,
+);
 
 const emotionsArray = `export const EMOTIONS: Category[] = [
   { slug: 'fear', name: 'Fear Wing', short: 'Extortion & Panic', description: 'Explore the cold mechanics of digital extortion, fake arrests, and panic-inducing malware.', tone: 'blue', chamberName: 'The Subzero Chamber', atmosphere: 'Harsh shadows · creeping dread · cold panic', emotion: 'fear' },
@@ -27,9 +30,11 @@ const emotionsArray = `export const EMOTIONS: Category[] = [
 
 `;
 
-code = code.replace('export const CATEGORIES:', emotionsArray + 'export const CATEGORIES:');
+code = code.replace("export const CATEGORIES:", emotionsArray + "export const CATEGORIES:");
 
-code = code.replace(/export type Attack = \{[\s\S]*?\};/, `export type Attack = {
+code = code.replace(
+  /export type Attack = \{[\s\S]*?\};/,
+  `export type Attack = {
   slug: string;
   name: string;
   category: CategorySlug;
@@ -38,34 +43,35 @@ code = code.replace(/export type Attack = \{[\s\S]*?\};/, `export type Attack = 
   hook: string;
   trapped: string;
   Icon: React.ComponentType<any>;
-};`);
+};`,
+);
 
 const mapping = {
-  'mirror-login': 'trust',
-  'browser-in-browser': 'trust',
-  'ceo-email-spoof': 'authority',
-  'refund-ghost': 'greed',
-  'qr-overlay': 'urgency',
-  'delivery-trap': 'urgency',
-  'screenshare-support': 'trust',
-  'otp-60sec': 'urgency',
-  'fake-recruiter': 'greed',
-  'urgency-trap': 'urgency',
-  'evil-twin-wifi': 'trust',
-  'mitm-cafe': 'trust',
-  'session-hijack': 'trust',
-  'fake-apk': 'fear',
-  'macro-doc': 'trust',
-  'malicious-usb': 'trust',
-  'urgent-voice': 'ai',
-  'ai-video-call': 'ai',
-  'digital-arrest': 'fear',
-  'instagram-copyright': 'fear',
-  'olx-scam': 'greed',
-  'kbc-lottery': 'greed',
-  'telegram-investment': 'greed',
-  'fake-support': 'trust',
-  'wifi-otp-intercept': 'trust'
+  "mirror-login": "trust",
+  "browser-in-browser": "trust",
+  "ceo-email-spoof": "authority",
+  "refund-ghost": "greed",
+  "qr-overlay": "urgency",
+  "delivery-trap": "urgency",
+  "screenshare-support": "trust",
+  "otp-60sec": "urgency",
+  "fake-recruiter": "greed",
+  "urgency-trap": "urgency",
+  "evil-twin-wifi": "trust",
+  "mitm-cafe": "trust",
+  "session-hijack": "trust",
+  "fake-apk": "fear",
+  "macro-doc": "trust",
+  "malicious-usb": "trust",
+  "urgent-voice": "ai",
+  "ai-video-call": "ai",
+  "digital-arrest": "fear",
+  "instagram-copyright": "fear",
+  "olx-scam": "greed",
+  "kbc-lottery": "greed",
+  "telegram-investment": "greed",
+  "fake-support": "trust",
+  "wifi-otp-intercept": "trust",
 };
 
 for (const [slug, emotion] of Object.entries(mapping)) {
@@ -73,9 +79,18 @@ for (const [slug, emotion] of Object.entries(mapping)) {
   code = code.replace(regex, `$1\n    emotionCategory: "${emotion}",`);
 }
 
-code = code.replace('CATEGORIES.find((c) => c.slug === slug)', '[...CATEGORIES, ...EMOTIONS].find((c) => c.slug === slug)');
-code = code.replace('export function attacksByCategory(slug: CategorySlug): Attack[] {', 'export function attacksByCategory(slug: CategorySlug | EmotionSlug): Attack[] {');
-code = code.replace('ATTACKS.filter((a) => a.category === slug)', 'ATTACKS.filter((a) => a.category === slug || a.emotionCategory === slug)');
+code = code.replace(
+  "CATEGORIES.find((c) => c.slug === slug)",
+  "[...CATEGORIES, ...EMOTIONS].find((c) => c.slug === slug)",
+);
+code = code.replace(
+  "export function attacksByCategory(slug: CategorySlug): Attack[] {",
+  "export function attacksByCategory(slug: CategorySlug | EmotionSlug): Attack[] {",
+);
+code = code.replace(
+  "ATTACKS.filter((a) => a.category === slug)",
+  "ATTACKS.filter((a) => a.category === slug || a.emotionCategory === slug)",
+);
 
-fs.writeFileSync('src/lib/attacks-data.ts', code);
-console.log('Successfully updated attacks-data.ts');
+fs.writeFileSync("src/lib/attacks-data.ts", code);
+console.log("Successfully updated attacks-data.ts");

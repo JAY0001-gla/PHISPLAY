@@ -25,7 +25,8 @@ const SECURITY_HEADERS = {
   "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()",
+  "Permissions-Policy":
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()",
   "Strict-Transport-Security": "max-age=31536000",
 };
 
@@ -71,9 +72,16 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const blocked = rejectRequest(request);
-      if (blocked !== null) return applySecurityHeaders(new Response(null, {
-        status: blocked, headers: { "Cache-Control": "no-store", ...(blocked === 405 ? { Allow: "GET, HEAD" } : {}) },
-      }));
+      if (blocked !== null)
+        return applySecurityHeaders(
+          new Response(null, {
+            status: blocked,
+            headers: {
+              "Cache-Control": "no-store",
+              ...(blocked === 405 ? { Allow: "GET, HEAD" } : {}),
+            },
+          }),
+        );
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
