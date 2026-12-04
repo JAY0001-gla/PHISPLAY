@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible problem in the public prototype.
+title: "[Bug] "
+body:
+  - type: input
+    id: room
+    attributes:
+      label: Affected room or page
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use fictional sample data only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before submitting
+      options:
+        - label: This is not a security vulnerability report and contains no personal data or credentials.
+          required: true
