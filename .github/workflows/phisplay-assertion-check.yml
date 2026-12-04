@@ -1,0 +1,37 @@
+name: PhisPlay source assertion verification
+on:
+  push:
+    branches: [phisplay-lint-assertions]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phisplay-lint-assertions
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-lint-assertions' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: feel-the-threat-main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify audited dependency lock
+        run: |
+          set -Eeuo pipefail
+          printf '%s  package.json\n%s  package-lock.json\n' c594ef60b1bdb523d50ced6fd8b222f10d677af7f27a0aee9b3336d5f0c8fd7f 8dee1b596e7d45244fd7ab52faf8d875effc2f5f4dc6deba6df6eae3a9140bf4 | sha256sum -c
+          npm ci --no-audit --no-fund
+          node scripts/release-check.mjs --installed
+      - name: Verify source assertions and exhaustive model transitions
+        run: |
+          set -Eeuo pipefail
+          npm run test:rooms
+          npm run audit:source
+          npm run typecheck

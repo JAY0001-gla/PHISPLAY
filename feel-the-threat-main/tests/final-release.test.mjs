@@ -68,10 +68,10 @@ test("debrief never replaces an empty visitor log with hypothetical events and c
   const d = read("src/components/experience/DebriefSystem.tsx");
   assert.doesNotMatch(d, /timeline.length > 0 \? timeline : sim.replay/);
   assert.match(d, /timeline\.map/);
-  assert.match(d, /flags\.filter\(flag => flagsDiscovered.includes\(flag.id\)\)/);
+  assert.match(d, /flags\.filter\(\s*\(?flag\)?\s*=>\s*flagsDiscovered\.includes\(flag\.id\)\s*,?\s*\)/);
   assert.match(
     read("src/components/experience/SimulationExperience.tsx"),
-    /flags\.some\(flag => flag.id === flagId\)/,
+    /flags\.some\(\s*\(?flag\)?\s*=>\s*flag\.id\s*===\s*flagId\s*,?\s*\)/,
   );
 });
 test("public app no longer forwards error objects to a third-party telemetry hook", () => {

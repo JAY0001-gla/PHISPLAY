@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import ts from "typescript";
 import * as devices from "../src/lib/device-room-model.ts";
 import * as network from "../src/lib/network-room-model.ts";
 import * as human from "../src/lib/human-room-model.ts";
@@ -23,11 +24,21 @@ const loss = (outcome, amount) => assert.equal(outcome === "Financial Loss Simul
 // so enumerate all paths up to 4 frames (plus a separate test for the full 12-frame capacity).
 function explore({ name, mod, file, prefix, initial, extra = [], verify, maxFrames }) {
   const lower = prefix[0].toLowerCase() + prefix.slice(1);
-  const union = read(`src/lib/${file}.ts`).match(
-    new RegExp(`export type ${prefix}Action\\s*=([^;]+);`),
+  const filename = `src/lib/${file}.ts`;
+  const source = ts.createSourceFile(filename, read(filename), ts.ScriptTarget.Latest, true);
+  const union = source.statements.find(
+    (node) =>
+      ts.isTypeAliasDeclaration(node) &&
+      node.name.text === `${prefix}Action` &&
+      node.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword),
   );
-  assert.ok(union, name);
-  const actions = [...union[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.ok(union && ts.isUnionTypeNode(union.type), name);
+  const actions = union.type.types.map((member) => {
+    assert.ok(ts.isLiteralTypeNode(member) && ts.isStringLiteral(member.literal), name);
+    return member.literal.text;
+  });
+  assert.ok(actions.length > 0, name);
+  assert.equal(new Set(actions).size, actions.length, name);
   const transition = mod[`${lower}Transition`],
     outcome = mod[`${lower}Outcome`];
   const queue = [initial ?? mod[`initial${prefix}`]],
@@ -386,11 +397,11 @@ test("technical rooms record selected frames, avoid moving hidden objects, and s
   const cafe = read("src/components/experience/simulators/CafeTransportSimulator.tsx"),
     boundary = read("src/components/experience/simulators/BrowserBoundarySimulator.tsx"),
     voice = read("src/components/experience/simulators/FamiliarVoiceLab.tsx");
-  assert.match(cafe, /Message \$\{i\+1\}: \$\{f.kind\}/);
+  assert.match(cafe, /Message \$\{\s*i\s*\+\s*1\s*\}: \$\{f.kind\}/);
   assert.match(cafe, /disabled=\{!s.frames.length\}/);
-  assert.match(boundary, /if\(minimized&&mode==='page'\)/);
-  assert.match(voice, /onPlay=\{\(\)=>setPlaying\(true\)\}/);
-  assert.match(voice, /onEnded=\{\(\)=>setPlaying\(false\)\}/);
+  assert.match(boundary, /if\s*\(\s*minimized\s*&&\s*mode\s*===\s*['"]page['"]\s*\)/);
+  assert.match(voice, /onPlay=\{\s*\(\)\s*=>\s*setPlaying\(true\)\s*\}/);
+  assert.match(voice, /onEnded=\{\s*\(\)\s*=>\s*setPlaying\(false\)\s*\}/);
 });
 test("archive and next case links are present in both entry and debrief", () => {
   for (const path of ["src/routes/a.$slug.tsx", "src/components/experience/DebriefSystem.tsx"]) {

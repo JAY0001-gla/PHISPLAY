@@ -74,11 +74,11 @@ test("bank: UI connects evidence, independent app, safe exit and controlled valu
   assert.match(s, /bankOutcome\(exposure.current\)/);
   assert.match(s, /bankTimeline\(exposure.current, checked\)/);
   assert.match(s, /setStage\("bank-check"\)/);
-  assert.match(s, /\["status","devices","activity"\]/);
+  assert.match(s, /\[\s*"status",\s*"devices",\s*"activity"\s*,?\s*\]/);
   assert.match(s, /return \(\) => clearTimeout\(t\)/);
   assert.match(s, /return \(\) => clearInterval\(t\)/);
   assert.doesNotMatch(s, /<input\b|<form\b|\bfetch\(|1800-202-6161/);
-  assert.match(s, /aria-pressed=\{view===tab\}/);
+  assert.match(s, /aria-pressed=\{\s*view\s*===\s*tab\s*\}/);
 });
 test("shortcut: no account grant before device permission; device permission requires launch", () => {
   assert.deepEqual(shortcutAdvance(EMPTY_SHORTCUT, "account"), EMPTY_SHORTCUT);
@@ -143,7 +143,7 @@ test("shortcut: local avatars exist; ten original stages and sample reply select
     assert.ok(s.includes(`stage === "${stage}"`));
   for (const f of ["shortcut-recruiter.svg", "shortcut-interviewer.svg"])
     assert.ok(existsSync(new URL("../public/room-assets/" + f, import.meta.url)));
-  assert.match(s, /<select aria-label="Choose a fictional reply"/);
+  assert.match(s, /<select\s+aria-label="Choose a fictional reply"/);
   assert.match(s, /Continue to onboarding/);
 });
 test("shared debrief guidance and room-specific styling wired; unsubstantiated case count removed", () => {
