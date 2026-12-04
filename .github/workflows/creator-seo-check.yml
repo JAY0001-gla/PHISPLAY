@@ -1,0 +1,115 @@
+name: PhisPlay creator SEO verification
+on:
+  push:
+    branches: [phisplay-creator-seo]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phisplay-creator-seo
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-creator-seo' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read
+    defaults:
+      run:
+        working-directory: feel-the-threat-main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve the exact audited npm lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          expected_manifest=c594ef60b1bdb523d50ced6fd8b222f10d677af7f27a0aee9b3336d5f0c8fd7f
+          expected_lock=8dee1b596e7d45244fd7ab52faf8d875effc2f5f4dc6deba6df6eae3a9140bf4
+          check() { printf '%s  package.json\n%s  package-lock.json\n' "$expected_manifest" "$expected_lock" | sha256sum -c --status; }
+          check
+          mkdir -p ci-results
+          sha256sum package.json package-lock.json | tee ci-results/lock-hashes.txt
+      - name: Install locked dependencies and run regression checks
+        run: |
+          set -o pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee ci-results/install.log
+          node scripts/release-check.mjs --installed 2>&1 | tee ci-results/security.log
+          npm run test:rooms 2>&1 | tee ci-results/regression.log
+          npm run audit:source 2>&1 | tee ci-results/source-audit.log
+          npm run typecheck 2>&1 | tee ci-results/typecheck.log
+      - name: Compile production application
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee ci-results/build.log
+      - name: Audit locked dependencies
+        run: npm audit --audit-level=high --json > ci-results/npm-audit.json
+      - name: Collect lint findings without flooding logs
+        continue-on-error: true
+        run: npm run lint -- --format json > ci-results/lint.json
+      - name: Install browser tooling
+        run: |
+          npm install --prefix .qa-tools --no-save --package-lock=false playwright
+          .qa-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Production preview and all-room browser walkthroughs
+        run: |
+          set -Eeuo pipefail
+          export PHISPLAY_QA_URL=http://127.0.0.1:4173
+          export PHISPLAY_QA_MODE=production
+          export NODE_ENV=production
+          setsid npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >ci-results/preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill -- -"$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 45); do
+            if curl -fsS --max-time 5 "$PHISPLAY_QA_URL/" -o ci-results/homepage.html; then ready=1; break; fi
+            kill -0 "$server_pid" 2>/dev/null || break
+            sleep 2
+          done
+          if test "$ready" != 1; then cat ci-results/preview.log; exit 1; fi
+          curl -sS -D ci-results/homepage-headers.txt -o /dev/null "$PHISPLAY_QA_URL/"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from './.qa-tools/node_modules/playwright/index.mjs';
+          const browser = await chromium.launch({headless:true});
+          try {
+            for (const width of [1440,390]) {
+              const page = await browser.newPage({viewport:{width,height:844}});
+              const errors=[];
+              page.on('pageerror',error=>errors.push(error.message));
+              await page.goto(process.env.PHISPLAY_QA_URL+'/',{waitUntil:'networkidle'});
+              assert.equal(await page.locator('meta[name="author"]').getAttribute('content'),'Jay Sharma');
+              const graphs=await page.locator('script[type="application/ld+json"]').allTextContents();
+              const graph=graphs.map(JSON.parse).find(data=>data['@graph']?.some(node=>node['@type']==='Person'));
+              assert.ok(graph,'Creator graph missing');
+              const person=graph['@graph'].find(node=>node['@type']==='Person');
+              const site=graph['@graph'].find(node=>node['@type']==='WebSite');
+              assert.equal(person.name,'Jay Sharma');
+              assert.equal(site.creator['@id'],person['@id']);
+              const footer=page.locator('.museum-creator-credit');
+              await footer.scrollIntoViewIfNeeded();
+              assert.match(await footer.innerText(),/Created by Jay Sharma/);
+              assert.equal(await footer.getByRole('link',{name:'GitHub'}).getAttribute('href'),'https://github.com/JAY0001-gla');
+              assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+              await footer.screenshot({path:'ci-results/creator-footer-'+width+'.png',animations:'disabled'});
+              assert.deepEqual(errors,[]);
+              await page.close();
+            }
+          } finally {await browser.close();}
+          JS
+          timeout 45m npm run qa:browser 2>&1 | tee ci-results/browser-qa.log
+      - name: Collect real verification evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: phisplay-creator-seo-evidence
+          path: |
+            feel-the-threat-main/ci-results/
+            feel-the-threat-main/qa-results/
+          if-no-files-found: warn
+          retention-days: 7
