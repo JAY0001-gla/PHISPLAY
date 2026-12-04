@@ -307,5 +307,26 @@ try {
    }finally{await context.close();}
   }
  });
+ await run('Office and identity story batch: progressive records and safe exits',async()=>{
+  const recipes=[
+   ['ai-video-call','.v2-video','.video-records',['Join schematic meeting','Open office authorization desk','Check approval record','Leave meeting','Reconstruct meeting']],
+   ['ceo-email-spoof','.v2-invoice','.invoice-ledger h3',['Open control register','Stop / place on hold','Review completed ledger']],
+   ['instagram-copyright','.v2-creator','.creator-notes h3',['Open notebook','End interaction / review case']],
+   ['browser-in-browser','.v2-boundary','.boundary-window',['Explore access request','Hide parent','Independent model','Leave request / review findings']]
+  ];
+  for(const [slug,selector,hidden,steps] of recipes){
+   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   try{
+    await page.goto(url('/a/'+slug),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator(selector);await story.waitFor();
+    assert.equal(await story.locator(hidden).count(),0,slug+' revealed its experiment too early');
+    await page.screenshot({path:resolve(output,'batch-'+slug+'-entry.png')});
+    for(const name of steps)await story.getByRole('button',{name,exact:true}).click();
+    await page.getByTestId('room-debrief').waitFor();
+   }finally{await context.close();}
+  }
+ });
 } finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
 if(report.checks.some(c=>!c.passed))process.exitCode=1;
