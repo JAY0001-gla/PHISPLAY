@@ -227,5 +227,37 @@ try {
    }finally{await context.close();}
   }
  });
+ await run('Refund story: declined, expired and authorized requests preserve independent records',async()=>{
+  for(const route of ['declined','expired','authorized']){
+   const context=await browser.newContext({viewport:{width:route==='authorized'?1440:390,height:844},reducedMotion:'no-preference'});
+   const page=await context.newPage();page.setDefaultTimeout(20000);
+   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+   try{
+    await page.goto(url('/a/refund-ghost'),{waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'ENTER EXPERIENCE',exact:true}).click();
+    const story=page.locator('.rg-story');
+    const click=async name=>story.getByRole('button',{name,exact:true}).click();
+    await story.waitFor();
+    assert.equal(await story.locator('.rg-ledger').count(),0);
+    await story.getByRole('button',{name:/Refund message/}).click();
+    await click('Open wallet request');
+    await click('Review collect request');
+    await click('Compare credit and debit');
+    await click('Open independent refund status');
+    await click('Return to previous screen');
+    if(route==='authorized')await click('Model authorizing outgoing debit');
+    else if(route==='expired')await click('Advance sample time to expiry');
+    else await click('Decline request');
+    await click('Reconcile wallet and refund');
+    const ledger=story.locator('.rg-ledger');
+    await ledger.waitFor();
+    assert.deepEqual(await ledger.locator('b').allTextContents(),route==='authorized'?['₹8,200','₹0','₹2,499','₹5,701']:['₹8,200','₹0','₹0','₹8,200']);
+    await page.screenshot({path:resolve(output,'refund-story-'+route+'.png')});
+    await click('Close ledger / review case');
+    await page.getByTestId('room-debrief').waitFor();
+    assert.deepEqual(errors,[]);
+   }finally{await context.close();}
+  }
+ });
 } finally {await browser.close();report.finished=new Date().toISOString();await writeFile(resolve(output,'browser-report.json'),JSON.stringify(report,null,2)+'\n');}
 if(report.checks.some(c=>!c.passed))process.exitCode=1;

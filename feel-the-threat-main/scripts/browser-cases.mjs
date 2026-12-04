@@ -5,7 +5,7 @@ export const paths = {
   'mirror-login': ['Swipe up to unlock','End suspicious interaction'],
   'browser-in-browser': ['Explore access request','Hide parent','Independent model','Leave request / review findings'],
   'ceo-email-spoof': ['Stop / place on hold','Review completed ledger'],
-  'refund-ghost': ['Review collect request','Decline request','Close ledger / review case'],
+  'refund-ghost': ['Decline request','Reconcile wallet and refund','Close ledger / review case'],
   'qr-overlay': ['Settle later / stop simulation','Compare merchant receipt','Close counter / reconstruct incident'],
   'delivery-trap': ['Close suspicious request without disclosure','Review shipment incident'],
   'screenshare-support': ['Check original service','End sample session','Open incident report'],
