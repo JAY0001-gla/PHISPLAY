@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  QrCode,
-  AlertTriangle,
-  Smartphone,
-} from "lucide-react";
+import { QrCode, AlertTriangle, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Props = {

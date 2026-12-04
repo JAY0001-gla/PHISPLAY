@@ -2,9 +2,12 @@ import { cn } from "@/lib/utils";
 import { SIM_PHASES, type SimPhase } from "@/lib/simulation-content";
 
 export function PhaseProgress({ phase }: { phase: SimPhase }) {
-  const phases = phase === "investigation" || phase === "consequence" || phase === "debrief"
-    ? SIM_PHASES.filter(p => ["investigation", "consequence", "debrief"].includes(p.id))
-    : SIM_PHASES.filter(p => ["intro", "interact", "decide", "reveal", "replay"].includes(p.id));
+  const phases =
+    phase === "investigation" || phase === "consequence" || phase === "debrief"
+      ? SIM_PHASES.filter((p) => ["investigation", "consequence", "debrief"].includes(p.id))
+      : SIM_PHASES.filter((p) =>
+          ["intro", "interact", "decide", "reveal", "replay"].includes(p.id),
+        );
   const current = phases.findIndex((p) => p.id === phase);
 
   return (

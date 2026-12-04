@@ -15,11 +15,7 @@ import { Chiku3D } from "@/components/ui/Chiku3D";
 import { cn } from "@/lib/utils";
 import type { OutcomeType, ReplayEvent } from "@/lib/simulation-content";
 
-type TelegramStage =
-  | "invite"
-  | "group"
-  | "signal"
-  | "dashboard";
+type TelegramStage = "invite" | "group" | "signal" | "dashboard";
 
 type Props = {
   slug: string;
@@ -136,13 +132,15 @@ export function TelegramSimulator({ onInteract, revealMode, onComplete, onFlagDi
               className="text-white leading-relaxed font-sans text-xl md:text-2xl pl-8 py-4 animate-fade-in drop-shadow-lg font-medium"
               key={stage}
             >
-              {
-                stage === "invite" ? "Inbound message from compromised contact. Malicious group invite detected." :
-                stage === "group" ? "Target joined manipulated channel. Bot swarm active. Social proof established." :
-                stage === "signal" ? "Artificial urgency sequence triggered. FOMO thresholds exceeded." :
-                stage === "dashboard" ? "Target redirected to fraudulent extraction portal." :
-                "Tracking incident progress..."
-              }
+              {stage === "invite"
+                ? "Inbound message from compromised contact. Malicious group invite detected."
+                : stage === "group"
+                  ? "Target joined manipulated channel. Bot swarm active. Social proof established."
+                  : stage === "signal"
+                    ? "Artificial urgency sequence triggered. FOMO thresholds exceeded."
+                    : stage === "dashboard"
+                      ? "Target redirected to fraudulent extraction portal."
+                      : "Tracking incident progress..."}
             </p>
           </div>
         </div>
@@ -161,13 +159,13 @@ export function TelegramSimulator({ onInteract, revealMode, onComplete, onFlagDi
         >
           {/* Status Bar */}
           {stage !== "dashboard" && (
-              <div className="relative z-20 h-8 flex justify-between items-center px-6 text-[10px] font-semibold text-white/70 shrink-0 mt-0.5 select-none bg-black">
-                <span className="tabular-nums font-sans">11:42</span>
-                <div className="flex gap-1.5 items-center">
-                  <span className="w-3 h-2 border border-white/30 rounded-sm" />
-                </div>
+            <div className="relative z-20 h-8 flex justify-between items-center px-6 text-[10px] font-semibold text-white/70 shrink-0 mt-0.5 select-none bg-black">
+              <span className="tabular-nums font-sans">11:42</span>
+              <div className="flex gap-1.5 items-center">
+                <span className="w-3 h-2 border border-white/30 rounded-sm" />
               </div>
-            )}
+            </div>
+          )}
 
           <div className="flex-1 min-h-0 relative overflow-hidden bg-[#0c0c0c] flex flex-col">
             {/* SCENE 1: FRIEND INVITE */}
@@ -247,8 +245,12 @@ export function TelegramSimulator({ onInteract, revealMode, onComplete, onFlagDi
                         <span className="text-[10px] text-emerald-500/80 block font-sans uppercase tracking-widest blur-[0.3px]">
                           Transaction Succesful
                         </span>
-                        <span className="font-bold text-lg text-emerald-400/90 tracking-tighter blur-[0.2px]">₹ 42,500.00</span>
-                        <div className="text-[7px] text-zinc-600 mt-1 uppercase">Ref: IMPS/2026/0921</div>
+                        <span className="font-bold text-lg text-emerald-400/90 tracking-tighter blur-[0.2px]">
+                          ₹ 42,500.00
+                        </span>
+                        <div className="text-[7px] text-zinc-600 mt-1 uppercase">
+                          Ref: IMPS/2026/0921
+                        </div>
                       </div>
                       unbelievable returns. going for vip tier today!
                     </div>
@@ -385,8 +387,6 @@ export function TelegramSimulator({ onInteract, revealMode, onComplete, onFlagDi
                 </div>
               </div>
             )}
-
-
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   Wifi,
   Lock,
@@ -175,7 +175,16 @@ function StandardWiFiSimulator({
   );
 }
 
-type PacketRow = { no: number; time: string; src: string; dest: string; proto: string; info: string; body?: string; threat?: boolean };
+type PacketRow = {
+  no: number;
+  time: string;
+  src: string;
+  dest: string;
+  proto: string;
+  info: string;
+  body?: string;
+  threat?: boolean;
+};
 
 /* ==================== Wireshark packet sniffer simulator ==================== */
 function WiresharkSniffer({
@@ -192,57 +201,62 @@ function WiresharkSniffer({
   const [packets, setPackets] = useState<PacketRow[]>([]);
   const [selectedPacket, setSelectedPacket] = useState<PacketRow | null>(null);
 
-  const initialRows = [
-    {
-      no: 1,
-      time: "0.000",
-      src: "192.168.1.14",
-      dest: "8.8.8.8",
-      proto: "DNS",
-      info: "Standard query A accounts.google.com",
-    },
-    {
-      no: 2,
-      time: "0.045",
-      src: "8.8.8.8",
-      dest: "192.168.1.14",
-      proto: "DNS",
-      info: "Standard query response A 142.250.190.46",
-    },
-    {
-      no: 3,
-      time: "0.120",
-      src: "192.168.1.14",
-      dest: "142.250.190.46",
-      proto: "TCP",
-      info: "14920 → 443 [SYN] Seq=0 Win=65535",
-    },
-    {
-      no: 4,
-      time: "0.340",
-      src: "192.168.1.14",
-      dest: "192.168.1.1",
-      proto: "HTTP",
-      info: "POST /portal/login.php HTTP/1.1",
-      body: `auth_user=${email}&auth_pass=${pass}&session=free_60m`,
-      threat: true,
-    },
-    {
-      no: 5,
-      time: "0.560",
-      src: "192.168.1.1",
-      dest: "192.168.1.14",
-      proto: "HTTP",
-      info: "HTTP/1.1 200 OK (text/html)",
-      body: "session_id=8f02ba9841e2cd771aa90f",
-    },
-  ];
+  const initialRows = useMemo<PacketRow[]>(
+    () => [
+      {
+        no: 1,
+        time: "0.000",
+        src: "192.168.1.14",
+        dest: "8.8.8.8",
+        proto: "DNS",
+        info: "Standard query A accounts.google.com",
+      },
+      {
+        no: 2,
+        time: "0.045",
+        src: "8.8.8.8",
+        dest: "192.168.1.14",
+        proto: "DNS",
+        info: "Standard query response A 142.250.190.46",
+      },
+      {
+        no: 3,
+        time: "0.120",
+        src: "192.168.1.14",
+        dest: "142.250.190.46",
+        proto: "TCP",
+        info: "14920 → 443 [SYN] Seq=0 Win=65535",
+      },
+      {
+        no: 4,
+        time: "0.340",
+        src: "192.168.1.14",
+        dest: "192.168.1.1",
+        proto: "HTTP",
+        info: "POST /portal/login.php HTTP/1.1",
+        body: `auth_user=${email}&auth_pass=${pass}&session=free_60m`,
+        threat: true,
+      },
+      {
+        no: 5,
+        time: "0.560",
+        src: "192.168.1.1",
+        dest: "192.168.1.14",
+        proto: "HTTP",
+        info: "HTTP/1.1 200 OK (text/html)",
+        body: "session_id=8f02ba9841e2cd771aa90f",
+      },
+    ],
+    [email, pass],
+  );
 
   useEffect(() => {
     if (revealMode) {
       setPackets(initialRows);
       setSelectedPacket(initialRows[3]);
     } else {
+      setPackets([]);
+      setSelectedPacket(null);
       let index = 0;
       const interval = setInterval(() => {
         if (index < initialRows.length) {
@@ -254,7 +268,7 @@ function WiresharkSniffer({
       }, 800);
       return () => clearInterval(interval);
     }
-  }, [revealMode]);
+  }, [revealMode, initialRows]);
 
   return (
     <div className="p-4 bg-zinc-950 text-zinc-300 font-mono text-[9px] min-h-[380px] flex flex-col justify-between animate-fade-in border-t border-zinc-800">
@@ -586,51 +600,56 @@ function WiresharkOtpSniffer({
   const [packets, setPackets] = useState<PacketRow[]>([]);
   const [selectedPacket, setSelectedPacket] = useState<PacketRow | null>(null);
 
-  const initialRows = [
-    {
-      no: 1,
-      time: "0.000",
-      src: "192.168.1.14",
-      dest: "8.8.8.8",
-      proto: "DNS",
-      info: "Standard query A accounts.google.com",
-    },
-    {
-      no: 2,
-      time: "0.220",
-      src: "192.168.1.14",
-      dest: "192.168.1.1",
-      proto: "HTTP",
-      info: "POST /portal/login.php HTTP/1.1",
-      body: `portal_user=${email}&portal_pass=${pass}`,
-      threat: true,
-    },
-    {
-      no: 3,
-      time: "1.100",
-      src: "192.168.1.14",
-      dest: "104.22.4.92",
-      proto: "HTTP",
-      info: "POST /netbanking/hdfc/otp.php HTTP/1.1",
-      body: `otp_verify=${otp}&amount=48000`,
-      threat: true,
-    },
-    {
-      no: 4,
-      time: "1.450",
-      src: "104.22.4.92",
-      dest: "192.168.1.14",
-      proto: "HTTP",
-      info: "HTTP/1.1 200 OK (cleartext transfer approved)",
-      body: "status=CLEAR_DEBIT_SUCCESS",
-    },
-  ];
+  const initialRows = useMemo<PacketRow[]>(
+    () => [
+      {
+        no: 1,
+        time: "0.000",
+        src: "192.168.1.14",
+        dest: "8.8.8.8",
+        proto: "DNS",
+        info: "Standard query A accounts.google.com",
+      },
+      {
+        no: 2,
+        time: "0.220",
+        src: "192.168.1.14",
+        dest: "192.168.1.1",
+        proto: "HTTP",
+        info: "POST /portal/login.php HTTP/1.1",
+        body: `portal_user=${email}&portal_pass=${pass}`,
+        threat: true,
+      },
+      {
+        no: 3,
+        time: "1.100",
+        src: "192.168.1.14",
+        dest: "104.22.4.92",
+        proto: "HTTP",
+        info: "POST /netbanking/hdfc/otp.php HTTP/1.1",
+        body: `otp_verify=${otp}&amount=48000`,
+        threat: true,
+      },
+      {
+        no: 4,
+        time: "1.450",
+        src: "104.22.4.92",
+        dest: "192.168.1.14",
+        proto: "HTTP",
+        info: "HTTP/1.1 200 OK (cleartext transfer approved)",
+        body: "status=CLEAR_DEBIT_SUCCESS",
+      },
+    ],
+    [email, pass, otp],
+  );
 
   useEffect(() => {
     if (revealMode) {
       setPackets(initialRows);
       setSelectedPacket(initialRows[2]);
     } else {
+      setPackets([]);
+      setSelectedPacket(null);
       let index = 0;
       const interval = setInterval(() => {
         if (index < initialRows.length) {
@@ -642,7 +661,7 @@ function WiresharkOtpSniffer({
       }, 800);
       return () => clearInterval(interval);
     }
-  }, [revealMode]);
+  }, [revealMode, initialRows]);
 
   return (
     <div className="p-4 bg-zinc-950 text-zinc-300 font-mono text-[9px] min-h-[380px] flex flex-col justify-between animate-fade-in border-t border-zinc-800">

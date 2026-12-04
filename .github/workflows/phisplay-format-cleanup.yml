@@ -1,0 +1,240 @@
+name: PhisPlay guarded formatting cleanup
+on:
+  push:
+    branches: [phisplay-lint-cleanup]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phisplay-lint-cleanup
+  cancel-in-progress: true
+jobs:
+  cleanup:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-lint-cleanup' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: feel-the-threat-main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and install the existing audited lock
+        run: |
+          set -Eeuo pipefail
+          printf '%s  package.json\n%s  package-lock.json\n' c594ef60b1bdb523d50ced6fd8b222f10d677af7f27a0aee9b3336d5f0c8fd7f 8dee1b596e7d45244fd7ab52faf8d875effc2f5f4dc6deba6df6eae3a9140bf4 | sha256sum -c
+          npm ci --no-audit --no-fund
+          node scripts/release-check.mjs --installed
+          mkdir -p cleanup-evidence
+          npm run test:rooms > cleanup-evidence/baseline-tests.log
+          npm run audit:source > cleanup-evidence/baseline-source.log
+      - name: Separate shared UI helpers from component exports
+        run: |
+          set -Eeuo pipefail
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,readdirSync,existsSync} from 'node:fs';
+          import {resolve,dirname,basename} from 'node:path';
+          import ts from 'typescript';
+          const dir=resolve('src/components/ui');
+          const read=p=>readFileSync(p,'utf8');
+          const replace=(s,a,b)=>{if(!s.includes(a))throw Error('Missing expected source: '+a.slice(0,100));return s.replace(a,b);};
+          const cut=(s,a,b)=>{const x=s.indexOf(a),y=s.indexOf(b,x+1);if(x<0||y<=x)throw Error('Cannot locate '+a);return [s.slice(0,x)+s.slice(y),s.slice(x,y)];};
+          const moves=new Map();
+          const strip=p=>p.replace(/\.(?:tsx?|jsx?)$/,'');
+          function register(name,symbol,destination){
+            moves.set(strip(resolve(dir,name)),{symbol,destination:'@/components/ui/'+destination});
+          }
+          function removeExport(s,symbol){
+            const p=s.lastIndexOf('export {');
+            if(p<0)throw Error('Missing export list');
+            const tail=s.slice(p);
+            const next=tail.replace(new RegExp('\\b'+symbol+'\\s*,\\s*'),'').replace(new RegExp(',\\s*'+symbol+'\\s*(?=})'),'');
+            if(next===tail)throw Error('Missing exported '+symbol);
+            return s.slice(0,p)+next;
+          }
+          for(const [name,symbol] of [['badge','badgeVariants'],['button','buttonVariants'],['toggle','toggleVariants'],['navigation-menu','navigationMenuTriggerStyle']]){
+            const dest=name+'-variants',file=resolve(dir,name+'.tsx'),target=resolve(dir,dest+'.ts');
+            register(name,symbol,dest);
+            if(existsSync(target))continue;
+            let s=read(file);
+            const match=s.match(new RegExp('const '+symbol+' = cva\\([\\s\\S]*?\\n\\);'));
+            if(!match)throw Error('Missing variant '+symbol);
+            writeFileSync(target,'import { cva } from "class-variance-authority";\n\nexport '+match[0]+'\n');
+            s=replace(s,match[0],'');
+            const old=name==='navigation-menu'?'import { cva } from "class-variance-authority";':'import { cva, type VariantProps } from "class-variance-authority";';
+            s=replace(s,old,(name==='navigation-menu'?'':'import type { VariantProps } from "class-variance-authority";\n')+'import { '+symbol+' } from "./'+dest+'";');
+            writeFileSync(file,removeExport(s,symbol));
+          }
+          register('form','useFormField','form-context');
+          if(!existsSync(resolve(dir,'form-context.ts'))){
+            const file=resolve(dir,'form.tsx');
+            let s=read(file),first,hook,item;
+            [s,first]=cut(s,'type FormFieldContextValue<','const FormField =');
+            [s,hook]=cut(s,'const useFormField =','type FormItemContextValue');
+            [s,item]=cut(s,'type FormItemContextValue','const FormItem =');
+            writeFileSync(resolve(dir,'form-context.ts'),'import * as React from "react";\nimport { useFormContext, type FieldPath, type FieldValues } from "react-hook-form";\n\n'+first.replace('const FormFieldContext =','export const FormFieldContext =')+item.replace('const FormItemContext =','export const FormItemContext =')+hook.replace('const useFormField =','export const useFormField ='));
+            s=replace(s,'  useFormContext,\n','');
+            s=replace(s,'const Form = FormProvider;','import { FormFieldContext, FormItemContext, useFormField } from "./form-context";\n\nconst Form = FormProvider;');
+            writeFileSync(file,removeExport(s,'useFormField'));
+          }
+          register('sidebar','useSidebar','sidebar-context');
+          if(!existsSync(resolve(dir,'sidebar-context.ts'))){
+            const file=resolve(dir,'sidebar.tsx');
+            let s=read(file),block;
+            [s,block]=cut(s,'type SidebarContextProps =','const SidebarProvider =');
+            writeFileSync(resolve(dir,'sidebar-context.ts'),'import * as React from "react";\n\n'+block.replace('type SidebarContextProps =','export type SidebarContextProps =').replace('const SidebarContext =','export const SidebarContext =').replace('function useSidebar()','export function useSidebar()'));
+            s=replace(s,'const SIDEBAR_COOKIE_NAME =','import { SidebarContext, useSidebar, type SidebarContextProps } from "./sidebar-context";\n\nconst SIDEBAR_COOKIE_NAME =');
+            writeFileSync(file,removeExport(s,'useSidebar'));
+          }
+          function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(resolve(dir,e.name)):[resolve(dir,e.name)]);}
+          function target(file,specifier){return specifier.startsWith('@/')?strip(resolve('src',specifier.slice(2))):specifier.startsWith('.')?strip(resolve(dirname(file),specifier)):null;}
+          for(const file of walk(resolve('src')).filter(p=>/\.tsx?$/.test(p))){
+            const s=read(file),sf=ts.createSourceFile(file,s,ts.ScriptTarget.Latest,true),edits=[];
+            for(const node of sf.statements){
+              if(!ts.isImportDeclaration(node)&&!ts.isExportDeclaration(node))continue;
+              if(!node.moduleSpecifier||!ts.isStringLiteral(node.moduleSpecifier))continue;
+              const move=moves.get(target(file,node.moduleSpecifier.text));
+              if(!move)continue;
+              const clause=ts.isImportDeclaration(node)?node.importClause:node.exportClause;
+              if(!clause)continue;
+              if(ts.isExportDeclaration(node)){
+                if(!ts.isNamedExports(clause))throw Error('Unresolved wildcard export in '+file);
+                const selected=clause.elements.filter(e=>(e.propertyName??e.name).text===move.symbol);
+                if(selected.length){
+                  const remaining=clause.elements.filter(e=>!selected.includes(e));
+                  const type=node.isTypeOnly?'type ':'';
+                  const base=remaining.length?'export '+type+'{ '+remaining.map(e=>e.getText(sf)).join(', ')+' } from '+node.moduleSpecifier.getText(sf)+';\n':'';
+                  edits.push([node.getStart(sf),node.end,base+'export '+type+'{ '+selected.map(e=>e.getText(sf)).join(', ')+' } from "'+move.destination+'";']);
+                }
+                continue;
+              }
+              const bindings=clause.namedBindings;
+              if(!bindings)continue;
+              if(ts.isNamespaceImport(bindings))throw Error('Unresolved namespace import in '+file);
+              const selected=bindings.elements.filter(e=>(e.propertyName??e.name).text===move.symbol);
+              if(!selected.length)continue;
+              const remaining=bindings.elements.filter(e=>!selected.includes(e));
+              const parts=[clause.name?.getText(sf),remaining.length?'{ '+remaining.map(e=>e.getText(sf)).join(', ')+' }':null].filter(Boolean);
+              const type=clause.isTypeOnly?'type ':'';
+              const base=parts.length?'import '+type+parts.join(', ')+' from '+node.moduleSpecifier.getText(sf)+';\n':'';
+              edits.push([node.getStart(sf),node.end,base+'import '+type+'{ '+selected.map(e=>e.getText(sf)).join(', ')+' } from "'+move.destination+'";']);
+            }
+            if(edits.length){
+              let updated=s;
+              for(const [a,b,v] of edits.sort((x,y)=>y[0]-x[0]))updated=updated.slice(0,a)+v+updated.slice(b);
+              writeFileSync(file,updated);
+            }
+          }
+          JS
+          npm run test:rooms > cleanup-evidence/helper-tests.log
+          npm run audit:source > cleanup-evidence/helper-source.log
+          npm run typecheck > cleanup-evidence/helper-typecheck.log
+          git add -- src
+      - name: Apply only formatting groups that pass existing source and model tests
+        run: |
+          set -Eeuo pipefail
+          node --input-type=module <<'JS'
+          import {spawnSync,execFileSync} from 'node:child_process';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {resolve} from 'node:path';
+          const evidence=resolve('cleanup-evidence');
+          const git=(...args)=>execFileSync('git',args);
+          const run=(args)=>spawnSync('npm',args,{encoding:'utf8',maxBuffer:16*1024*1024});
+          const eslint=(args)=>spawnSync('./node_modules/.bin/eslint',args,{encoding:'utf8',maxBuffer:32*1024*1024});
+          const before=eslint(['.','--format','json']);
+          if(!before.stdout)throw Error(before.stderr);
+          writeFileSync(evidence+'/lint-before.json',before.stdout);
+          const fixed=eslint(['.','--fix','--format','json']);
+          if(fixed.status!==0 && fixed.status!==1)throw Error(fixed.stderr);
+          const root=git('rev-parse','--show-toplevel').toString().trim();
+          const prefix='feel-the-threat-main/';
+          const files=git('diff','--name-only','-z').toString().split('\0').filter(Boolean);
+          const allowed=p=>p.startsWith(prefix)&&/^(src\/|scripts\/|tests\/|script\.cjs$)/.test(p.slice(prefix.length))&&/\.(ts|tsx|mjs|cjs|js)$/.test(p);
+          if(!files.every(allowed))throw Error('Unexpected formatted path: '+files.filter(p=>!allowed(p)));
+          const entries=files.map(p=>({p,absolute:resolve(root,p),original:git('show',':'+p),formatted:readFileSync(resolve(root,p))}));
+          for(const e of entries)writeFileSync(e.absolute,e.original);
+          const kept=[],blocked=[];
+          function check(){
+            const t=run(['run','test:rooms']);
+            if(t.status!==0)return {ok:false,log:t.stdout+'\n'+t.stderr};
+            const a=run(['run','audit:source']);
+            return {ok:a.status===0,log:a.stdout+'\n'+a.stderr};
+          }
+          function apply(group){
+            if(!group.length)return;
+            for(const e of group)writeFileSync(e.absolute,e.formatted);
+            const result=check();
+            if(result.ok){kept.push(...group.map(e=>e.p));return;}
+            for(const e of group)writeFileSync(e.absolute,e.original);
+            if(group.length===1){
+              blocked.push({file:group[0].p,reason:result.log.slice(-6000)});
+              return;
+            }
+            const mid=Math.floor(group.length/2);
+            apply(group.slice(0,mid));apply(group.slice(mid));
+          }
+          apply(entries);
+          const final=check();
+          if(!final.ok)throw Error(final.log);
+          const after=eslint(['.','--format','json']);
+          if(!after.stdout)throw Error(after.stderr);
+          writeFileSync(evidence+'/lint-after.json',after.stdout);
+          const summarize=s=>JSON.parse(s).reduce((n,f)=>({errors:n.errors+f.errorCount,warnings:n.warnings+f.warningCount}),{errors:0,warnings:0});
+          const report={before:summarize(before.stdout),after:summarize(after.stdout),kept,blocked};
+          writeFileSync(evidence+'/format-report.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify({...report,blocked:blocked.map(x=>x.file)},null,2));
+          JS
+      - name: Verify cleaned candidate
+        run: |
+          set -Eeuo pipefail
+          npm run typecheck 2>&1 | tee cleanup-evidence/typecheck.log
+          npm run build 2>&1 | tee cleanup-evidence/build.log
+          npm audit --audit-level=high --json > cleanup-evidence/npm-audit.json
+          git diff HEAD --check
+          git diff HEAD --binary > cleanup-evidence/format.patch
+      - name: Install browser tooling
+        run: |
+          npm install --prefix .qa-tools --no-save --package-lock=false playwright
+          .qa-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Production preview and all-room browser walkthroughs
+        run: |
+          set -Eeuo pipefail
+          export PHISPLAY_QA_URL=http://127.0.0.1:4173
+          export PHISPLAY_QA_MODE=production
+          export NODE_ENV=production
+          setsid npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >cleanup-evidence/preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill -- -"$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 45); do
+            if curl -fsS --max-time 5 "$PHISPLAY_QA_URL/" -o cleanup-evidence/homepage.html; then ready=1; break; fi
+            kill -0 "$server_pid" 2>/dev/null || break
+            sleep 2
+          done
+          if test "$ready" != 1; then cat cleanup-evidence/preview.log; exit 1; fi
+          curl -sS -D cleanup-evidence/homepage-headers.txt -o /dev/null "$PHISPLAY_QA_URL/"
+          timeout 45m npm run qa:browser 2>&1 | tee cleanup-evidence/browser-qa.log
+      - name: Commit verified formatting to cleanup branch only
+        run: |
+          set -Eeuo pipefail
+          test "$(git branch --show-current)" = "phisplay-lint-cleanup"
+          git add -u -- src scripts tests script.cjs
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Apply regression-safe formatting cleanup"
+          git push origin HEAD:refs/heads/phisplay-lint-cleanup
+      - name: Preserve cleanup evidence even on failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: phisplay-format-cleanup-evidence
+          path: |
+            feel-the-threat-main/cleanup-evidence/
+            feel-the-threat-main/qa-results/
+          if-no-files-found: warn
+          retention-days: 7

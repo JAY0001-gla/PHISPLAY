@@ -9,9 +9,7 @@ export function CinematicBackground() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
-      <div
-        className="cinematic-bg-gradient absolute inset-0 opacity-80"
-      />
+      <div className="cinematic-bg-gradient absolute inset-0 opacity-80" />
 
       <div
         className="cinematic-orb cinematic-glow-pulse absolute -left-24 top-[12%] size-72 rounded-full border border-primary/10 bg-primary/5 blur-3xl"

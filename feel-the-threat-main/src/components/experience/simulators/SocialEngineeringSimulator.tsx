@@ -37,6 +37,18 @@ export function SocialEngineeringSimulator({ slug, onInteract, revealMode }: Pro
   return <RecruiterSimulator onInteract={onInteract} revealMode={revealMode} />;
 }
 
+const recruiterScript = [
+  {
+    sender: "recruiter",
+    text: "Hello! I am Sarah from Google Talent Acquisition. I reviewed your profile and wanted to connect about a Senior Frontend Engineer opening in Bangalore (CTC: 45 LPA). Are you open to new opportunities?",
+  },
+  { sender: "user", text: "Yes, definitely! I'd love to hear more about the role." },
+  {
+    sender: "recruiter",
+    text: "Excellent! The team is looking to close this fast. Could you review our initial screening questions and interview syllabus in the zip archive below, and upload the filled form?",
+  },
+];
+
 /* ==================== Fake Recruiter LinkedIn Chat ==================== */
 function RecruiterSimulator({
   onInteract,
@@ -48,33 +60,21 @@ function RecruiterSimulator({
   const [messages, setMessages] = useState<{ sender: string; text: string }[]>([]);
   const [step, setStep] = useState(0);
 
-  const script = [
-    {
-      sender: "recruiter",
-      text: "Hello! I am Sarah from Google Talent Acquisition. I reviewed your profile and wanted to connect about a Senior Frontend Engineer opening in Bangalore (CTC: 45 LPA). Are you open to new opportunities?",
-    },
-    { sender: "user", text: "Yes, definitely! I'd love to hear more about the role." },
-    {
-      sender: "recruiter",
-      text: "Excellent! The team is looking to close this fast. Could you review our initial screening questions and interview syllabus in the zip archive below, and upload the filled form?",
-    },
-  ];
-
   useEffect(() => {
     if (revealMode) {
       setStep(2);
-      setMessages(script);
+      setMessages(recruiterScript);
     } else {
-      setMessages([script[0]]);
+      setMessages([recruiterScript[0]]);
     }
   }, [revealMode]);
 
   const handleNextClick = () => {
     if (step === 0) {
-      setMessages((prev) => [...prev, script[1]]);
+      setMessages((prev) => [...prev, recruiterScript[1]]);
       setStep(1);
       setTimeout(() => {
-        setMessages((prev) => [...prev, script[2]]);
+        setMessages((prev) => [...prev, recruiterScript[2]]);
         setStep(2);
       }, 1500);
     }
