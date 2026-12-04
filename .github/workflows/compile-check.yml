@@ -1,0 +1,52 @@
+name: PhisPlay independent compile check
+on:
+  push:
+    branches: [phisplay-compile-check]
+permissions:
+  contents: read
+concurrency:
+  group: phisplay-compile-check
+  cancel-in-progress: true
+jobs:
+  compile:
+    if: ${{ github.event.repository.private == true && github.ref == 'refs/heads/phisplay-compile-check' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: feel-the-threat-main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve and verify patched dependency tree
+        run: |
+          mkdir -p compile-results
+          set -o pipefail
+          npm run release:repair 2>&1 | tee compile-results/repair.log
+          npm ci --no-audit --no-fund 2>&1 | tee compile-results/install.log
+          node scripts/release-check.mjs --installed 2>&1 | tee compile-results/security.log
+          cp package.json package-lock.json compile-results/
+      - name: Check types
+        run: |
+          set -o pipefail
+          npm run typecheck 2>&1 | tee compile-results/typecheck.log
+      - name: Compile production application
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee compile-results/build.log
+      - name: Collect dependency audit
+        if: ${{ always() }}
+        run: |
+          if test -d node_modules; then npm audit --json > compile-results/npm-audit.json; fi
+      - name: Collect compiler evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: phisplay-compile-evidence
+          path: feel-the-threat-main/compile-results/
+          if-no-files-found: warn
+          retention-days: 7
