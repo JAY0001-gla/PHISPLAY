@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCompletedRooms } from "@/hooks/use-completed-rooms";
 import { PUBLIC_ROOM_COUNT, PUBLIC_WING_SLUGS } from "@/lib/release-policy";
 import { ATTACKS } from "@/lib/attacks-data";
+import { CREATOR_SCHEMA } from "@/lib/creator-identity";
 import {
   ArrowUpRight,
   Eye,
@@ -22,6 +23,9 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://phisplay.org/" }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(CREATOR_SCHEMA) },
+    ],
     meta: [
       { title: "PhisPlay — Experience how cyberattacks manipulate people" },
       {
