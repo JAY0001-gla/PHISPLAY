@@ -116,11 +116,15 @@ test("direct route guards and sitemap use public release policy (source integrat
     /if \(!cat \|\| !isPublicWing\(params.slug\)\) throw notFound\(\)/,
   );
   const sitemap = read("public/sitemap.xml");
-  const entries = [...sitemap.matchAll(/<loc>https:\/\/phisplay\.org\/a\/([^<]+)<\/loc>/g)].map(
+  assert.match(read("public/robots.txt"), /Sitemap: https:\/\/phisplay\.vercel\.app\/sitemap\.xml/);
+  assert.ok([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].every((m) => new URL(m[1]).origin === "https://phisplay.vercel.app"));
+  assert.match(read("src/routes/index.tsx"), /href: "https:\/\/phisplay\.vercel\.app\/"/);
+  assert.doesNotMatch(read("src/lib/creator-identity.ts"), /phisplay\.org/);
+  const entries = [...sitemap.matchAll(/<loc>https:\/\/phisplay\.vercel\.app\/a\/([^<]+)<\/loc>/g)].map(
     (m) => m[1],
   );
   assert.deepEqual(entries.sort(), [...approved].sort());
-  const wingEntries = [...sitemap.matchAll(/<loc>https:\/\/phisplay\.org\/c\/([^<]+)<\/loc>/g)].map(
+  const wingEntries = [...sitemap.matchAll(/<loc>https:\/\/phisplay\.vercel\.app\/c\/([^<]+)<\/loc>/g)].map(
     (m) => m[1],
   );
   assert.deepEqual(wingEntries.sort(), [...wings].sort());

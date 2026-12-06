@@ -27,7 +27,7 @@ export const Route = createFileRoute("/a/$slug")({
   head: ({ params }) => {
     const attack = getAttack(params.slug);
     return {
-      links: attack && isPublicRoom(params.slug) ? [{ rel: "canonical", href: `https://phisplay.org/a/${params.slug}` }] : [],
+      links: attack && isPublicRoom(params.slug) ? [{ rel: "canonical", href: `https://phisplay.vercel.app/a/${params.slug}` }] : [],
       meta: attack && isPublicRoom(params.slug)
         ? [
             { title: `${attack.name} — PhisPlay simulation` },

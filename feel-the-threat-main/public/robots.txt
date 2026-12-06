@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://phisplay.org/sitemap.xml
+Sitemap: https://phisplay.vercel.app/sitemap.xml
