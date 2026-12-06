@@ -28,6 +28,7 @@ export const Route = createFileRoute("/")({
     ],
     meta: [
       { title: "PhisPlay — Experience how cyberattacks manipulate people" },
+      { name: "google-site-verification", content: "L39SMTdqUcQ3mJ0D11r5g3r9dXye9EhdD-t6XK__dmM" },
       {
         name: "description",
         content: `Explore ${PUBLIC_ROOM_COUNT} interactive cybersecurity reconstructions across five museum wings in PhisPlay's first public prototype. Learn through story, decisions and consequences.`,
