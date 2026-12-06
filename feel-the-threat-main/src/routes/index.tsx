@@ -22,7 +22,7 @@ import {
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://phisplay.org/" }],
+    links: [{ rel: "canonical", href: "https://phisplay.vercel.app/" }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(CREATOR_SCHEMA) },
     ],
