@@ -22,7 +22,7 @@ export const Route = createFileRoute("/c/$slug")({
     return {
       links:
         cat && isPublicWing(params.slug)
-          ? [{ rel: "canonical", href: `https://phisplay.org/c/${params.slug}` }]
+          ? [{ rel: "canonical", href: `https://phisplay.vercel.app/c/${params.slug}` }]
           : [],
       meta:
         cat && isPublicWing(params.slug)
