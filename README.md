@@ -11,7 +11,7 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
 
-[Explore PhisPlay](https://phisplay.vercel.app/) · [About the project](#the-idea) · [Run locally](#local-development) · [Roadmap](#roadmap)
+[Explore PhisPlay](https://phisplay.vercel.app/) · [Official LinkedIn page](https://www.linkedin.com/company/145560202/) · [About the project](#the-idea) · [Run locally](#local-development) · [Roadmap](#roadmap)
 
 Created by [Jay Sharma](https://github.com/JAY0001-gla).
 
