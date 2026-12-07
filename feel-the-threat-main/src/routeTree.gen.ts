@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ASlugRouteImport } from './routes/a.$slug'
 import { Route as CSlugRouteImport } from './routes/c.$slug'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ASlugRoute = ASlugRouteImport.update({
@@ -38,12 +44,14 @@ const CSlugRoute = CSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/resources': typeof ResourcesRoute
   '/a/$slug': typeof ASlugRoute
   '/c/$slug': typeof CSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/resources': typeof ResourcesRoute
   '/a/$slug': typeof ASlugRoute
   '/c/$slug': typeof CSlugRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/resources': typeof ResourcesRoute
   '/a/$slug': typeof ASlugRoute
   '/c/$slug': typeof CSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/a/$slug' | '/c/$slug'
+  fullPaths: '/' | '/about' | '/resources' | '/a/$slug' | '/c/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/a/$slug' | '/c/$slug'
-  id: '__root__' | '/' | '/about' | '/a/$slug' | '/c/$slug'
+  to: '/' | '/about' | '/resources' | '/a/$slug' | '/c/$slug'
+  id: '__root__' | '/' | '/about' | '/resources' | '/a/$slug' | '/c/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ResourcesRoute: typeof ResourcesRoute
   ASlugRoute: typeof ASlugRoute
   CSlugRoute: typeof CSlugRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a/$slug': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ResourcesRoute: ResourcesRoute,
   ASlugRoute: ASlugRoute,
   CSlugRoute: CSlugRoute,
 }
