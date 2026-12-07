@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { socialMeta } from "@/lib/social-metadata";
 import { useCompletedRooms } from "@/hooks/use-completed-rooms";
 import { PUBLIC_ROOM_COUNT, PUBLIC_WING_SLUGS } from "@/lib/release-policy";
 import { CREATOR_NAME, CREATOR_ID, PHISPLAY_LINKEDIN_URL } from "@/lib/creator-identity";
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
+      ...socialMeta("about", title, description),
     ],
     scripts: [{
       type: "application/ld+json",
