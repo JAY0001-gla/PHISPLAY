@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CREATOR_NAME, CREATOR_ID, CREATOR_PROFILES, CREATOR_SCHEMA } from "../src/lib/creator-identity.ts";
+import { CREATOR_NAME, CREATOR_ID, CREATOR_PROFILES, CREATOR_SCHEMA, PHISPLAY_LINKEDIN_URL } from "../src/lib/creator-identity.ts";
 
 test("public creator metadata connects the same named person to PhisPlay", () => {
   assert.equal(CREATOR_NAME, "Jay Sharma");
@@ -36,4 +36,7 @@ test("PhisPlay brand metadata links the website to the official brand and logo",
   assert.equal(brand.logo, "https://phisplay.vercel.app/favicon.svg");
   assert.deepEqual(website.about, { "@id": brand["@id"] });
   assert.equal(website.url, brand.url);
+  assert.equal(PHISPLAY_LINKEDIN_URL, "https://www.linkedin.com/company/145560202/");
+  assert.deepEqual(brand.sameAs, [PHISPLAY_LINKEDIN_URL]);
+  assert.ok(!CREATOR_PROFILES.some(({ url }) => url === PHISPLAY_LINKEDIN_URL));
 });
