@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { socialMeta } from "@/lib/social-metadata";
 import { searchPage, searchSchema } from "@/lib/search-metadata";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { PUBLIC_ROOM_SLUGS, isPublicRoom } from "@/lib/release-policy";
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/a/$slug")({
     const category = getCategory(attack.category);
     return {
       links: [{ rel: "canonical", href: page.url }],
-      meta: [{ title: page.title }, { name: "description", content: page.description }, { property: "og:title", content: page.title }, { property: "og:description", content: page.description }, { property: "og:url", content: page.url }],
+      meta: [{ title: page.title }, { name: "description", content: page.description }, { property: "og:title", content: page.title }, { property: "og:description", content: page.description }, { property: "og:url", content: page.url }, ...socialMeta("room-" + params.slug, page.title, page.description)],
       scripts: [{ type: "application/ld+json", children: JSON.stringify(searchSchema(page, category)) }],
     };
   },
