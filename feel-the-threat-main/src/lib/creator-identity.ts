@@ -21,7 +21,7 @@ export const CREATOR_SCHEMA = {
       "@id": "https://phisplay.vercel.app/#brand",
       name: "PhisPlay",
       url: "https://phisplay.vercel.app/",
-      logo: "https://phisplay.vercel.app/favicon.svg",
+      logo: "https://phisplay.vercel.app/favicon.png",
       sameAs: [PHISPLAY_LINKEDIN_URL],
       description: "An interactive cybersecurity awareness museum.",
     },
