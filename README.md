@@ -159,3 +159,8 @@ No general open-source reuse license has been selected yet. Public visibility do
 ---
 
 <p align="center"><strong>PhisPlay · V1.0</strong><br/>Understand the manipulation. Recognize the warning signs. Make informed decisions.</p>
+
+## Related educational projects by Jay Sharma
+
+- **[Packet Pulse](https://packet-pulse-psi.vercel.app/)** — Interactive computer networking simulator. [Source repository](https://github.com/JAY0001-gla/packet-pulse).
+- **[Kernel Pulse](https://kernel-pulse-omega.vercel.app/)** — Interactive operating system simulator. [Source repository](https://github.com/JAY0001-gla/kernel-pulse).
