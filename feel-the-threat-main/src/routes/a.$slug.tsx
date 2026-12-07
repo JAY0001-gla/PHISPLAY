@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { searchPage, searchSchema } from "@/lib/search-metadata";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { PUBLIC_ROOM_SLUGS, isPublicRoom } from "@/lib/release-policy";
 import { ArrowLeft, ArrowUpRight, ShieldAlert } from "@/components/ui/PhisPlayIcons";
@@ -26,16 +27,13 @@ export const Route = createFileRoute("/a/$slug")({
   },
   head: ({ params }) => {
     const attack = getAttack(params.slug);
+    if (!attack || !isPublicRoom(params.slug)) return { meta: [{ title: "Room unavailable — PhisPlay" }, { name: "robots", content: "noindex" }] };
+    const page = searchPage(params.slug, attack.name, attack.hook, "a");
+    const category = getCategory(attack.category);
     return {
-      links: attack && isPublicRoom(params.slug) ? [{ rel: "canonical", href: `https://phisplay.vercel.app/a/${params.slug}` }] : [],
-      meta: attack && isPublicRoom(params.slug)
-        ? [
-            { title: `${attack.name} — PhisPlay simulation` },
-            { name: "description", content: attack.hook },
-            { property: "og:title", content: `${attack.name} — PhisPlay` },
-            { property: "og:description", content: attack.hook },
-          ]
-        : [{ title: "Room unavailable — PhisPlay" }, { name: "robots", content: "noindex" }],
+      links: [{ rel: "canonical", href: page.url }],
+      meta: [{ title: page.title }, { name: "description", content: page.description }, { property: "og:title", content: page.title }, { property: "og:description", content: page.description }, { property: "og:url", content: page.url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(searchSchema(page, category)) }],
     };
   },
   notFoundComponent: () => (
