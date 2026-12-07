@@ -128,7 +128,10 @@ test("direct route guards and sitemap use public release policy (source integrat
     (m) => m[1],
   );
   assert.deepEqual(wingEntries.sort(), [...wings].sort());
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 34);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 35);
+  assert.ok(sitemap.includes("<loc>https://phisplay.vercel.app/about</loc>"));
+  assert.match(read("src/routes/about.tsx"), /createFileRoute\("\/about"\)/);
+  assert.match(read("src/components/museum/Museum.tsx"), /to="\/about"/);
 });
 test("production CSP declarations agree and prevent native form submission", () => {
   const server = read("src/server.ts").match(/"Content-Security-Policy":\s*"([^"]+)"/)[1];
