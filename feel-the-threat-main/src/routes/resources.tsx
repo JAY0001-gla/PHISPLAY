@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { socialMeta } from "@/lib/social-metadata";
 import { useCompletedRooms } from "@/hooks/use-completed-rooms";
 import { MuseumNav, MuseumFooter } from "@/components/museum/Museum";
 import { ArrowUpRight, ShieldAlert } from "@/components/ui/PhisPlayIcons";
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/resources")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
+      ...socialMeta("resources", title, description),
     ],
     scripts: [{
       type: "application/ld+json",
