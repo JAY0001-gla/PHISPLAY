@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { socialMeta } from "@/lib/social-metadata";
 import { useCompletedRooms } from "@/hooks/use-completed-rooms";
 import { PUBLIC_ROOM_COUNT, PUBLIC_WING_SLUGS } from "@/lib/release-policy";
 import { ATTACKS } from "@/lib/attacks-data";
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/")({
         name: "description",
         content: `Explore ${PUBLIC_ROOM_COUNT} interactive cybersecurity awareness experiences across five museum wings. Explore phishing, social engineering, digital fraud, malware and deepfakes.`,
       },
+      ...socialMeta("home", "PhisPlay — The museum of digital manipulation", "Explore 28 interactive cybersecurity awareness experiences across five museum wings."),
       { property: "og:url", content: "https://phisplay.vercel.app/" },
       { property: "og:title", content: "PhisPlay — The museum of digital manipulation" },
       {

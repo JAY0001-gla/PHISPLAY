@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { socialMeta } from "@/lib/social-metadata";
 import { searchPage, searchSchema } from "@/lib/search-metadata";
 import { getCategory } from "@/lib/attacks-data";
 import { isPublicWing } from "@/lib/release-policy";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/c/$slug")({
     const page = searchPage(params.slug, cat.name, cat.description, "c");
     return {
       links: [{ rel: "canonical", href: page.url }],
-      meta: [{ title: page.title }, { name: "description", content: page.description }, { property: "og:title", content: page.title }, { property: "og:description", content: page.description }, { property: "og:url", content: page.url }],
+      meta: [{ title: page.title }, { name: "description", content: page.description }, { property: "og:title", content: page.title }, { property: "og:description", content: page.description }, { property: "og:url", content: page.url }, ...socialMeta("wing-" + params.slug, page.title, page.description)],
       scripts: [{ type: "application/ld+json", children: JSON.stringify(searchSchema(page)) }],
     };
   },
