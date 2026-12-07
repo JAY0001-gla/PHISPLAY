@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { searchPage, searchSchema } from "@/lib/search-metadata";
 import { getCategory } from "@/lib/attacks-data";
 import { isPublicWing } from "@/lib/release-policy";
 import { useCompletedRooms } from "@/hooks/use-completed-rooms";
@@ -19,20 +20,12 @@ export const Route = createFileRoute("/c/$slug")({
   },
   head: ({ params }) => {
     const cat = getCategory(params.slug);
+    if (!cat || !isPublicWing(params.slug)) return { meta: [{ title: "Wing unavailable — PhisPlay" }, { name: "robots", content: "noindex" }] };
+    const page = searchPage(params.slug, cat.name, cat.description, "c");
     return {
-      links:
-        cat && isPublicWing(params.slug)
-          ? [{ rel: "canonical", href: `https://phisplay.vercel.app/c/${params.slug}` }]
-          : [],
-      meta:
-        cat && isPublicWing(params.slug)
-          ? [
-              { title: `${cat.chamberName} — PhisPlay` },
-              { name: "description", content: cat.description },
-              { property: "og:title", content: `${cat.chamberName} — PhisPlay` },
-              { property: "og:description", content: cat.description },
-            ]
-          : [{ title: "Wing unavailable — PhisPlay" }, { name: "robots", content: "noindex" }],
+      links: [{ rel: "canonical", href: page.url }],
+      meta: [{ title: page.title }, { name: "description", content: page.description }, { property: "og:title", content: page.title }, { property: "og:description", content: page.description }, { property: "og:url", content: page.url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(searchSchema(page)) }],
     };
   },
   notFoundComponent: () => (
