@@ -38,3 +38,6 @@ ci-results/
 
 # Deterministic social preview images generated before build/dev
 /public/social/
+
+# Raster favicon generated from the existing brand mark before build/dev
+/public/favicon.png

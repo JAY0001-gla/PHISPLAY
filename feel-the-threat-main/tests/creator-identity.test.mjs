@@ -33,7 +33,7 @@ test("PhisPlay brand metadata links the website to the official brand and logo",
   const brand = graph.find((node) => node["@type"] === "Brand");
   assert.equal(brand.name, "PhisPlay");
   assert.equal(brand.url, "https://phisplay.vercel.app/");
-  assert.equal(brand.logo, "https://phisplay.vercel.app/favicon.svg");
+  assert.equal(brand.logo, "https://phisplay.vercel.app/favicon.png");
   assert.deepEqual(website.about, { "@id": brand["@id"] });
   assert.equal(website.url, brand.url);
   assert.equal(PHISPLAY_LINKEDIN_URL, "https://www.linkedin.com/company/145560202/");

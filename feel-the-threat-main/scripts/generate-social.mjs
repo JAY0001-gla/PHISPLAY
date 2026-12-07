@@ -104,7 +104,10 @@ export function renderCard(card) {
   const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(W);ihdr.writeUInt32BE(H,4);ihdr[8]=8;ihdr[9]=3;
   return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk("IHDR",ihdr),chunk("PLTE",Buffer.from(palette.flat())),chunk("IDAT",deflateSync(raw,{level:9})),chunk("IEND",Buffer.alloc(0))]);
 }
+// 96px raster export of the existing favicon.svg, for search crawler compatibility.
+export const faviconPng = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAASFBMVEUfHycKDxhrb3XMz9OjpqsJDxd3Ky+bNDc1OkG6vMC+wsYAACsKEBj09vn9TEwAAACDh4x2e4Hn6ewJEhgJEBgKEBhNU1lZIyj3qP04AAAAGHRSTlP4qf///2L//////wb+//8A////GdZR//9gqtmNAAABj0lEQVR42u3a626EIBAF4AFBt+3gBUTf/02rdWskzVZFThoaz183fusgCAFqljgtek6WXviP541pub3g5PEbwDMiYgU0Y9K7BfDMQIEax7iIGRBAYGppQj4AMzWkoQBrElhAUI8FemJwbuAGMge63yKHx2XA7KVQAxaYYlvCArvEdWCq1AMMGDuAAWMGNGAJDJgCDZgODbwqUjLAyIvAextEKXusFQ4D7Y/LgwoFSg0wywM1ugSEggIAXGx+8YYA5G4rXwRo2xPQgMkesFk2Mvo1RXc08FCReLBTwcQRMFzDPzh//smUmU9b4BMv8NQRPfkFT99tm/ESKukiMJw6djL5MrYFLMRv4Ab+HTCW5QgEqvorFQigeg1BgHoTBFBtgQoA1PXrR0gBjCEwJgfKECjzA+Alim7kw4l9TY8nsqOdGDLjhoqIKp0b7M4lYrjOZAcEvNVI+M1S+HZvg62RI+CZgblC86kEZCu4GXC4Ivnl4AZM0OvZFoH6/99A49P3aOE2p3NmQiTc3yeh3fO+nynYuPA/AorWAAAAAElFTkSuQmCC", "base64");
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  writeFileSync(resolve(root,"public/favicon.png"),faviconPng);
   const dir=resolve(root,"public/social");mkdirSync(dir,{recursive:true});
   for(const card of cards)writeFileSync(resolve(dir,card.key+".png"),renderCard(card));
   console.log("Generated "+cards.length+" static social preview PNGs.");
