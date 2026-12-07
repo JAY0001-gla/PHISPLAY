@@ -35,3 +35,6 @@ dist-ssr
 .qa-tools/
 qa-results/
 ci-results/
+
+# Deterministic social preview images generated before build/dev
+/public/social/
