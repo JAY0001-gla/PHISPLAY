@@ -4,6 +4,8 @@ export const CREATOR_PROFILES: ReadonlyArray<{ label: string; url: string }> = [
   { label: "GitHub", url: "https://github.com/JAY0001-gla" },
 ];
 
+export const PHISPLAY_LINKEDIN_URL = "https://www.linkedin.com/company/145560202/";
+
 export const CREATOR_ID = "https://phisplay.vercel.app/#creator";
 export const CREATOR_SCHEMA = {
   "@context": "https://schema.org",
@@ -20,6 +22,7 @@ export const CREATOR_SCHEMA = {
       name: "PhisPlay",
       url: "https://phisplay.vercel.app/",
       logo: "https://phisplay.vercel.app/favicon.svg",
+      sameAs: [PHISPLAY_LINKEDIN_URL],
       description: "An interactive cybersecurity awareness museum.",
     },
     {
