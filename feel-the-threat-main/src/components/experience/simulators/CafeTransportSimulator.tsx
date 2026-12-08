@@ -90,7 +90,7 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
               </button>
             ))}
             <button type="button" disabled={s.frames.length >= 12} onClick={() => act("send")}>
-              <Send size={16} /> Send sample message
+              <Send size={16} /> Send training message
             </button>
           </div>
           <div className="cafe-network">
@@ -218,7 +218,7 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
             )
           }
         >
-          {s.frames.length ? "Review experiment" : "Send a sample first"}
+          {s.frames.length ? "Review experiment" : "Send a message first"}
         </button>
       </footer>
     </section>
