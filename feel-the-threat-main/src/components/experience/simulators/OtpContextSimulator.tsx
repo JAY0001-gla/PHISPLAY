@@ -133,7 +133,7 @@ export function OtpContextSimulator({ onFlagDiscovered, onComplete }: Props) {
             </div>
             <article className="otp-message">
               <MessageSquare size={23} />
-              <span>INCOMING SAMPLE AUTHORIZATION</span>
+              <span>INCOMING TRAINING AUTHORIZATION</span>
               <strong>••• •••</strong>
               <p>Code masked permanently. No input or copying.</p>
               <button type="button" disabled={s.inspected} onClick={() => act("inspect")}>
@@ -153,7 +153,7 @@ export function OtpContextSimulator({ onFlagDiscovered, onComplete }: Props) {
               <button type="button" disabled={s.verified} onClick={() => act("verify")}>
                 Check own account
               </button>
-              {s.verified && <p>No visitor-initiated device request in this sample.</p>}
+              {s.verified && <p>You have no matching device request in the account record.</p>}
             </article>
           </div>
         </div>
