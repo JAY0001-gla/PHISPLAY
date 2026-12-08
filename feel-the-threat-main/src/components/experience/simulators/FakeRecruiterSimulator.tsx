@@ -277,7 +277,7 @@ export function FakeRecruiterSimulator({
       {/* RIGHT COLUMN: SIMULATION */}
       {registry ? (
         <section className="recruit-registry" aria-label="Independent careers desk">
-          <div className="room-kicker">INDEPENDENT CAREERS DESK / FICTIONAL RECORD</div>
+          <div className="room-kicker">CAREERS DESK / TRAINING RECORD</div>
           <h3>Verify the opportunity.</h3>
           <p>
             Use an employer contact you found yourself, not one supplied by the recruiter. The
@@ -286,7 +286,7 @@ export function FakeRecruiterSimulator({
           <div className="recruit-ledger">
             <div>
               <span>Recruitment record</span>
-              <strong>Nexus / sample applicant</strong>
+              <strong>Nexus / applicant record</strong>
             </div>
             <div>
               <span>Vacancy status</span>
@@ -302,7 +302,7 @@ export function FakeRecruiterSimulator({
               if (!registryChecked)
                 record(
                   "Independent verification",
-                  "Fictional careers registry has no matching vacancy or confirmed recruiter.",
+                  "The careers registry has no matching vacancy or confirmed recruiter.",
                 );
               setRegistryChecked(true);
             }}
