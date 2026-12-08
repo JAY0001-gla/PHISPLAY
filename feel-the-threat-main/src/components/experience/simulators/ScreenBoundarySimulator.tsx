@@ -37,7 +37,7 @@ function SampleWindow({ screen }: { screen: Screen }) {
         <Headset size={38} />
         <h3>Support ticket #042</h3>
         <p>Unverified agent requests remote assistance.</p>
-        <span>Fictional support workspace</span>
+        <span>Support workspace · training</span>
       </div>
     );
   if (screen === "orders")
@@ -46,7 +46,7 @@ function SampleWindow({ screen }: { screen: Screen }) {
         <ShoppingBag size={38} />
         <h3>Order history</h3>
         <p>Desk lamp · Delivered</p>
-        <p>No unresolved payment in this sample record.</p>
+        <p>No unresolved payment appears in the order record.</p>
       </div>
     );
   return (
@@ -114,7 +114,7 @@ export function ScreenBoundarySimulator({ onFlagDiscovered, onComplete }: Props)
         <Headset />
         <div>
           <b>Unverified support call</b>
-          <p>Agent requests help diagnosing a sample transaction.</p>
+          <p>The agent asks to inspect a transaction.</p>
         </div>
         <button onClick={() => act("verify")} disabled={s.verified}>
           Check original service
@@ -128,7 +128,7 @@ export function ScreenBoundarySimulator({ onFlagDiscovered, onComplete }: Props)
       <div className="share-dual">
         <article className="share-desktop">
           <div className="device-chrome">
-            <Monitor size={16} /> YOUR FICTIONAL DESKTOP{" "}
+            <Monitor size={16} /> YOUR DESKTOP · TRAINING{" "}
             <span>{s.mode === "none" ? "Not sharing" : "Sharing"}</span>
           </div>
           <nav aria-label="Sample apps">
@@ -150,7 +150,7 @@ export function ScreenBoundarySimulator({ onFlagDiscovered, onComplete }: Props)
               <div className="share-blind">
                 <EyeOff size={44} />
                 <b>Nothing visible</b>
-                <p>No sample connection.</p>
+                <p>No active training connection.</p>
               </div>
             ) : (
               <SampleWindow screen={snap.visible as Screen} />
