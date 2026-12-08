@@ -73,7 +73,7 @@ export function ChannelSeparationSimulator({ onFlagDiscovered, onComplete }: Pro
         <div className="v2-channel-pocket">
           <Smartphone size={42} />
           <div>
-            <small>SAMPLE PHONE</small>
+            <small>TRAINING PHONE</small>
             <h3>New authorization message</h3>
             <b>••• •••</b>
             <p>Code permanently masked. Compare the network and message paths.</p>
@@ -92,7 +92,7 @@ export function ChannelSeparationSimulator({ onFlagDiscovered, onComplete }: Pro
         <div className="channels-map">
           <div className="channels-service">
             <Landmark />
-            <b>Sample account service</b>
+            <b>Account service</b>
             <small>Unexpected device request</small>
           </div>
           <div className="channels-tracks">
@@ -120,7 +120,7 @@ export function ChannelSeparationSimulator({ onFlagDiscovered, onComplete }: Pro
           <div className="channels-phone">
             <Smartphone />
             <div>
-              <small>FICTIONAL PHONE</small>
+              <small>TRAINING PHONE</small>
               <b>Authorization message</b>
               <span>••• •••</span>
             </div>
