@@ -79,7 +79,7 @@ export function PrizeClaimSimulator({ onFlagDiscovered, onComplete }: Props) {
           ) : (
             <div className="v2-sealed-envelope" aria-hidden="true">
               <Ticket size={44} />
-              <span>SEALED SAMPLE NOTICE</span>
+              <span>SEALED NOTICE</span>
             </div>
           )}
           <button type="button" disabled={s.opened || s.stopped} onClick={() => act("open")}>
@@ -124,7 +124,7 @@ export function PrizeClaimSimulator({ onFlagDiscovered, onComplete }: Props) {
           ) : (
             <p>
               {s.verified
-                ? "No matching entry in this fictional record."
+                ? "No matching entry in the register."
                 : "Entry was not checked during this run."}
             </p>
           )}
@@ -181,7 +181,7 @@ export function PrizeClaimSimulator({ onFlagDiscovered, onComplete }: Props) {
               <b>{money(snap.received)}</b>
             </div>
             <div>
-              <span>Cumulative sample outflow</span>
+              <span>Total training ledger outflow</span>
               <b>{money(snap.paid)}</b>
             </div>
           </div>
