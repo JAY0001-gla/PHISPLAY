@@ -81,7 +81,7 @@ export function OtpContextSimulator({ onFlagDiscovered, onComplete }: Props) {
               ]);
             }}
           >
-            Answer sample call
+            Answer training call
           </button>
           <button type="button" onClick={() => act("end")}>
             Decline incoming call
