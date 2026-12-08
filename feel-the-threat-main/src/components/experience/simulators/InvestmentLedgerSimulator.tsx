@@ -244,7 +244,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     type="button"
                     onClick={() => act("join")}
                   >
-                    Open sample community
+                    Open community
                   </button>
                   <button
                     className="invest-story-secondary"
@@ -292,7 +292,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     type="button"
                     onClick={() => inspect("registry")}
                   >
-                    Check sample operator
+                    Check operator details
                   </button>
                 </div>
               )}
@@ -392,7 +392,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                       type="button"
                       onClick={() => act("request-withdrawal")}
                     >
-                      Request sample withdrawal
+                      Request training withdrawal
                     </button>
                   )}
                   <button
