@@ -166,7 +166,7 @@ export function ChannelSeparationSimulator({ onFlagDiscovered, onComplete }: Pro
           Model fictional disclosure
         </button>
         <button type="button" disabled={s.cancelled} onClick={() => act("cancel")}>
-          Cancel sample request
+          Cancel request
         </button>
       </div>
       <footer className="network-report" aria-live="polite">
