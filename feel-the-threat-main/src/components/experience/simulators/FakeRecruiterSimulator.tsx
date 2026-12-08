@@ -308,7 +308,7 @@ export function FakeRecruiterSimulator({
             }}
             disabled={registryChecked}
           >
-            {registryChecked ? "Registry checked ✓" : "Check fictional vacancy register"}
+            {registryChecked ? "Registry checked ✓" : "Check vacancy register"}
           </button>
           <div className="recruit-registry-buttons">
             <button onClick={() => setRegistry(false)}>Return to reconstruction</button>
