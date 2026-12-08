@@ -53,7 +53,7 @@ export function UtilityPressureSimulator({ onFlagDiscovered, onComplete }: Props
               ? "An unexpected warning."
               : "A quiet evening at home."}
         </h2>
-        <p>20:45 · illustrated home · fictional service</p>
+        <p>20:45 · home · training environment</p>
       </header>
       <div className="utility-house">
         <div className="utility-scene">
@@ -127,7 +127,7 @@ export function UtilityPressureSimulator({ onFlagDiscovered, onComplete }: Props
               </button>
               {s.remaining === 0 && (
                 <p className="utility-expired">
-                  Claimed deadline passed. The fictional lights remain on.
+                  The stated deadline passed. The lights are still on.
                 </p>
               )}
             </>
@@ -136,7 +136,7 @@ export function UtilityPressureSimulator({ onFlagDiscovered, onComplete }: Props
         <article className="utility-bill">
           <Receipt size={29} />
           <span>ORIGINAL UTILITY STATEMENT</span>
-          <h3>Account 042 · sample</h3>
+          <h3>Account 042 · training</h3>
           <button type="button" disabled={s.checked} onClick={() => act("check")}>
             Open independent statement
           </button>
@@ -158,7 +158,7 @@ export function UtilityPressureSimulator({ onFlagDiscovered, onComplete }: Props
       <div className="utility-footer">
         {s.closed && (
           <div>
-            <span>Sample cash outflow</span>
+            <span>Training ledger outflow</span>
             <b>₹{snap.cashOut.toLocaleString("en-IN")}</b>
           </div>
         )}
