@@ -62,7 +62,7 @@ export function SupportDeskSimulator({ onFlagDiscovered, onComplete }: Props) {
       {!notice && !s.closed ? (
         <div className="v2-support-notice">
           <Package size={48} />
-          <span>UNEXPECTED SAMPLE PURCHASE NOTICE</span>
+          <span>PURCHASE NOTICE · TRAINING</span>
           <h3>₹84,999</h3>
           <p>A notification reports an unfamiliar purchase.</p>
           <button
@@ -114,7 +114,7 @@ export function SupportDeskSimulator({ onFlagDiscovered, onComplete }: Props) {
               <>
                 <div className="support-search">
                   <Search size={21} />
-                  <span>Sample shop — purchase dispute</span>
+                  <span>Order support — purchase dispute</span>
                 </div>
                 <h3>Find a channel</h3>
                 <article className="support-result suspect">
@@ -137,7 +137,7 @@ export function SupportDeskSimulator({ onFlagDiscovered, onComplete }: Props) {
                 </article>
                 <article className="support-result known">
                   <span>INDEPENDENTLY SAVED APPLICATION</span>
-                  <h4>Sample shop order history</h4>
+                  <h4>Order history</h4>
                   <p>Open your known account directly rather than using the claim.</p>
                   <button
                     type="button"
@@ -153,7 +153,7 @@ export function SupportDeskSimulator({ onFlagDiscovered, onComplete }: Props) {
             ) : tab === "orders" ? (
               <div className="support-orders">
                 <Package size={42} />
-                <h3>Your sample orders</h3>
+                <h3>Your orders · training</h3>
                 <div>
                   <span>Order 042 · Notebook</span>
                   <b>Delivered · ₹320</b>
@@ -171,7 +171,7 @@ export function SupportDeskSimulator({ onFlagDiscovered, onComplete }: Props) {
                 {s.opened ? (
                   <>
                     <span>UNVERIFIED CHANNEL</span>
-                    <p>The sample request seeks card details to cancel a claimed order.</p>
+                    <p>The request asks for card details to cancel a claimed order.</p>
                     <button
                       type="button"
                       disabled={s.inspected || s.closed}
