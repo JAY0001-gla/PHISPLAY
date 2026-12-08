@@ -92,7 +92,7 @@ export function VideoIdentitySimulator({ onFlagDiscovered, onComplete }: Props) 
           <div className="video-lobby">
             <Users size={58} />
             <h3>{s.closed ? "Invitation declined" : "Meeting invitation"}</h3>
-            <p>Three fictional participant tiles. No camera or microphone access.</p>
+            <p>Three participant tiles · training meeting. No camera or microphone access.</p>
             <button type="button" disabled={s.closed} onClick={() => act("join")}>
               Join schematic meeting
             </button>
@@ -157,7 +157,7 @@ export function VideoIdentitySimulator({ onFlagDiscovered, onComplete }: Props) 
             )}
           </article>
           <article>
-            <span>FICTIONAL PAYOUT RECORD</span>
+            <span>TRAINING PAYOUT RECORD</span>
             <h3>₹3,50,000</h3>
             <p>Identity: {snap.identity}</p>
             <p>{snap.approval}</p>
@@ -176,7 +176,7 @@ export function VideoIdentitySimulator({ onFlagDiscovered, onComplete }: Props) 
             <ShieldCheck />
             <span>SETTLEMENT</span>
             <h3>₹{snap.released.toLocaleString("en-IN")}</h3>
-            <p>Released in sample case</p>
+            <p>Released in training ledger</p>
             <small>Queued ₹{snap.queued.toLocaleString("en-IN")}</small>
             {s.closed && (
               <button
