@@ -132,7 +132,7 @@ export function CreatorCopyrightSimulator({ onFlagDiscovered, onComplete }: Prop
                 ? "A separate identity request."
                 : "Back to your own account."}
         </h2>
-        <span>Creator studio · a fictional profile and its reputation</span>
+        <span>Creator studio · portfolio and account reputation</span>
       </header>
       <div className="creator-layout">
         <aside className="creator-wall">
@@ -157,11 +157,11 @@ export function CreatorCopyrightSimulator({ onFlagDiscovered, onComplete }: Prop
           </div>
           <div className="creator-caption" role="status">
             {selectedPost === null
-              ? "Six sample projects · choose a print to inspect."
+              ? "Six portfolio projects · choose a print to inspect."
               : `Portfolio ${selectedPost + 1} / original fictional artwork. No ownership determination is made from this display.`}
           </div>
           <h3>Your studio wall.</h3>
-          <p>Six fictional projects, a portfolio and an audience built over time.</p>
+          <p>Six projects, a portfolio and an audience built over time.</p>
           <button type="button" onClick={() => navigate("home")}>
             <UserRound size={17} /> Open creator profile
           </button>
@@ -211,7 +211,7 @@ export function CreatorCopyrightSimulator({ onFlagDiscovered, onComplete }: Prop
                   </div>
                   <div>
                     <b>@studio_demo</b>
-                    <small>Illustrator · sample creator</small>
+                    <small>Illustrator · portfolio owner</small>
                   </div>
                 </div>
                 <div className="creator-stats">
@@ -251,7 +251,7 @@ export function CreatorCopyrightSimulator({ onFlagDiscovered, onComplete }: Prop
                   ))}
                 </div>
                 {selectedPost !== null && (
-                  <p role="status">Viewing fictional portfolio sample {selectedPost + 1}.</p>
+                  <p role="status">Viewing portfolio project {selectedPost + 1}.</p>
                 )}
                 <button type="button" onClick={() => navigate("settings")}>
                   <Grid3X3 size={16} /> Account tools
@@ -260,7 +260,7 @@ export function CreatorCopyrightSimulator({ onFlagDiscovered, onComplete }: Prop
             )}
             {screen === "notice" && (
               <>
-                <p className="creator-tag">EXTERNAL MESSAGE / FICTIONAL</p>
+                <p className="creator-tag">EXTERNAL MESSAGE / TRAINING</p>
                 <h3>Copyright review notice</h3>
                 <div className="creator-warning">
                   <Clock3 />
