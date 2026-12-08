@@ -151,10 +151,10 @@ export function InstagramPhish({
       return "You stopped before disclosure. Review your incident report.";
     }
     if (showSettingsApp) {
-      return "Inspect the fictional device settings.";
+      return "Inspect the device settings.";
     }
     if (showPhoneBrowserApp) {
-      return "Explore the fictional browser tabs.";
+      return "Explore the browser tabs.";
     }
     switch (stage) {
       case "lockscreen":
@@ -536,7 +536,7 @@ export function InstagramPhish({
                         11<span className="animate-colon-blink">:</span>42
                       </h1>
                       <p className="text-[11px] text-white/50 font-normal font-sans tracking-wide">
-                        Nighttime reconstruction
+                        Nighttime notification
                       </p>
                     </div>
 
@@ -1672,7 +1672,7 @@ export function InstagramPhish({
               <span className="text-zinc-400 font-bold uppercase tracking-wider mb-1">
                 INCIDENT LOGS
               </span>
-              <p>Fictional account at risk.</p>
+              <p>Training account at risk.</p>
               <p>Sample data exposed.</p>
               <p>Hypothetical session change.</p>
             </div>
