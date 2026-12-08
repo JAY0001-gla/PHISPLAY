@@ -331,7 +331,7 @@ function DigitalArrestSimulator({
 
         <div className="room-kicker">CASE 02 / COERCION</div>
         <h2 className="room-headline">Digital<br/>Arrest.</h2>
-        <div className="arrest-meter" aria-label="Call state"><span className={callEnded ? "off" : ""}/>{callEnded ? "LINE CLOSED" : stage === "incoming" ? "INCOMING" : "RECONSTRUCTION"}</div>
+        <div className="arrest-meter" aria-label="Call state"><span className={callEnded ? "off" : ""}/>{callEnded ? "LINE CLOSED" : stage === "incoming" ? "INCOMING" : "TRAINING CALL"}</div>
         <div className="flex-1 flex flex-col justify-center relative z-10">
           <div className="absolute left-0 top-1/2 -translate-y-1/2 h-3/4 w-1.5 bg-gradient-to-b from-primary via-primary to-transparent rounded-full shadow-[0_0_15px_rgba(var(--primary),0.8)]" />
           <p
@@ -778,7 +778,7 @@ function DigitalArrestSimulator({
                         <div>
                           <h4 className="text-sm font-bold">Alert</h4>
                           <p className="text-xs text-zinc-400 mt-1">
-                            ₹1,50,000 debited from a/c **4192. Beneficiary: fictional recipient.
+                            Training ledger: ₹1,50,000 debited from a/c **4192. Beneficiary: training recipient.
                           </p>
                         </div>
                       </div>
