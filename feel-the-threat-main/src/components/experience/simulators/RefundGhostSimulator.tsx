@@ -153,7 +153,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   <span />
                 </div>
                 <div className="rg-box-front">
-                  <span>RETURN / SAMPLE ORDER</span>
+                  <span>RETURN / ORDER HISTORY</span>
                   <i />
                   <i />
                   <i />
@@ -198,11 +198,11 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   <PackageCheck size={52} />
                 </div>
                 <h3>Return collected</h3>
-                <p>The fictional headphones have been returned. You are waiting for the refund.</p>
+                <p>Your headphones have been returned. The refund is still pending.</p>
                 <button className="rg-notice" type="button" onClick={openNotice}>
                   <Bell size={23} />
                   <span>
-                    <small>NEW SAMPLE NOTIFICATION</small>
+                    <small>NEW NOTIFICATION</small>
                     <b>Refund message · ₹2,499</b>
                     <span>Tap to read</span>
                   </span>
@@ -219,11 +219,11 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   <Bell size={22} />
                   <div>
                     <b>Notifications</b>
-                    <small>FICTIONAL MESSAGE</small>
+                    <small>MESSAGE</small>
                   </div>
                 </div>
                 <div className="rg-message">
-                  <span>UNVERIFIED SAMPLE SENDER</span>
+                  <span>SENDER DETAILS</span>
                   <h3>Refund update</h3>
                   <p>
                     A message claims the ₹2,499 refund is waiting. A separate wallet request
@@ -260,7 +260,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                 <div className="rg-apphead">
                   <Wallet size={23} />
                   <div>
-                    <b>Sample wallet</b>
+                    <b>Training wallet</b>
                     <small>LOCAL TRANSACTION MODEL</small>
                   </div>
                 </div>
@@ -272,7 +272,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   <small>INCOMING COLLECT REQUEST</small>
                   <h3>₹2,499</h3>
                   <p>
-                    From an unverified fictional sender. Review the purpose before making any
+                    Review the sender and request details before making any
                     decision.
                   </p>
                 </div>
@@ -344,7 +344,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   <PackageCheck size={23} />
                   <div>
                     <b>Original retailer record</b>
-                    <small>INDEPENDENT SAMPLE ORDER</small>
+                    <small>ORIGINAL ORDER RECORD</small>
                   </div>
                 </div>
                 <div className="rg-order-status">
@@ -362,7 +362,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                     <span>Refund</span>
                     <b>Pending</b>
                   </div>
-                  <p>No action is requested by the fictional retailer.</p>
+                  <p>No action is requested in the order record.</p>
                 </div>
                 {!terminal && (
                   <button className="rg-primary" type="button" onClick={() => act("decline")}>
@@ -380,7 +380,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   <Receipt size={23} />
                   <div>
                     <b>Wallet statement</b>
-                    <small>ACTUAL MODELED MOVEMENT</small>
+                    <small>TRAINING LEDGER · MOVEMENT</small>
                   </div>
                 </div>
                 <div className="rg-amount" role="status">
@@ -394,7 +394,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                 >
                   <span>
                     {stage === "authorized"
-                      ? "Sample payment sent"
+                      ? "Transfer recorded"
                       : stage === "expired"
                         ? "Request expired"
                         : "Request declined"}
