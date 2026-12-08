@@ -197,7 +197,7 @@ export function ScreenBoundarySimulator({ onFlagDiscovered, onComplete }: Props)
           </>
         )}
         <button onClick={() => act("stop")} disabled={s.ended}>
-          <PhoneOff size={16} /> End sample session
+          <PhoneOff size={16} /> End session
         </button>
       </div>
       <footer className="device-report" aria-live="polite">
