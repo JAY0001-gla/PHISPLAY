@@ -83,12 +83,12 @@ export function BankAppBoundarySimulator({ onFlagDiscovered, onComplete }: Props
       <div className="apk-lab">
         <article className="apk-phone">
           <div className="apk-status">
-            13:15 <Smartphone size={14} /> SAMPLE DEVICE
+            13:15 <Smartphone size={14} /> TRAINING DEVICE
           </div>
           <div className="apk-home">
             <Landmark size={36} />
             <h3>Demo Bank</h3>
-            <small>Fictional mobile environment</small>
+            <small>Mobile workspace</small>
           </div>
           {s.stage === "notice" ? (
             <div className="apk-sheet" key={s.stage}>
@@ -102,7 +102,7 @@ export function BankAppBoundarySimulator({ onFlagDiscovered, onComplete }: Props
             <div className="apk-sheet" key={s.stage}>
               <Package />
               <h3>Package record</h3>
-              <p>Bank Update · sample object</p>
+              <p>Bank Update · training package</p>
               <button onClick={() => act("inspect")} disabled={s.inspected}>
                 Inspect publisher record
               </button>
@@ -115,7 +115,7 @@ export function BankAppBoundarySimulator({ onFlagDiscovered, onComplete }: Props
           ) : s.stage === "installed" ? (
             <div className="apk-sheet" key={s.stage}>
               <Fingerprint />
-              <h3>Sample app installed</h3>
+              <h3>Training app installed</h3>
               <p>Special access is still separate. Inspect each grant in the ledger.</p>
               <button onClick={() => act("remove")}>
                 <Trash2 size={16} /> Remove sample app
@@ -124,8 +124,8 @@ export function BankAppBoundarySimulator({ onFlagDiscovered, onComplete }: Props
           ) : (
             <div className="apk-sheet" key={s.stage}>
               <ShieldCheck />
-              <h3>{s.stage === "removed" ? "Sample app removed" : "Notice discarded"}</h3>
-              <p>No active modeled app permissions.</p>
+              <h3>{s.stage === "removed" ? "Training app removed" : "Notice discarded"}</h3>
+              <p>No active app permissions in this scenario.</p>
             </div>
           )}
         </article>
@@ -138,7 +138,7 @@ export function BankAppBoundarySimulator({ onFlagDiscovered, onComplete }: Props
             </button>
             {s.verified && (
               <p>
-                No matching update exists in this sample account. Actual updates should be checked
+                No matching update exists in the account record. Actual updates should be checked
                 via known official channels.
               </p>
             )}
