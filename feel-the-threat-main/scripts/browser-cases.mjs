@@ -17,9 +17,9 @@ export const paths = {
     "Close counter / reconstruct incident",
   ],
   "delivery-trap": ["Close suspicious request without disclosure", "Review shipment incident"],
-  "screenshare-support": ["Check original service", "End sample session", "Open incident report"],
+  "screenshare-support": ["Check original service", "End session", "Open incident report"],
   "otp-60sec": [
-    "Answer sample call",
+    "Answer training call",
     "Expand authorization context",
     "End call without disclosure",
     "Read incident report",
@@ -27,7 +27,7 @@ export const paths = {
   "fake-recruiter": [
     "Open Laptop",
     "Open independent careers desk",
-    "Check fictional vacancy register",
+    "Check vacancy register",
     "Withdraw application & review",
   ],
   "recruiter-shortcut": ["Withdraw & review", "Complete incident review"],
@@ -36,11 +36,11 @@ export const paths = {
   "mitm-cafe": [
     "Open laptop / compare transport",
     "Plain HTTP",
-    "Send sample message",
+    "Send training message",
     "Verified HTTPS",
-    "Send sample message",
+    "Send training message",
     "Invalid certificate",
-    "Send sample message",
+    "Send training message",
     "Review experiment",
   ],
   "session-hijack": [
@@ -68,10 +68,10 @@ export const paths = {
   "olx-scam": ["End negotiation", "Review sale record"],
   "kbc-lottery": ["Close claim / stop fees", "Review claim history"],
   "telegram-investment": ["Stop further outflows", "Review cash history"],
-  "fake-support": ["Open known account", "Close support interaction", "Review support incident"],
+  "fake-support": ["Open order history", "Close support interaction", "Review support incident"],
   "wifi-otp-intercept": [
     "Inspect authorization context",
-    "Cancel sample request",
+    "Cancel request",
     "Read incident report",
   ],
 };
