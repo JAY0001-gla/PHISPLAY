@@ -109,7 +109,7 @@ export function AirportTrustSimulator({ onFlagDiscovered, onComplete }: Props) {
           <div className="airport-ticket">
             <span>BOARDING PASS / DEMO</span>
             <strong>DEL → BOM</strong>
-            <small>Gate 12 · Fictional flight</small>
+            <small>Gate 12 · Departure lounge</small>
           </div>
         </div>
         <div className="airport-device">
@@ -120,7 +120,7 @@ export function AirportTrustSimulator({ onFlagDiscovered, onComplete }: Props) {
             <div className="v2-airport-wait">
               <Plane size={42} />
               <h3>Before boarding</h3>
-              <p>There is time to check messages on the sample phone.</p>
+              <p>There is time to check your messages.</p>
               <button type="button" onClick={() => setSettings(true)}>
                 <Wifi /> Open network settings
               </button>
@@ -128,7 +128,7 @@ export function AirportTrustSimulator({ onFlagDiscovered, onComplete }: Props) {
           ) : (
             <>
               <h3>Wi-Fi</h3>
-              <p>Available sample networks</p>
+              <p>Available training networks</p>
               <button
                 type="button"
                 disabled={s.closed || s.connection === "lookalike"}
