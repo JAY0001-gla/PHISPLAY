@@ -259,7 +259,7 @@ export function FamiliarVoiceLab({ onFlagDiscovered, onComplete }: Props) {
                         </p>
                       </div>
                       <button className="fv-button" type="button" onClick={openPayment}>
-                        <Wallet size={17} /> Open sample payment
+                        <Wallet size={17} /> View training payment request
                       </button>
                     </>
                   )}
