@@ -181,7 +181,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                 <FileSearch size={17} /> Independent operator register <ChevronRight size={15} />
               </button>
               <button type="button" onClick={() => inspect("bank")}>
-                <Landmark size={17} /> My sample account <ChevronRight size={15} />
+                <Landmark size={17} /> Account overview <ChevronRight size={15} />
               </button>
             </div>
           )}
@@ -212,7 +212,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     <span>
                       <small>MESSAGES · NOW</small>
                       <strong>New group invitation</strong>
-                      <span>Open the sample notification</span>
+                      <span>Open notification</span>
                     </span>
                     <Bell size={15} />
                   </button>
@@ -227,17 +227,17 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     <MessageCircle size={22} />
                     <div>
                       <strong>Messages</strong>
-                      <small>LOCAL MESSAGE SAMPLE</small>
+                      <small>NEW MESSAGE</small>
                     </div>
                   </div>
                   <div className="invest-story-date">Today, 20:42</div>
                   <div className="invest-story-bubble">
-                    You received an invitation to a fictional investment community.
+                    You received an invitation to an investment community.
                   </div>
                   <div className="invest-story-invitation">
                     <span className="invest-story-avatar">G</span>
                     <h3>Market discussion group</h3>
-                    <p>Sample group invitation · no real contacts</p>
+                    <p>Group invitation · training contact</p>
                   </div>
                   <button
                     className="invest-story-primary"
@@ -261,7 +261,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     <MessageCircle size={22} />
                     <div>
                       <strong>Market discussion</strong>
-                      <small>FICTIONAL COMMUNITY</small>
+                      <small>COMMUNITY CHAT</small>
                     </div>
                   </div>
                   <div className="invest-story-date">Community record</div>
@@ -269,13 +269,13 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     <small>EXHIBIT MESSAGE 01</small>Members have posted claimed investment results.
                   </div>
                   <div className="invest-story-bubble invest-story-claim">
-                    <small>SAMPLE CLAIM · NOT VERIFIED</small>
+                    <small>POSTED RETURN</small>
                     <ChartNoAxesCombined size={26} />
                     <strong>Reported performance</strong>
                     <span>Independent confirmation not supplied.</span>
                   </div>
                   <div className="invest-story-bubble">
-                    <small>EXHIBIT MESSAGE 02</small>A sample portfolio link is available.
+                    <small>EXHIBIT MESSAGE 02</small>A portfolio link is available.
                   </div>
                   <button
                     className="invest-story-primary"
@@ -302,7 +302,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     <Wallet size={22} />
                     <div>
                       <strong>Portfolio preview</strong>
-                      <small>INERT SAMPLE ACCOUNT</small>
+                      <small>TRAINING ACCOUNT</small>
                     </div>
                   </div>
                   <div className="invest-story-balance">
@@ -310,7 +310,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                     <strong>{money(snap.displayedBalance)}</strong>
                   </div>
                   <div className="invest-story-ticket">
-                    <span>Fixed sample capital</span>
+                    <span>Available training balance</span>
                     <strong>₹15,000</strong>
                     <p>
                       Only a local model. Confirming changes the fictional ledger; no payment
@@ -483,7 +483,7 @@ export function InvestmentLedgerSimulator({ onFlagDiscovered, onComplete }: Prop
                   <div className="invest-story-apphead">
                     <Landmark size={22} />
                     <div>
-                      <strong>My sample account</strong>
+                      <strong>Account overview</strong>
                       <small>INDEPENDENT LOCAL RECORD</small>
                     </div>
                   </div>
