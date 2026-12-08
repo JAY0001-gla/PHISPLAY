@@ -119,7 +119,7 @@ export function PrizeClaimSimulator({ onFlagDiscovered, onComplete }: Props) {
                 act("verify");
               }}
             >
-              Check sample entry record
+              Check entry register
             </button>
           ) : (
             <p>
