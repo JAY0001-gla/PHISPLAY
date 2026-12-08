@@ -283,7 +283,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   Decline request
                 </button>
                 <button className="rg-secondary" type="button" onClick={() => act("expire")}>
-                  <Clock3 size={17} /> Advance sample time to expiry
+                  <Clock3 size={17} /> Wait until request expires
                 </button>
               </div>
             )}
@@ -334,7 +334,7 @@ export function RefundGhostSimulator({ onFlagDiscovered, onComplete }: Props) {
                   Decline request
                 </button>
                 <button className="rg-secondary" type="button" onClick={() => act("expire")}>
-                  <Clock3 size={17} /> Advance sample time to expiry
+                  <Clock3 size={17} /> Wait until request expires
                 </button>
               </div>
             )}
