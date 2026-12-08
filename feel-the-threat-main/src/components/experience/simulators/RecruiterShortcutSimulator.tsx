@@ -720,7 +720,7 @@ function Conversation({
                   onChange={(e) => setChatReply(e.target.value)}
                   className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900"
                 >
-                  <option value="">Choose a sample response</option>
+                  <option value="">Choose a response</option>
                   <option>Could you share the role details?</option>
                   <option>Where is the official vacancy listed?</option>
                   <option>I would like to verify the employer first.</option>
@@ -1294,7 +1294,7 @@ function Offer({
                     }}
                     className="rounded-lg bg-zinc-900 px-6 py-3 text-sm font-bold text-white shadow-lg transition-all hover:bg-zinc-800 active:scale-95"
                   >
-                    {signed ? "Continue to onboarding" : "Sign sample offer"}
+                    {signed ? "Continue to onboarding" : "Sign training offer"}
                   </button>
                 </div>
               </div>
@@ -1810,7 +1810,7 @@ function Install({
                   <div>
                     <p className="text-sm font-semibold text-zinc-900">NexusSecure_Workspace.dmg</p>
                     <p className="font-mono text-[10px] text-zinc-500">
-                      Sample download · no executable file
+                      Training download · no executable file
                     </p>
                   </div>
                 </div>
