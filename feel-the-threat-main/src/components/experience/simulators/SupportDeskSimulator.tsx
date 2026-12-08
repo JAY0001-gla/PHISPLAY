@@ -82,7 +82,7 @@ export function SupportDeskSimulator({ onFlagDiscovered, onComplete }: Props) {
               act("check");
             }}
           >
-            Open known account
+            Open order history
           </button>
         </div>
       ) : (
@@ -146,7 +146,7 @@ export function SupportDeskSimulator({ onFlagDiscovered, onComplete }: Props) {
                       act("check");
                     }}
                   >
-                    Open known account
+                    Open order history
                   </button>
                 </article>
               </>
