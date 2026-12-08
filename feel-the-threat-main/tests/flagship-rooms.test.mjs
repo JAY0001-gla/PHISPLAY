@@ -37,7 +37,7 @@ test("recruiter independent register and exposure states are wired; no remote as
   assert.match(s, /exposure.current = "sample-tool"/);
   assert.match(s, /exposure.current = "sample-account"/);
   assert.match(s, /recruiterOutcome\(exposure.current\)/);
-  assert.match(s, /Check fictional vacancy register/);
+  assert.match(s, /Check vacancy register/);
   assert.match(s, /Withdraw application & review/);
   assert.doesNotMatch(s, /https?:\/\/|<input\b|<form\b|\bfetch\(/);
   for (const f of ["salary", "executable", "sso"]) assert.match(s, new RegExp(`inspect\\("${f}"`));
