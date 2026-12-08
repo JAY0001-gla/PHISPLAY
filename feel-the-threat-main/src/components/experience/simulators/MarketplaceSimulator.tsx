@@ -73,7 +73,7 @@ export function MarketplaceSimulator({ onFlagDiscovered, onComplete }: Props) {
                 ? "Someone wants the table."
                 : "Your own account."}
         </h2>
-        <p>Fictional afternoon sale · ₹4,500 · collection only</p>
+        <p>Afternoon sale · ₹4,500 · collection only</p>
       </header>
       <div className="market-workbench">
         <nav aria-label="Marketplace applications">
@@ -155,7 +155,7 @@ export function MarketplaceSimulator({ onFlagDiscovered, onComplete }: Props) {
             </>
           ) : view === "messages" ? (
             <div className="market-conversation">
-              <span>CASE TRANSCRIPT · FICTIONAL BUYER</span>
+              <span>BUYER CHAT · TRAINING</span>
               <h3>Collection request</h3>
               <div className="market-bubble">
                 The buyer claims the item has been paid for and requests collection. No independent
@@ -198,7 +198,7 @@ export function MarketplaceSimulator({ onFlagDiscovered, onComplete }: Props) {
           ) : (
             <div className="market-bank">
               <Landmark size={34} />
-              <span>INDEPENDENT SAMPLE ACCOUNT</span>
+              <span>ACCOUNT HISTORY · TRAINING</span>
               <h3>Transaction activity</h3>
               <div>
                 <span>Incoming credit</span>
@@ -247,7 +247,7 @@ export function MarketplaceSimulator({ onFlagDiscovered, onComplete }: Props) {
               </div>
               <p>
                 {s.handed
-                  ? "The sample item has left your custody."
+                  ? "The item has left your custody in this scenario."
                   : "Keep possession until payment is independently verified."}
               </p>
               <button
