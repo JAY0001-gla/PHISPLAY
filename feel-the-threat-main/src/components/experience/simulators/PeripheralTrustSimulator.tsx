@@ -129,7 +129,7 @@ export function PeripheralTrustSimulator({ onFlagDiscovered, onComplete }: Props
           </div>
           <div className="usb-policy">
             <Lock />
-            <b>Fictional device policy</b>
+            <b>Device security policy</b>
             <div className="device-actions">
               <button
                 aria-pressed={s.policy === "managed"}
@@ -169,7 +169,7 @@ export function PeripheralTrustSimulator({ onFlagDiscovered, onComplete }: Props
             </div>
           )}
           <button disabled={!s.connected || s.recognized} onClick={() => act("recognize")}>
-            Inspect modeled recognition
+            Inspect device recognition
           </button>
           {s.recognized && (
             <p>

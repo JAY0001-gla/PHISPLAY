@@ -132,7 +132,7 @@ export function PackageDeliverySimulator({
       case "payment-page":
         return "Card Entry: The visitor may use a fixed demonstration card to explore the consequence. The ₹49 fee acts as a psychological decoy.";
       case "payment-processing":
-        return "The demo records a sample-card submission, followed by a fictional success state.";
+        return "The training record contains the card-data submission and the displayed confirmation.";
       case "the-time-jump":
         return "Several hours later. Target assumes the package is on the way. Threat actor tests the card.";
       case "bank-notifications":
@@ -547,7 +547,7 @@ function PaymentApp({ stage, onSubmit }: { stage: string, onSubmit: () => void }
             </button>
             <div className="flex items-center justify-center gap-1.5 text-zinc-400 mt-4">
               <Lock className="size-3" />
-              <span className="text-[10px] uppercase font-semibold tracking-widest">Fictional values only</span>
+              <span className="text-[10px] uppercase font-semibold tracking-widest">Training values only</span>
             </div>
           </div>
         </div>

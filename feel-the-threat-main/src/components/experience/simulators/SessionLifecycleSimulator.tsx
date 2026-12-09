@@ -94,7 +94,7 @@ export function SessionLifecycleSimulator({ onFlagDiscovered, onComplete }: Prop
               act("review");
             }}
           >
-            Open sample session settings
+            Open training session settings
           </button>
         </div>
       ) : (
@@ -120,7 +120,7 @@ export function SessionLifecycleSimulator({ onFlagDiscovered, onComplete }: Prop
             </div>
             <div className="sessions-server">
               <Server size={35} />
-              <small>FICTIONAL SERVER</small>
+              <small>TRAINING SERVER</small>
               <strong>{snap.active}</strong>
               <span>Active access grants</span>
               <div className="sessions-clock">
@@ -193,9 +193,9 @@ export function SessionLifecycleSimulator({ onFlagDiscovered, onComplete }: Prop
           <b>{snap.active} active session(s)</b>
           <p>
             {snap.recordedIncident
-              ? "Past simulated account incident remains in history."
+              ? "The earlier incident remains in the training history."
               : "No unfamiliar session incident recorded."}{" "}
-            {snap.expired ? "Sample absolute expiry reached." : ""}
+            {snap.expired ? "Session expiry reached." : ""}
           </p>
         </div>
         <button

@@ -33,7 +33,7 @@ export function BrowserBoundarySimulator({ onFlagDiscovered, onComplete }: Props
   const [minimized, setMinimized] = useState(false);
   const [inspected, setInspected] = useState<string[]>([]);
   const [message, setMessage] = useState(
-    "Explore the developer resource. The window experiment unlocks after opening the sample request.",
+    "Explore the developer resource. Open the request to examine how its window behaves.",
   );
   const [events, setEvents] = useState<CaseEvent[]>([
     note(
@@ -125,7 +125,7 @@ export function BrowserBoundarySimulator({ onFlagDiscovered, onComplete }: Props
         <div>
           <p>EXHIBIT 07 / WINDOW TRUST</p>
           <h2>{stage === "forum" ? "A developer resource." : "Where does the window end?"}</h2>
-          <span>Developer workstation · local schematic</span>
+          <span>Developer workstation · training environment</span>
         </div>
         <Blocks aria-hidden="true" />
       </header>
@@ -156,7 +156,7 @@ export function BrowserBoundarySimulator({ onFlagDiscovered, onComplete }: Props
               <div className="boundary-resource">
                 <Blocks />
                 <b>Interface toolkit</b>
-                <small>Documentation · sample package</small>
+                <small>Documentation · package overview</small>
                 {stage === "forum" && (
                   <button type="button" onClick={open}>
                     Explore access request <ArrowRight size={15} />

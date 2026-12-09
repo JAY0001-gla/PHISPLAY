@@ -111,7 +111,7 @@ export function CeoInvoiceSimulator({ onFlagDiscovered, onComplete }: Props) {
                     ? "An independent call."
                     : "At the payment desk."}
           </h2>
-          <span>Northstar Studio · fictional accounts office</span>
+          <span>Northstar Studio · accounts desk</span>
         </div>
         <Building2 size={42} />
       </header>
@@ -292,7 +292,7 @@ export function CeoInvoiceSimulator({ onFlagDiscovered, onComplete }: Props) {
                   <ShieldCheck />
                   <h4>No exception authorized.</h4>
                   <p>
-                    The fictional office confirms that the normal vendor approval process still
+                    The office confirms that the normal vendor approval process still
                     applies.
                   </p>
                   {!terminal && (
@@ -308,7 +308,7 @@ export function CeoInvoiceSimulator({ onFlagDiscovered, onComplete }: Props) {
             <article className="invoice-approval">
               <div className="invoice-document-top">
                 <Banknote />
-                <span>PAYMENT CONTROL / SAMPLE LEDGER</span>
+                <span>PAYMENT CONTROL / TRAINING LEDGER</span>
               </div>
               <h3>{rupees(INVOICE_AMOUNT)}</h3>
               <p>Invoice 98472 · no live payment connection</p>
@@ -353,7 +353,7 @@ export function CeoInvoiceSimulator({ onFlagDiscovered, onComplete }: Props) {
                   className={stage === "released" ? "invoice-release" : "invoice-call-result"}
                   role="status"
                 >
-                  <h4>{stage === "released" ? "Sample funds released." : "Payment held."}</h4>
+                  <h4>{stage === "released" ? "Transfer recorded in the training ledger." : "Payment held."}</h4>
                   <p>
                     {stage === "released"
                       ? "The fictional ledger now records a committed transfer. Independent confirmation cannot retroactively undo it."

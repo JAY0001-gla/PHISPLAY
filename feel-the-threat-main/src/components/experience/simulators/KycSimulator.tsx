@@ -564,7 +564,7 @@ function PortalApp({
               <div className="space-y-4">
                 <div>
                   <p className="block text-xs font-semibold text-zinc-600 mb-1.5">
-                    Sample identity reference
+                    Identity reference · training
                   </p>
                   <div className="kyc-sample" aria-label="Fixed fictional value">
                     DEMO-ID-000
@@ -573,15 +573,15 @@ function PortalApp({
                 <div>
                   <p className="block text-xs font-semibold text-zinc-600 mb-1.5">Date of Birth</p>
                   <div className="kyc-sample" aria-label="Fixed fictional value">
-                    Sample date · hidden
+                    Date · hidden
                   </div>
                 </div>
                 <div>
                   <p className="block text-xs font-semibold text-zinc-600 mb-1.5">
-                    Sample contact number
+                    Contact number · training
                   </p>
                   <div className="kyc-sample" aria-label="Fixed fictional value">
-                    Sample phone · ••412
+                    Phone · ••412
                   </div>
                 </div>
 
@@ -679,7 +679,7 @@ function PortalApp({
                   Read the separate authorization notice
                 </button>
                 <p className="text-xs bg-amber-50 p-2 text-amber-900">
-                  Sample notice: approval registers a new device, not a KYC update.
+                  Read the authorization purpose: it registers a new device, not a KYC update.
                 </p>
               </div>
             </div>

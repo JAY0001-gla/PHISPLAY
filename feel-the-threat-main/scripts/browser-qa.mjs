@@ -239,7 +239,7 @@ try {
       const stage = page.getByTestId("room-stage");
       for (const name of [
         "Open laptop / compare transport",
-        "Send sample message",
+        "Send training message",
         "Review experiment",
       ])
         await stage.getByRole("button", { name, exact: true }).click();
@@ -353,14 +353,14 @@ try {
             .count()
             .then((n) => assert.equal(n, 0, "Do not reveal chart before incident"));
           await story.getByRole("button", { name: /New group invitation/ }).click();
-          await click("Open sample community");
-          await click("Check sample operator");
+          await click("Open community");
+          await click("Check operator details");
           await click("Return to previous screen");
           await click("Open portfolio preview");
           await click("Confirm fictional ₹15,000 deposit");
           await click("Continue to Day 04");
           assert.ok(await story.getByText("₹83,000", { exact: true }).isVisible());
-          await click("Request sample withdrawal");
+          await click("Request training withdrawal");
           if (fee) await click("Model additional ₹10,000 outflow");
           await click("Decline further payments");
           assert.ok(
@@ -401,7 +401,7 @@ try {
         });
         await click("Answer");
         await click("Continue the call");
-        await click("Open sample payment");
+        await click("View training payment request");
         assert.equal(await story.locator("audio").count(), 0);
         if (paid) await click("Confirm sample ₹25,000 transfer");
         else await click("End call without payment");
@@ -489,7 +489,7 @@ try {
           await click("Open independent refund status");
           await click("Return to previous screen");
           if (route === "authorized") await click("Model authorizing outgoing debit");
-          else if (route === "expired") await click("Advance sample time to expiry");
+          else if (route === "expired") await click("Wait until request expires");
           else await click("Decline request");
           await click("Reconcile wallet and refund");
           const ledger = story.locator(".rg-ledger");
@@ -531,7 +531,7 @@ try {
         ".prize-ledger",
         [
           "Open case envelope",
-          "Check sample entry record",
+          "Check entry register",
           "Close claim / stop fees",
           "Review claim history",
         ],
@@ -553,7 +553,7 @@ try {
         ".v2-otp",
         ".otp-clock",
         [
-          "Answer sample call",
+          "Answer training call",
           "Expand authorization context",
           "Check own account",
           "End call without disclosure",
@@ -710,7 +710,7 @@ try {
             ]);
             await click("Model fee outflow");
             assert.ok(await button("Model fee outflow").isDisabled());
-            await click("Check sample entry record");
+            await click("Check entry register");
             await click("Close claim / stop fees");
             assert.deepEqual(await story.locator(".prize-ledger b").allTextContents(), [
               "₹25,00,000",
@@ -742,11 +742,11 @@ try {
         [
           "Open laptop / compare transport",
           "Plain HTTP",
-          "Send sample message",
+          "Send training message",
           "Verified HTTPS",
-          "Send sample message",
+          "Send training message",
           "Invalid certificate",
-          "Send sample message",
+          "Send training message",
           "Review experiment",
         ],
       ],
@@ -758,7 +758,7 @@ try {
           "Inspect network and SMS paths",
           "Join sample guest Wi-Fi",
           "Inspect authorization context",
-          "Cancel sample request",
+          "Cancel request",
           "Read incident report",
         ],
       ],
@@ -780,7 +780,7 @@ try {
         [
           "Inspect sharing scope",
           "Model sharing one window",
-          "End sample session",
+          "End session",
           "Open incident report",
         ],
       ],

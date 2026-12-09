@@ -92,7 +92,7 @@ export function CustomsDeliverySimulator({ onFlagDiscovered, onComplete }: Props
           <div className="customs-label">
             <Package />
             <b>SHIPMENT 9482 / DEMO</b>
-            <small>Fictional parcel record</small>
+            <small>Original parcel record</small>
           </div>
           <div className="customs-box" aria-hidden="true">
             <div className="customs-tape" />
@@ -123,7 +123,7 @@ export function CustomsDeliverySimulator({ onFlagDiscovered, onComplete }: Props
             <div className="customs-record" role="status">
               <b>Known shipment · in transit</b>
               <p>
-                No duty hold or outstanding fee is recorded in this sample. Real fees must be
+                No duty hold or outstanding fee appears in the shipment record. Real fees must be
                 checked with the carrier or customs through a known channel.
               </p>
             </div>
@@ -169,7 +169,7 @@ export function CustomsDeliverySimulator({ onFlagDiscovered, onComplete }: Props
           </article>
           {opened && (
             <article className="customs-portal">
-              <span>UNVERIFIED REQUEST / SCHEMATIC</span>
+              <span>FEE REQUEST / TRAINING</span>
               <h3>Claimed charge: ₹15</h3>
               <div className="customs-card-specimen">
                 <CreditCard />
@@ -196,7 +196,7 @@ export function CustomsDeliverySimulator({ onFlagDiscovered, onComplete }: Props
               {stage === "disclosed" && (
                 <>
                   <p role="status">
-                    The sample card data is already exposed. No charge has been recorded.
+                    The training card record has already been disclosed. No charge has been recorded.
                   </p>
                   <button type="button" onClick={() => act("pay")}>
                     Model authorizing the ₹15 charge
@@ -206,7 +206,7 @@ export function CustomsDeliverySimulator({ onFlagDiscovered, onComplete }: Props
                   </button>
                 </>
               )}
-              {stage === "paid" && <p>Sample charge recorded. No verified delivery update.</p>}
+              {stage === "paid" && <p>Charge recorded in the training ledger. Delivery status unchanged.</p>}
             </article>
           )}
           {!terminal && stage !== "disclosed" && (

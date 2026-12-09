@@ -190,7 +190,7 @@ export function FamiliarVoiceLab({ onFlagDiscovered, onComplete }: Props) {
                     <Phone size={40} />
                   </div>
                   <h3>Unknown caller</h3>
-                  <p>Incoming fictional call</p>
+                  <p>Incoming call · training</p>
                   <div className="fv-ring-controls">
                     <button type="button" onClick={() => act("disconnect")} className="fv-decline">
                       <PhoneOff size={28} />
@@ -252,14 +252,14 @@ export function FamiliarVoiceLab({ onFlagDiscovered, onComplete }: Props) {
                   ) : (
                     <>
                       <div className="fv-transcript">
-                        <b>Sample emergency request</b>
+                        <b>Emergency request</b>
                         <p>
                           The fictional claim includes a ₹25,000 payment request. Independent
                           confirmation is still absent.
                         </p>
                       </div>
                       <button className="fv-button" type="button" onClick={openPayment}>
-                        <Wallet size={17} /> Open sample payment
+                        <Wallet size={17} /> View training payment request
                       </button>
                     </>
                   )}
@@ -309,14 +309,14 @@ export function FamiliarVoiceLab({ onFlagDiscovered, onComplete }: Props) {
                     <div className="fv-payment">
                       <small>MODELED OUTFLOW</small>
                       <strong>{money(snap.cashOut)}</strong>
-                      <p>The sample transfer is already recorded.</p>
+                      <p>The transfer is already recorded in the training ledger.</p>
                     </div>
                   )}
                   <div className="fv-contact">
                     <BookOpen size={24} />
                     <div>
                       <b>Saved relative</b>
-                      <p>Independent fictional address book</p>
+                      <p>Contacts · training</p>
                     </div>
                   </div>
                   <button className="fv-button" type="button" onClick={() => act("verify")}>
@@ -338,7 +338,7 @@ export function FamiliarVoiceLab({ onFlagDiscovered, onComplete }: Props) {
                   <h3>No emergency confirmed</h3>
                   <div className="fv-transcript">
                     <b>Known-contact narration</b>
-                    <p>The independent fictional relative says they are safe.</p>
+                    <p>Your independently reached contact says they are safe.</p>
                     <audio
                       ref={audioRef}
                       controls
@@ -366,7 +366,7 @@ export function FamiliarVoiceLab({ onFlagDiscovered, onComplete }: Props) {
                     ))}
                   </div>
                   <div className="fv-payment">
-                    <small>RECORDED SAMPLE CASH OUTFLOW</small>
+                    <small>TRAINING LEDGER · OUTFLOW</small>
                     <strong>{money(snap.cashOut)}</strong>
                     <p>
                       {s.sent

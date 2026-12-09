@@ -174,7 +174,7 @@ export function QrOverlaySimulator({ onFlagDiscovered, onComplete }: Props) {
               <strong>₹150</strong>
               <div className="qrs-order-lines">
                 <span>Evening order</span>
-                <span>Sample bill</span>
+                <span>Order bill</span>
               </div>
             </div>
             <div className="qrs-served">
@@ -215,7 +215,7 @@ export function QrOverlaySimulator({ onFlagDiscovered, onComplete }: Props) {
                 <span>ORDER 042</span>
                 <b>Tea &amp; bun-maska</b>
                 <strong>₹150</strong>
-                <small>Original fictional bill</small>
+                <small>Original order bill</small>
               </div>
               <div className="qr-wood">
                 <div className="qr-cup" aria-hidden="true">
@@ -232,7 +232,7 @@ export function QrOverlaySimulator({ onFlagDiscovered, onComplete }: Props) {
                   aria-label={state.inspected ? "Sticker layer inspected" : "Inspect sticker edge"}
                 >
                   <span className="qr-stand">
-                    <span>MERCHANT STAND / SCHEMATIC</span>
+                    <span>MERCHANT STAND / TRAINING</span>
                     <span className="qr-base">
                       <Store size={36} />
                       <b>TEA STALL</b>
@@ -296,7 +296,7 @@ export function QrOverlaySimulator({ onFlagDiscovered, onComplete }: Props) {
                 <div className="qrs-ready">
                   <Smartphone size={40} />
                   <h3>Payment counter</h3>
-                  <p>Inspect the stand, ask the merchant or open the sample recipient preview.</p>
+                  <p>Inspect the stand, ask the merchant or open the recipient preview.</p>
                 </div>
               )}
               {scene === "scanner" && !terminal && (
@@ -331,7 +331,7 @@ export function QrOverlaySimulator({ onFlagDiscovered, onComplete }: Props) {
                       <p role="status">
                         {state.recipient === "merchant"
                           ? "Matches the independent merchant record."
-                          : "The sample recipient differs from the stall record."}
+                          : "The recipient differs from the stall record."}
                       </p>
                     )}
                     {state.confirmed && (
@@ -358,7 +358,7 @@ export function QrOverlaySimulator({ onFlagDiscovered, onComplete }: Props) {
                   </div>
                   <div className="qr-phone-content" aria-live="polite">
                     <span>
-                      {state.paid === "none" ? "NO TRANSFER RECORDED" : "SAMPLE TRANSFER RECORDED"}
+                      {state.paid === "none" ? "NO TRANSFER RECORDED" : "TRAINING TRANSFER RECORDED"}
                     </span>
                     {state.paid !== "none" && <CheckCircle2 size={36} />}
                     <h3>−₹{ledger.debited}</h3>

@@ -76,7 +76,7 @@ export function DocumentTrustSimulator({ onFlagDiscovered, onComplete }: Props) 
         <div className="doc-policy">
           <Lock />
           <div>
-            <b>Compare fictional Office policies</b>
+            <b>Compare Office security policies</b>
             <p>
               Choose before opening the inert document. This changes only the model, not your
               device.
@@ -107,7 +107,7 @@ export function DocumentTrustSimulator({ onFlagDiscovered, onComplete }: Props) 
           <div className="doc-envelope">
             <FileText />
             <b>Quarterly report</b>
-            <small>Unexpected sample attachment</small>
+            <small>Unexpected attachment</small>
           </div>
           <button disabled={s.inspected} onClick={() => act("inspect")}>
             Inspect source
@@ -119,7 +119,7 @@ export function DocumentTrustSimulator({ onFlagDiscovered, onComplete }: Props) 
           <button disabled={s.verified} onClick={() => act("verify")}>
             Check known sender
           </button>
-          {s.verified && <p>No expected report in the fictional sender record.</p>}
+          {s.verified && <p>No expected report appears in the sender record.</p>}
           <button disabled={s.reported} onClick={() => act("report")}>
             Report and close attachment
           </button>
@@ -161,7 +161,7 @@ export function DocumentTrustSimulator({ onFlagDiscovered, onComplete }: Props) 
               <div className="doc-sheet">
                 <small>INTERNAL · FICTIONAL</small>
                 <h3>Quarterly report</h3>
-                <p>Sample project status</p>
+                <p>Project status</p>
                 <div className="doc-table">
                   <span>Milestone</span>
                   <span>Status</span>

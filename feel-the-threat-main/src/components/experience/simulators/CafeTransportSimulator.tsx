@@ -69,7 +69,7 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
           </div>
           <div className="v2-cafe-laptop">
             <Laptop size={58} />
-            <b>Sample café workspace</b>
+            <b>Café workspace</b>
             <small>“Coffee order ready”</small>
             <button type="button" onClick={() => setLab(true)}>
               Open laptop / compare transport
@@ -79,7 +79,7 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
       ) : (
         <>
           <div className="cafe-controls">
-            <span>Choose sample transport</span>
+            <span>Choose transport</span>
             {(["http", "https", "invalid-certificate"] as const).map((m) => (
               <button type="button" key={m} aria-pressed={s.transport === m} onClick={() => act(m)}>
                 {m === "http"
@@ -90,14 +90,14 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
               </button>
             ))}
             <button type="button" disabled={s.frames.length >= 12} onClick={() => act("send")}>
-              <Send size={16} /> Send sample message
+              <Send size={16} /> Send training message
             </button>
           </div>
           <div className="cafe-network">
             <div className="cafe-node">
               <Laptop />
               <b>Your laptop</b>
-              <small>Fictional message</small>
+              <small>Training message</small>
             </div>
             <div className="cafe-link">
               <i key={`left-${s.frames.length}`} className={last ? "cafe-pulse" : ""} />
@@ -112,7 +112,7 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
             </div>
             <div className="cafe-node">
               <Server />
-              <b>Sample service</b>
+              <b>Order service</b>
               <small>{last && !last.delivered ? "Request blocked" : "Destination"}</small>
             </div>
           </div>
@@ -126,10 +126,10 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
               </p>
             </div>
             <div className="cafe-monitor" aria-live="polite">
-              <span>LAST MESSAGE / SCHEMATIC</span>
+              <span>LAST MESSAGE / TRAINING</span>
               <strong>
                 {!last
-                  ? "Awaiting sample"
+                  ? "Awaiting message"
                   : last.visible
                     ? "Readable sample content"
                     : last.delivered
@@ -154,7 +154,7 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
               difference.
             </p>
             {s.frames.length === 0 ? (
-              <p>No messages modeled yet.</p>
+              <p>No messages sent in this experiment.</p>
             ) : (
               s.frames.map((f, i) => (
                 <button
@@ -218,7 +218,7 @@ export function CafeTransportSimulator({ onFlagDiscovered, onComplete }: Props) 
             )
           }
         >
-          {s.frames.length ? "Review experiment" : "Send a sample first"}
+          {s.frames.length ? "Review experiment" : "Send a message first"}
         </button>
       </footer>
     </section>
