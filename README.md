@@ -13,7 +13,7 @@
 
 [Explore PhisPlay](https://phisplay.vercel.app/) · [Official LinkedIn page](https://www.linkedin.com/company/145560202/) · [About the project](#the-idea) · [Run locally](#local-development) · [Roadmap](#roadmap)
 
-Created by [Jay Sharma](https://github.com/JAY0001-gla).
+Created by [Jay Sharma](https://github.com/jay-sharma001).
 
 </div>
 
@@ -97,7 +97,7 @@ PHISPLAY/
 Prerequisites: Node.js **22** and npm.
 
 ```bash
-git clone https://github.com/JAY0001-gla/PHISPLAY.git
+git clone https://github.com/jay-sharma001/PHISPLAY.git
 cd PHISPLAY/feel-the-threat-main
 npm ci
 npm run dev
@@ -150,7 +150,7 @@ This project has been developed using AI-assisted development and iterative veri
 
 **Jay Sharma** — creator of PhisPlay.
 
-[GitHub](https://github.com/JAY0001-gla) · [Live project](https://phisplay.vercel.app/)
+[GitHub](https://github.com/jay-sharma001) · [Live project](https://phisplay.vercel.app/)
 
 ## License
 
@@ -162,5 +162,5 @@ No general open-source reuse license has been selected yet. Public visibility do
 
 ## Related educational projects by Jay Sharma
 
-- **[Packet Pulse](https://packet-pulse-psi.vercel.app/)** — Interactive computer networking simulator. [Source repository](https://github.com/JAY0001-gla/packet-pulse).
-- **[Kernel Pulse](https://kernel-pulse-omega.vercel.app/)** — Interactive operating system simulator. [Source repository](https://github.com/JAY0001-gla/kernel-pulse).
+- **[Packet Pulse](https://packet-pulse-psi.vercel.app/)** — Interactive computer networking simulator. [Source repository](https://github.com/jay-sharma001/packet-pulse).
+- **[Kernel Pulse](https://kernel-pulse-omega.vercel.app/)** — Interactive operating system simulator. [Source repository](https://github.com/jay-sharma001/kernel-pulse).

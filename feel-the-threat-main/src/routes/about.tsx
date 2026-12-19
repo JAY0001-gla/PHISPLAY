@@ -122,7 +122,7 @@ function AboutPage() {
             <p>PhisPlay is an independent educational project created by Jay Sharma, with a focus on making cybersecurity awareness experiential and accessible. The first public edition is available to explore, with further refinements planned.</p>
           </div>
           <div className="museum-actions">
-            <a className="museum-secondary" href="https://github.com/JAY0001-gla/PHISPLAY" target="_blank" rel="noopener noreferrer">Project repository <ArrowUpRight aria-hidden="true" /></a>
+            <a className="museum-secondary" href="https://github.com/jay-sharma001/PHISPLAY" target="_blank" rel="noopener noreferrer">Project repository <ArrowUpRight aria-hidden="true" /></a>
             <a className="museum-secondary" href={PHISPLAY_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">Official LinkedIn <ArrowUpRight aria-hidden="true" /></a>
           </div>
         </section>

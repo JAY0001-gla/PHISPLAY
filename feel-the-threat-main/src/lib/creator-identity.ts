@@ -1,7 +1,7 @@
 /** Public attribution only. Add professional links here once the creator confirms them. */
 export const CREATOR_NAME = "Jay Sharma";
 export const CREATOR_PROFILES: ReadonlyArray<{ label: string; url: string }> = [
-  { label: "GitHub", url: "https://github.com/JAY0001-gla" },
+  { label: "GitHub", url: "https://github.com/jay-sharma001" },
 ];
 
 export const PHISPLAY_LINKEDIN_URL = "https://www.linkedin.com/company/145560202/";

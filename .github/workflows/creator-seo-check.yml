@@ -94,7 +94,7 @@ jobs:
               const footer=page.locator('.museum-creator-credit');
               await footer.scrollIntoViewIfNeeded();
               assert.match(await footer.innerText(),/Created by Jay Sharma/);
-              assert.equal(await footer.getByRole('link',{name:'GitHub'}).getAttribute('href'),'https://github.com/JAY0001-gla');
+              assert.equal(await footer.getByRole('link',{name:'GitHub'}).getAttribute('href'),'https://github.com/jay-sharma001');
               assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
               await footer.screenshot({path:'ci-results/creator-footer-'+width+'.png',animations:'disabled'});
               assert.deepEqual(errors,[]);
